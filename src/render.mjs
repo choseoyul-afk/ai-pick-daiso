@@ -38,7 +38,7 @@ ${j.status === "yes" ? `<span class="to"><span>${esc(j.best.name)}<br>${won(j.be
 export function detail(t, data, daiso, homeLink) {
   const j = judge(t, daiso, data.match), b = j.best, ok = j.status === "yes";
   const q = (s) => `${GR}/q/${s}`, m = [t.price / t.ml, b.price / b.ml];
-  const head = ok ? `AI가 꼽은 성분 이유 ${j.real.length}개 중 ${b.same.length}개가 다이소에도 있어요` : j.status === "no" ? "절반 이상 겹치는 다이소 크림을 못 찾았어요" : j.real.length ? "AI가 말한 성분이 하나뿐이라 판단하기 어려워요" : "AI가 성분을 이유로 말하지 않았어요";
+  const head = ok ? `AI가 꼽은 성분 이유 ${j.real.length}개 중 ${b.same.length}개가 다이소에도 있어요` : j.status === "no" ? "절반 이상 겹치는 다이소 크림을 못 찾았어요" : j.real.length ? "AI가 말한 성분이 하나뿐이라 판단하기 어려워요" : j.missing.length ? `AI가 말한 ${j.missing.map(esc).join(", ")}이 성분표에는 없어요` : "AI가 성분을 이유로 말하지 않았어요";
   const full = (p, o) => p.ingredients.map((x) => (o.includes(x) ? `<mark>${esc(x)}</mark>` : esc(x))).join(", ");
   return `<section class="first"><a class="back" href="${homeLink}">← TOP 10 보기</a><p class="kick">AI 추천 ${t.rank}위, ${esc(t.name)}</p><h1>${head}</h1>
 ${ok ? `<div class="goods">${[t, b].map((p, i) => `<div class="${"ab"[i]}"><span class="pic">${art(p.shape, i, i ? "다이소" : t.brand, t.id)}</span><span class="who">${i ? "다이소" : `AI 추천 ${t.rank}위`}</span><span class="nm">${esc(p.name)}</span><span class="pr">${won(p.price)}</span><small>${p.ml}ml${i ? "" : `, ${esc(t.priceNote)}`}</small></div>`).join("")}</div>` : `<p class="lead">${won(t.price)}, ${t.ml}ml (${esc(t.priceNote)})</p>`}</section>
