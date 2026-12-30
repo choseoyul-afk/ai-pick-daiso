@@ -1,0 +1,43 @@
+name: GenRank 데이터 받기
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: AI 답변 받기
+        run: node genrank-fetch.mjs
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+
+      - name: 결과 파일에 키가 없는지 확인
+        id: check
+        if: always()
+        run: |
+          if [ -n "$KEY" ] && [ -d genrank-data ] && grep -rqF -- "$KEY" genrank-data; then
+            rm -rf genrank-data
+            echo "결과 파일에 키가 있어 지웠습니다."
+            exit 1
+          fi
+          echo "이상 없음"
+        env:
+          KEY: ${{ secrets.GENRANK_API_KEY }}
+
+      - name: 압축 파일로 올리기
+        if: always() && steps.check.outcome == 'success'
+        uses: actions/upload-artifact@v6
+        with:
+          name: genrank-data
+          path: genrank-data
+          if-no-files-found: ignore
+          retention-days: 7
