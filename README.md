@@ -4,6 +4,8 @@ AI가 추천한 화장품을 다이소 제품으로 바꿀 수 있는지, AI가 
 
 **바로 써 보기: https://ai-pick-daiso.netlify.app**
 
+**시연 영상 (36초): https://www.youtube.com/shorts/4OqhVF_ji2U**
+
 GenRank.com 개발·영상 공모전 2027 개발 부문 출품작입니다. 데이터 출처: [GenRank.com](https://www.genrank.com/ko-kr)
 
 ![첫 화면과 상세 화면](docs/screens.png)
@@ -125,7 +127,7 @@ GenRank 데이터를 새로 받으려면 저장소 Secrets에 `GENRANK_API_KEY`�
 
 ## 10. 소개 글과 영상
 
-준비 중입니다.
+- **시연 영상 (36초):** [AI가 추천한 33,000원 크림, 다이소에도 있을까?](https://www.youtube.com/shorts/4OqhVF_ji2U)
 
 ## 사업 가능성
 
