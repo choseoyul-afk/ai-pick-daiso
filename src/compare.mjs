@@ -17,5 +17,5 @@ export function judge(top, daiso, match) {
   return { real, missing, list, best: list[0], status };
 }
 
-// 색조: 같은 회사가 다이소에도 같은 종류를 냈는지 봅니다. 제품과 성분이 같다는 뜻은 아닙니다.
-export const statusOf = (t, data) => (data.mode === "company" ? (t.same ? "yes" : "no") : judge(t, data.daiso, data.match).status);
+// 색조: 같은 회사가 다이소에도 같은 종류를 냈는지 봅니다. 없으면 AI가 추천한 같은 종류의 다이소 제품(alt)을 보여줍니다. 제품과 성분이 같다는 뜻은 아닙니다.
+export const statusOf = (t, data) => (data.mode === "company" ? (t.same ? "yes" : t.alt ? "alt" : "no") : judge(t, data.daiso, data.match).status);

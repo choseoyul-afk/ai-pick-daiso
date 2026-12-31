@@ -57,10 +57,10 @@
    "genrankName": "에뛰드 컬픽스 마스카라",
    "name": "에뛰드 컬 픽스 마스카라",
    "type": "마스카라",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 16000,
+   "size": "8g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/categories/23",
    "company": "에뛰드",
    "quotes": [
     {
@@ -79,7 +79,8 @@
     "proof": "플레이101은 에뛰드가 다이소용으로 만든 브랜드예요. 둘 다 마스카라예요.",
     "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
    },
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "killlash",
@@ -88,10 +89,10 @@
    "genrankName": "클리오 킬래쉬 슈퍼프루프 마스카라",
    "name": "클리오 킬래쉬 슈퍼프루프 마스카라",
    "type": "마스카라",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 18000,
+   "size": "7g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/categories/23?ids=77",
    "company": "클리오",
    "quotes": [
     {
@@ -102,7 +103,24 @@
     }
    ],
    "same": null,
-   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 마스카라는 없었어요."
+   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 마스카라는 없었어요.",
+   "alt": {
+    "name": "플레이101 엣지 컬 틴트 마스카라",
+    "price": 5000,
+    "size": "3g",
+    "url": "https://www.glowpick.com/products/179199",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-4",
+     "week": "2026-12-27",
+     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다."
+    },
+    "answers": 2,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "simpliner",
@@ -133,7 +151,8 @@
     "proof": "트윙클팝은 (주)클리오의 브랜드예요. 둘 다 펜슬 아이라이너예요.",
     "proofUrl": "https://www.insight.co.kr/news/466939"
    },
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "innisfree-brow",
@@ -142,10 +161,10 @@
    "genrankName": "이니스프리 납작 아이브로우 펜슬",
    "name": "이니스프리 납작 아이브로우 펜슬",
    "type": "아이브로우",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 5500,
+   "size": "0.3g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/164978",
    "company": "이니스프리",
    "quotes": [
     {
@@ -156,7 +175,25 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 슬림 브로우 펜슬",
+    "price": 3000,
+    "size": "0.06g",
+    "url": "https://www.glowpick.com/products/137885",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-3",
+     "week": "2026-12-20",
+     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
+    },
+    "answers": 4,
+    "ais": [
+     "네이버 AI 브리핑",
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "clio-palette",
@@ -165,10 +202,10 @@
    "genrankName": "클리오 프로 아이 팔레트 에어",
    "name": "클리오 프로 아이 팔레트 에어",
    "type": "아이 팔레트",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 34000,
+   "size": "7.2g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/167517",
    "company": "클리오",
    "quotes": [
     {
@@ -187,7 +224,8 @@
     "proof": "트윙클팝은 (주)클리오의 브랜드예요. 둘 다 아이섀도우 팔레트예요.",
     "proofUrl": "https://www.insight.co.kr/news/466939"
    },
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "wakemake-palette",
@@ -210,7 +248,8 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "wakemake-brow",
@@ -219,10 +258,10 @@
    "genrankName": "웨이크메이크 내추럴 하드 브로우 펜슬",
    "name": "웨이크메이크 내추럴 하드 브로우 펜슬",
    "type": "아이브로우",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 14000,
+   "size": "0.25g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/143010",
    "company": "웨이크메이크",
    "quotes": [
     {
@@ -233,7 +272,25 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 슬림 브로우 펜슬",
+    "price": 3000,
+    "size": "0.06g",
+    "url": "https://www.glowpick.com/products/137885",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-3",
+     "week": "2026-12-20",
+     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
+    },
+    "answers": 4,
+    "ais": [
+     "네이버 AI 브리핑",
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "killbrow",
@@ -242,10 +299,10 @@
    "genrankName": "클리오 킬 브로우 오토 하드 브로우 펜슬",
    "name": "클리오 킬 브로우 오토 하드 브로우 펜슬",
    "type": "아이브로우",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 20000,
+   "size": "0.31g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/81218",
    "company": "클리오",
    "quotes": [
     {
@@ -256,7 +313,25 @@
     }
    ],
    "same": null,
-   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 아이브로우는 없었어요."
+   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 아이브로우는 없었어요.",
+   "alt": {
+    "name": "태그 슬림 브로우 펜슬",
+    "price": 3000,
+    "size": "0.06g",
+    "url": "https://www.glowpick.com/products/137885",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-3",
+     "week": "2026-12-20",
+     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
+    },
+    "answers": 4,
+    "ais": [
+     "네이버 AI 브리핑",
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "dejavu",
@@ -279,7 +354,25 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "머지 렛츠 픽싱 슬림 젤 아이라이너",
+    "price": 3000,
+    "size": "0.05g",
+    "url": "https://www.glowpick.com/stores/42?cate1Id=4",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general",
+     "week": "2026-12-27",
+     "text": "지속력이 좋아서 시간이 지나도 번짐 없이 깔끔하게 유지된다는 후기가 있습니다."
+    },
+    "answers": 5,
+    "ais": [
+     "Claude",
+     "Gemini"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "hanall",
@@ -288,10 +381,10 @@
    "genrankName": "롬앤 한올 픽스 마스카라",
    "name": "롬앤 한올 픽스 마스카라",
    "type": "마스카라",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 16000,
+   "size": "7g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/categories/23?ids=77",
    "company": "롬앤",
    "quotes": [
     {
@@ -302,7 +395,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "플레이101 엣지 컬 틴트 마스카라",
+    "price": 5000,
+    "size": "3g",
+    "url": "https://www.glowpick.com/products/179199",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-4",
+     "week": "2026-12-27",
+     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다."
+    },
+    "answers": 2,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   }
  ]
 }

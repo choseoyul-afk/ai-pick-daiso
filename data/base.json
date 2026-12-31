@@ -11,9 +11,9 @@
  "category": "products-beauty-base-makeup",
  "rankName": "베이스 메이크업",
  "questions": {
+  "beauty-base-makeup-best-general-2": "커버력 좋은 쿠션 팩트 추천해 줘",
   "beauty-base-makeup-best-general-3": "다크서클 잘 가려주는 컨실러 추천해 줘",
   "beauty-base-makeup-best-general-6": "화장 오래가게 해주는 메이크업 픽서 추천해 줘",
-  "beauty-base-makeup-best-general-2": "커버력 좋은 쿠션 팩트 추천해 줘",
   "beauty-base-makeup-best-general-5": "모공 커버되는 프라이머 추천해 줘",
   "beauty-base-makeup-best-general": "지성 피부가 쓰기 제일 좋은 파운데이션 추천해 줘",
   "beauty-base-makeup-best-general-4": "건성 피부에 촉촉한 쿠션 추천해 줘"
@@ -73,10 +73,10 @@
    "genrankName": "정샘물 에센셜 스킨 누더 쿠션",
    "name": "정샘물 에센셜 스킨 누더 쿠션",
    "type": "쿠션",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 48000,
+   "size": "14g 2개",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/54053",
    "company": "정샘물뷰티",
    "quotes": [
     {
@@ -95,7 +95,8 @@
     "proof": "줌 바이 정샘물은 정샘물뷰티가 낸 다이소 전용 브랜드예요. 둘 다 쿠션이에요.",
     "proofUrl": "https://www.wikitree.co.kr/articles/1108534"
    },
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "porefessional",
@@ -104,10 +105,10 @@
    "genrankName": "베네피트 더 포어페셔널",
    "name": "베네피트 더 포어페셔널",
    "type": "프라이머",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 28164,
+   "size": "22ml",
+   "priceNote": "다나와 최저가",
+   "url": "https://prod.danawa.com/info/?pcode=3325901",
    "company": "베네피트",
    "quotes": [
     {
@@ -118,7 +119,8 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "doublewear",
@@ -141,7 +143,8 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": null
   },
   {
    "id": "blackcushion",
@@ -150,10 +153,10 @@
    "genrankName": "헤라 블랙 쿠션",
    "name": "헤라 블랙 쿠션",
    "type": "쿠션",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 74000,
+   "size": "15g 2개",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/172005",
    "company": "헤라",
    "quotes": [
     {
@@ -164,7 +167,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 벨벳 커버 쿠션",
+    "price": 5000,
+    "size": "15g",
+    "url": "https://www.glowpick.com/products/168150",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-2",
+     "week": "2026-12-13",
+     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다."
+    },
+    "answers": 1,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "killcover",
@@ -173,10 +193,10 @@
    "genrankName": "클리오 킬커버 파운웨어 쿠션",
    "name": "클리오 킬커버 파운웨어 쿠션",
    "type": "쿠션",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 36000,
+   "size": "15g 2개",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/183232",
    "company": "클리오",
    "quotes": [
     {
@@ -187,7 +207,24 @@
     }
    ],
    "same": null,
-   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 쿠션은 없었어요."
+   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 쿠션은 없었어요.",
+   "alt": {
+    "name": "태그 벨벳 커버 쿠션",
+    "price": 5000,
+    "size": "15g",
+    "url": "https://www.glowpick.com/products/168150",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-2",
+     "week": "2026-12-13",
+     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다."
+    },
+    "answers": 1,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "allnighter",
@@ -196,10 +233,10 @@
    "genrankName": "어반디케이 올 나이터 메이크업 세팅 픽서",
    "name": "어반디케이 올 나이터 픽서",
    "type": "픽서",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 47000,
+   "size": "118ml",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/88682",
    "company": "어반디케이",
    "quotes": [
     {
@@ -210,7 +247,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 벨벳 세팅 픽서",
+    "price": 5000,
+    "size": "100ml",
+    "url": "https://www.glowpick.com/products/176081",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-6",
+     "week": "2026-12-20",
+     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
+    },
+    "answers": 2,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "salmon",
@@ -219,10 +273,10 @@
    "genrankName": "스킨푸드 연어 다크서클 컨실러",
    "name": "스킨푸드 연어 다크서클 컨실러",
    "type": "컨실러",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 9000,
+   "size": "10g",
+   "priceNote": "공식몰 정가",
+   "url": "https://theskinfood.com/m/product.html?branduid=3138",
    "company": "스킨푸드",
    "quotes": [
     {
@@ -233,7 +287,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "드롭비 컬러즈 커버 픽 컨실러",
+    "price": 3000,
+    "size": "4.5g",
+    "url": "https://www.glowpick.com/products/169096",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-3",
+     "week": "2026-12-13",
+     "text": "소량만 찍어도 다크서클과 잡티가 말끔하게 가려지고"
+    },
+    "answers": 4,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "beglow",
@@ -256,7 +327,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 벨벳 커버 쿠션",
+    "price": 5000,
+    "size": "15g",
+    "url": "https://www.glowpick.com/products/168150",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-2",
+     "week": "2026-12-13",
+     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다."
+    },
+    "answers": 1,
+    "ais": [
+     "Claude"
+    ],
+    "note": "이름처럼 보송한 쪽이라, 촉촉한 광을 찾는다면 마무리가 다를 수 있어요."
+   }
   },
   {
    "id": "alldaytight",
@@ -279,7 +367,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 벨벳 세팅 픽서",
+    "price": 5000,
+    "size": "100ml",
+    "url": "https://www.glowpick.com/products/176081",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-6",
+     "week": "2026-12-20",
+     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
+    },
+    "answers": 2,
+    "ais": [
+     "Claude"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "waterglow",
@@ -302,7 +407,24 @@
     }
    ],
    "same": null,
-   "near": ""
+   "near": "",
+   "alt": {
+    "name": "태그 벨벳 세팅 픽서",
+    "price": 5000,
+    "size": "100ml",
+    "url": "https://www.glowpick.com/products/176081",
+    "quote": {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-6",
+     "week": "2026-12-20",
+     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
+    },
+    "answers": 2,
+    "ais": [
+     "Claude"
+    ],
+    "note": "이름처럼 보송한 쪽이라, 촉촉한 광을 찾는다면 마무리가 다를 수 있어요."
+   }
   }
  ]
 }

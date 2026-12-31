@@ -1,6 +1,6 @@
 // data/*.json 으로 dist/ (배포용)와 preview/index.html (한 파일 미리보기)을 만듭니다. 외부 패키지가 필요 없습니다.
 import fs from "node:fs";
-import { detail, headline, home, josa, page, TITLE, yesCount } from "../src/render.mjs";
+import { detail, headline, home, josa, page, tail, TITLE, yesCount } from "../src/render.mjs";
 import { judge, statusOf } from "../src/compare.mjs";
 
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
@@ -9,10 +9,10 @@ const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000"
 const write = (f, s) => { const u = new URL(f, root); fs.mkdirSync(new URL(".", u), { recursive: true }); fs.writeFileSync(u, s); };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const at = (k) => (k.key === "cream" ? "/" : `/${k.key}/`);
-const homeDesc = (k) => `AI가 추천한 ${k.noun} ${headline(k)} 다이소에도 ${k.mode === "company" ? "낸" : "있는"} 건 ${yesCount(k)}개. AI가 꼽은 이유를 하나씩 확인해 다이소 제품과 비교합니다. 출처 GenRank.com.`;
+const homeDesc = (k) => `AI가 추천한 ${k.noun} ${headline(k)} ${tail(k)} ${yesCount(k)}개. AI가 꼽은 이유를 하나씩 확인해 다이소 제품과 비교합니다. 출처 GenRank.com.`;
 const describe = (t, k) => {
   const st = statusOf(t, k);
-  if (k.mode === "company") return t.same ? `${josa(t.name, "을", "를")} 만든 회사가 다이소에도 ${t.same.name}(${t.same.price.toLocaleString("ko-KR")}원) 제품을 냈습니다.` : `AI 추천 ${t.rank}위 ${t.name}. 다이소에서 같은 회사의 ${josa(t.type, "은", "는")} 찾지 못했습니다.`;
+  if (k.mode === "company") return t.same ? `${josa(t.name, "을", "를")} 만든 회사가 다이소에도 ${t.same.name}(${t.same.price.toLocaleString("ko-KR")}원) 제품을 냈습니다.` : t.alt ? `AI 추천 ${t.rank}위 ${t.name}. 같은 회사 제품은 없지만, AI가 추천한 같은 종류의 다이소 제품으로 ${t.alt.name}(${t.alt.price.toLocaleString("ko-KR")}원)이 있습니다.` : `AI 추천 ${t.rank}위 ${t.name}. 다이소에서 같은 회사의 ${josa(t.type, "은", "는")} 찾지 못했습니다.`;
   const j = judge(t, k.daiso, k.match);
   if (st === "yes") return `AI가 ${josa(t.name, "을", "를")} 꼽은 성분 이유 ${j.real.length}개 중 ${j.best.same.length}개가 다이소 ${j.best.name}에도 들어 있습니다.`;
   if (st === "dose") return `${josa(t.name, "과", "와")} 같은 성분이 다이소 ${j.best.name}에도 있지만, AI가 이유로 든 ${t.dose}% 함량은 확인할 수 없습니다.`;
@@ -25,7 +25,7 @@ fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
 for (const k of kinds) {
   write(`dist${at(k)}index.html`, page({ title: k.key === "cream" ? TITLE : `${TITLE}: ${k.tab}`, desc: homeDesc(k), body: home(k, kinds, (s) => `/${s}/`, at), week, homeLink: "/", css, base, path: at(k) }));
   for (const t of k.top) {
-    const desc = describe(t, k), q = k.mode === "company" ? `${josa(t.name, "과", "와")} 같은 회사가 낸 다이소 제품이 있나요?` : `${josa(t.name, "과", "와")} 같은 성분이 든 다이소 제품이 있나요?`;
+    const desc = describe(t, k), q = k.mode === "company" ? `${josa(t.name, "과", "와")} 같은 종류의 다이소 제품이 있나요?` : `${josa(t.name, "과", "와")} 같은 성분이 든 다이소 제품이 있나요?`;
     write(`dist/${t.id}/index.html`, page({ title: `${t.name}, 다이소로 바꿔도 될까?`, desc, body: detail(t, k, at(k)), week, homeLink: "/", css, base, path: `/${t.id}/`, ld: ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: desc } }] }) }));
   }
 }

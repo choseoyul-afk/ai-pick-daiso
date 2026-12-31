@@ -95,7 +95,8 @@
     "proof": "다이소몰에 책임판매업자가 (주)토니모리로 적혀 있어요.",
     "proofUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396"
    },
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "mac",
@@ -117,7 +118,8 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "romand",
@@ -139,7 +141,8 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "peripera",
@@ -169,7 +172,8 @@
     "proof": "페리페라와 트윙클팝은 둘 다 (주)클리오의 브랜드예요.",
     "proofUrl": "https://www.onews.tv/news/articleView.html?idxno=204038"
    },
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "3ce",
@@ -191,7 +195,8 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "etude",
@@ -221,7 +226,8 @@
     "proof": "플레이101은 에뛰드가 다이소용으로 만든 브랜드예요.",
     "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
    },
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "juicy",
@@ -243,7 +249,25 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "틴트",
+   "alt": {
+    "name": "프릴루드 딘토 라벨르 로즈 플럼핑 립틴트",
+    "price": 5000,
+    "size": "5g",
+    "url": "https://www.glowpick.com/stores/42?cate1Id=3&cate2Id=15",
+    "quote": {
+     "ai": "구글 AI 개요",
+     "question": "beauty-lip-transactional-general",
+     "week": "2026-12-27",
+     "text": "글로시한 마무리감으로 도톰한 입술 연출에 좋으며"
+    },
+    "answers": 4,
+    "ais": [
+     "Claude",
+     "구글 AI 개요"
+    ],
+    "note": ""
+   }
   },
   {
    "id": "hera",
@@ -265,7 +289,8 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "립",
+   "alt": null
   },
   {
    "id": "colorgram",
@@ -287,7 +312,25 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "틴트",
+   "alt": {
+    "name": "홀리카홀리카 소프튠 누디 워터 틴트",
+    "price": 3000,
+    "size": "4ml",
+    "url": "https://www.glowpick.com/stores/42?cate1Id=3",
+    "quote": {
+     "ai": "구글 AI 개요",
+     "question": "beauty-lip-transactional-general",
+     "week": "2026-12-20",
+     "text": "다이소몰에서 3,000원이라는 압도적인 가성비로 구매할 수 있습니다."
+    },
+    "answers": 6,
+    "ais": [
+     "Claude",
+     "구글 AI 개요"
+    ],
+    "note": "워터 틴트라 보송한 블러 틴트와는 마무리가 다를 수 있어요."
+   }
   },
   {
    "id": "laneige",
@@ -309,7 +352,8 @@
     }
    ],
    "same": null,
-   "type": "립"
+   "type": "립",
+   "alt": null
   }
  ],
  "group": "헤라, 라네즈와 에뛰드"
