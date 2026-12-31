@@ -17,13 +17,19 @@ const SHAPE = {
   tube: (g, c, d) => `<path d="M22 14H98C98 80 93 140 89 184Q88 190 82 190H38Q32 190 31 184C27 140 22 80 22 14Z" fill="${g}"/><path d="M21 8H99V24H21Z" fill="${c}"/><path d="M33 190H87V222Q87 228 81 228H39Q33 228 33 222Z" fill="${d}"/>`,
   pump: (g, c, d) => `<path d="M52 34H68V62H52Z" fill="${d}"/><path d="M40 22Q40 16 46 16H72Q78 16 78 22V26H92V33H78V36H40Z" fill="${d}"/><path d="M42 58H78V80H42Z" fill="${d}"/><path d="${BOTTLE}" fill="${g}"/>`,
   dropper: (g, c, d) => `<path d="M50 14Q50 6 60 6Q70 6 70 14V46H50Z" fill="${c}"/><path d="M44 44H76V80H44Z" fill="${d}"/><path d="${BOTTLE}" fill="${g}"/>`,
+  pen: (g, c, d) => `<path d="M50 28Q50 20 60 20Q70 20 70 28V104H50Z" fill="${d}"/><path d="M50 104H70V196H50Z" fill="${g}"/><path d="M50 196H70L62 224H58Z" fill="${c}"/>`,
+  spray: (g, c, d) => `<path d="M44 22Q44 14 52 14H68Q76 14 76 22V66H44Z" fill="${d}"/><path d="M34 66H86Q92 66 92 74V216Q92 228 80 228H40Q28 228 28 216V74Q28 66 34 66Z" fill="${g}"/>`,
+  compact: (g, c, d) => `<circle cx="60" cy="166" r="56" fill="${d}"/><circle cx="60" cy="166" r="49" fill="${g}"/>`,
+  palette: (g, c, d) => `<rect x="6" y="118" width="108" height="108" rx="12" fill="${d}"/><rect x="13" y="125" width="94" height="94" rx="7" fill="${g}"/>`,
   jar: (g, c, d) => `<path d="M8 104Q8 96 16 96H104Q112 96 112 104V136H8Z" fill="${d}"/><path d="M12 136H108V206Q108 228 86 228H34Q12 228 12 206Z" fill="${g}"/>`,
 };
-const LABEL_Y = { tint: 172, tube: 104, pump: 154, dropper: 154, jar: 184 };
+const LABEL_Y = { pen: 150, spray: 154, compact: 170, palette: 176, tint: 172, tube: 104, pump: 154, dropper: 154, jar: 184 };
 const art = (shape, j, label, uid) => {
   const [x, y, d] = COLOR[j], id = `g-${uid}-${j}`, Y = LABEL_Y[shape];
   return `<svg viewBox="0 0 120 240" aria-hidden="true"><defs><linearGradient id="${id}"><stop stop-color="${y}"/><stop offset=".16" stop-color="${x}"/><stop offset=".34" stop-color="#fff"/><stop offset=".62" stop-color="${x}"/><stop offset="1" stop-color="${y}"/></linearGradient></defs><ellipse cx="60" cy="230" rx="46" ry="5" fill="#0002"/>${SHAPE[shape](`url(#${id})`, y, d)}<path d="M51 ${Y - 17}H69" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/><text x="60" y="${Y}" text-anchor="middle" font-size="11" font-weight="700" fill="${d}">${esc(label)}</text></svg>`;
 };
+const SHAPE_OF = [[/쿠션/, "compact"], [/팔레트/, "palette"], [/픽서|스프레이/, "spray"], [/브로우|라이너|펜슬/, "pen"], [/프라이머/, "tube"], [/파운데이션/, "pump"], [/패드/, "jar"], [/세럼/, "dropper"]];
+const shapeOf = (s) => (SHAPE_OF.find(([re]) => re.test(s)) || [0, "tint"])[1];
 const bars = (labels, v, f) => labels.map((l, j) => `<div class="bar ${"ab"[j]}"><div><span>${esc(l)}</span><b>${f(v[j])}</b></div><i style="width:${(v[j] / Math.max(...v)) * 100}%"></i></div>`).join("");
 
 
@@ -32,30 +38,37 @@ export const headline = (data) => `${data.top.length === 10 ? "TOP 10" : `추천
 export const yesCount = (data) => count(data, "yes") + count(data, "alt");
 // 제목 둘째 줄: "다이소에도 있는 건 5개" / "찾은 건 8개"
 export const tail = (data) => (data.mode === "company" ? "찾은 건" : "다이소에도 있는 건");
-const asWon = (p) => (p ? won(p) : "");
 const src = (x, data) => `${esc(x.ai)}, <a href="${GR}/q/${x.question}">${esc(data.questions[x.question])}</a> (${date(x.week)} 주)`;
 
-function row(t, data, link) {
-  const st = statusOf(t, data), r = t.rankLabel || t.rank;
-  const top = `<a href="${link(t.id)}"><span class="r${t.rankLabel ? " s" : ""}">${r}</span><span class="n">${esc(t.name)}</span><span class="p">${asWon(t.price)}</span>`;
-  if (data.mode === "company") return `${top}${t.same ? `<span class="to"><span>${esc(t.same.name)}<br>${won(t.same.price)}</span><b>같은 회사</b></span>` : t.alt ? `<span class="to"><span>${esc(t.alt.name)}<br>${won(t.alt.price)}</span><b>AI가 추천</b></span>` : `<span class="to off"><span>다이소 대안 못 찾음</span></span>`}</a>`;
-  const j = judge(t, data.daiso, data.match), n = `이유 ${j.real.length}개 중 ${j.best.same.length}개`;
-  const why = j.real.length || st === "none" ? (st === "none" ? t.reasons : j.real).map((x) => `<i${st !== "few" && st !== "none" && j.best.same.includes(x) ? ' class="on"' : ""}>${esc(x)}</i>`).join("") : "<i>성분 이유 없음</i>";
-  const to = st === "yes" ? `<span class="to"><span>${esc(j.best.name)}<br>${won(j.best.price)}${t.price / t.ml < j.best.price / j.best.ml ? "<small>용량을 따지면 더 싸지 않아요</small>" : ""}</span><b>${n}</b></span>`
-    : `<span class="to off"><span>${{ no: "대안 없음", few: "판단할 이유 부족", none: "성분표를 못 찾음", dose: "함량은 알 수 없음" }[st]}</span><span>${st === "none" ? "" : st === "few" ? `성분 이유 ${j.real.length}개` : n}</span></span>`;
-  return `${top}<span class="why" aria-label="AI가 꼽은 성분 이유">${why}</span>${to}</a>`;
+const rank = (t) => `${t.rankLabel || t.rank}위`;
+const side = (i, shape, label, who, name, price, uid) => `<span class="${"ab"[i]}"><span class="pic">${art(shape, i, label, uid)}</span><span class="who">${who}</span><span class="nm">${esc(name)}</span><span class="pr">${price ? won(price) : "<small>가격 못 찾음</small>"}</span></span>`;
+
+// 찾은 것: AI 추천템과 다이소 제품을 나란히 보여줍니다.
+function pair(t, data, link) {
+  const co = data.mode === "company", j = co ? null : judge(t, data.daiso, data.match), d = co ? t.same || t.alt : j.best;
+  const why = co ? (t.same ? `<b>같은 회사</b>가 다이소용으로 낸 ${esc(t.type)}` : `회사는 다르지만 <b>AI도 추천한</b> ${esc(t.type)}`)
+    : `<b>같은 성분</b> ${j.best.same.map(esc).join(", ")}${t.price / t.ml < j.best.price / j.best.ml ? "<br>용량을 따지면 더 싸지는 않아요" : ""}`;
+  return `<a class="pair" href="${link(t.id)}">${side(0, co ? shapeOf(t.type) : t.shape, co ? "AI" : t.brand, `AI 추천 ${rank(t)}`, t.name, t.price, `h${t.id}`)}${side(1, co ? shapeOf(t.type) : d.shape, "다이소", "다이소", d.name, d.price, `h${t.id}`)}<span class="why">${why}</span></a>`;
+}
+
+// 못 찾은 것: 이름과 까닭만 짧게 적습니다.
+function miss(t, data, link) {
+  const st = statusOf(t, data), j = data.mode === "company" ? null : judge(t, data.daiso, data.match);
+  const why = st === "no" && !j ? `같은 회사 제품도, AI가 추천한 다이소 ${t.type}도 없어요` : { no: j && `이유 ${j.real.length}개 중 ${j.best.same.length}개만 같아요`, few: "AI가 성분을 거의 말하지 않아 비교하지 못했어요", none: "성분표를 못 찾았어요", dose: "AI가 말한 함량이 다이소 제품에도 그런지 알 수 없어요" }[st];
+  return `<a href="${link(t.id)}"><b>${rank(t)}</b><span>${esc(t.name)}<small>${esc(why)}</small></span></a>`;
 }
 
 export function home(data, kinds, link, kindLink) {
-  const co = data.mode === "company", yes = yesCount(data), few = co ? 0 : count(data, "few"), dose = co ? 0 : count(data, "dose"), none = co ? 0 : count(data, "none");
+  const co = data.mode === "company", yes = yesCount(data), ok = (t) => ["yes", "alt"].includes(statusOf(t, data));
   return `<nav class="tabs" aria-label="화장품 종류">${kinds.map((k) => `<a href="${kindLink(k)}"${k.key === data.key ? ' aria-current="page"' : ""}>${esc(k.tab)}</a>`).join("")}</nav>
 <section class="first"><p class="kick">AI가 추천한 ${data.noun}</p><h1 class="num">${headline(data)}<br>${tail(data)} <em>${yes}개</em></h1>
-<p class="lead">${co ? `${josa(data.noun, "은", "는")} 성분보다 색과 사용감이 중요해서, 같은 회사가 다이소에도 같은 종류를 냈는지 먼저 봤어요. 없으면 AI가 따로 추천한 같은 종류의 다이소 제품을 보여줘요. 같은 제품이라는 뜻은 아니에요.` : `AI가 그 ${josa(data.noun, "을", "를")} 꼽은 이유를 성분으로 찾아, 다이소 ${data.noun} ${data.daiso.length}개와 비교했어요. 효과가 같다는 뜻은 아니에요.`}</p></section>
-${data.direct.length ? `<section><h2>AI가 직접 말한 다이소 제품</h2>${data.direct.map((d) => `<div class="dir"><div>${d.url ? `<a href="${esc(d.url)}">${esc(d.name)}</a>` : `<b>${esc(d.name)}</b>`}<span>${won(d.price)}</span></div><p>“${esc(d.quote.text)}”</p><small>${src(d.quote, data)}<br>AI 답변 ${data.answers}개 중 ${d.answers}개에 나왔어요 (${d.ais.map(esc).join(", ")})</small></div>`).join("")}</section>` : ""}
-<section><h2>AI 추천 순위대로 보기</h2>${co ? `<div class="leg"><span>같은 회사 ${count(data, "yes")}개: 그 회사가 다이소용으로 낸 같은 종류</span><span>AI가 추천 ${count(data, "alt")}개: 회사는 다르지만 AI가 추천한 같은 종류</span></div>` : `<div class="leg"><span>초록색: 다이소에도 있는 성분</span><span>회색: 다이소에 없거나 비교하지 않은 성분</span></div>`}<div class="lst">${data.top.map((t) => row(t, data, link)).join("")}</div>
-<small>순위는 GenRank.com ${esc(data.rankName)} 순위예요.${few ? ` AI가 말한 성분 이유가 2개 미만인 ${few}개는 판정하지 않았어요.` : ""}${none ? ` 성분표를 찾지 못한 ${none}개도 판정하지 않았어요.` : ""}${dose ? ` AI가 함량을 이유로 든 ${dose}개는 개수에 넣지 않았어요.` : ""}${data.top.some((t) => t.rankLabel) ? " 이름만 조금 다른 같은 제품은 한 줄로 합쳤어요." : ""}</small></section>
+<p class="lead">AI 추천템 옆에 대신 볼 만한 다이소 제품을 붙였어요. ${co ? "똑같은 제품이라는 뜻은 아니에요." : "효과가 같다는 뜻은 아니에요."}</p></section>
+<section><h2>대신 볼 만한 다이소 제품</h2><div class="pairs">${data.top.filter(ok).map((t) => pair(t, data, link)).join("")}</div></section>
+${yes < data.top.length ? `<section><h2>${data.top.length - yes}개는 못 찾았어요</h2><div class="miss">${data.top.filter((t) => !ok(t)).map((t) => miss(t, data, link)).join("")}</div>
+<small>순위는 GenRank.com ${esc(data.rankName)} 순위예요.${data.top.some((t) => t.rankLabel) ? " 이름만 조금 다른 같은 제품은 하나로 합쳤어요." : ""}</small></section>` : ""}
+${data.direct.length ? `<section><h2>AI가 먼저 다이소 제품을 추천하기도 했어요</h2><div class="says">${data.direct.map((d, i) => `<div class="b"><span class="pic">${art(shapeOf(d.name), 1, "다이소", `d${data.key}${i}`)}</span><div><b>${d.url ? `<a href="${esc(d.url)}">${esc(d.name)}</a>` : esc(d.name)}</b><span class="pr">${won(d.price)}</span><small>AI 답변 ${d.answers}개에 나왔어요<br><a href="${GR}/q/${d.quote.question}">${esc(d.quote.ai)} 답변 보기</a> (${date(d.quote.week)} 주)</small></div></div>`).join("")}</div></section>` : ""}
 <section><h2>이렇게 정했어요</h2><p>최근 4주 동안 AI가 ${esc(data.noun)} 질문 ${data.asked}개에 답한 ${data.answers}개를 읽었어요.${co ? "" : " 그 제품을 두고 말한 성분만 고르고, 실제 성분표에도 있는 것만 이유로 셌어요."}</p>
-${co ? `<p>다이소 브랜드를 만든 회사는 다이소몰 표시와 기사로 확인했어요. 마스카라는 마스카라끼리, 쿠션은 쿠션끼리처럼 같은 종류일 때만 셌어요. ${data.group}는 같은 아모레퍼시픽 그룹이지만 다른 브랜드라서 “같은 회사”로 세지 않았어요.</p><p>“AI가 추천”은 회사가 달라요. 같은 4주 동안 AI가 ${esc(data.noun)} 질문에 답하며 이름을 말한 다이소 제품만 골랐어요.</p>` : `<p>성분 이유가 2개 이상, 그리고 절반 이상 다이소 ${data.noun} 하나에도 있으면 “있음”이에요.${data.top.some((t) => t.unit === "매") ? " 토너는 토너끼리, 패드는 패드끼리 비교했어요." : ""} “촉촉해요” 같은 사용감은 성분표로 확인할 수 없어 계산에서 뺐어요. 거의 모든 제품에 든 글리세린도 뺐어요.</p>`}</section>`;
+${co ? `<p>${josa(data.noun, "은", "는")} 성분보다 색과 사용감이 중요해서, 같은 회사가 다이소에도 같은 종류를 냈는지 먼저 봤어요.</p><p>다이소 브랜드를 만든 회사는 다이소몰 표시와 기사로 확인했어요. 마스카라는 마스카라끼리, 쿠션은 쿠션끼리처럼 같은 종류일 때만 셌어요. ${data.group}는 같은 아모레퍼시픽 그룹이지만 다른 브랜드라서 “같은 회사”로 세지 않았어요.</p><p>“AI가 추천”은 회사가 달라요. 같은 4주 동안 AI가 ${esc(data.noun)} 질문에 답하며 이름을 말한 다이소 제품만 골랐어요.</p>` : `<p>성분 이유가 2개 이상, 그리고 절반 이상 다이소 ${data.noun} 하나에도 있으면 “있음”이에요.${data.top.some((t) => t.unit === "매") ? " 토너는 토너끼리, 패드는 패드끼리 비교했어요." : ""} “촉촉해요” 같은 사용감은 성분표로 확인할 수 없어 계산에서 뺐어요. 거의 모든 제품에 든 글리세린도 뺐어요.</p><p>AI가 말한 성분 이유가 2개 미만이거나 함량을 이유로 든 제품은 판정하지 않았어요.</p>`}</section>`;
 }
 
 const quotes = (t, data) => `<section><p class="who2">AI가 한 말</p><h2>AI는 이래서 꼽았어요</h2>${t.quotes.map((x) => `<blockquote>“${esc(x.text)}”<small>${src(x, data)}</small></blockquote>`).join("")}
@@ -65,7 +78,7 @@ const back = (data, homeLink) => `<a class="back" href="${homeLink}">← ${data.
 function detailCompany(t, data, homeLink) {
   const s = t.same, al = t.alt, d = s || al;
   return `<section class="first">${back(data, homeLink)}<p class="kick">AI 추천 ${t.rank}위, ${esc(t.name)}</p><h1>${s ? `같은 회사가 다이소에도 ${josa(t.type, "을", "를")} 냈어요` : al ? `같은 회사 제품은 없지만, AI가 추천한 다이소 ${josa(t.type, "이", "가")} 있어요` : `다이소에서 같은 회사 ${josa(t.type, "을", "를")} 못 찾았어요`}</h1>
-${d ? `<div class="goods">${[{ who: `AI 추천 ${t.rank}위`, label: t.company, name: t.name, price: t.price, sub: [t.size, t.priceNote] }, { who: "다이소", label: s ? s.brand : "다이소", name: d.name, price: d.price, sub: [d.size] }].map((p, i) => `<div class="${"ab"[i]}"><span class="pic">${art(t.type === "쿠션" || t.type === "아이 팔레트" ? "jar" : "tint", i, p.label, t.id)}</span><span class="who">${p.who}</span><span class="nm">${esc(p.name)}</span><span class="pr">${p.price ? won(p.price) : "가격 확인 중"}</span><small>${p.sub.filter(Boolean).map(esc).join(", ")}</small></div>`).join("")}</div>` : t.price ? `<p class="lead">${won(t.price)}, ${esc(t.size)} (${esc(t.priceNote)})</p>` : ""}</section>
+${d ? `<div class="goods">${[{ who: `AI 추천 ${t.rank}위`, label: t.company, name: t.name, price: t.price, sub: [t.size, t.priceNote] }, { who: "다이소", label: s ? s.brand : "다이소", name: d.name, price: d.price, sub: [d.size] }].map((p, i) => `<div class="${"ab"[i]}"><span class="pic">${art(shapeOf(t.type), i, p.label, t.id)}</span><span class="who">${p.who}</span><span class="nm">${esc(p.name)}</span><span class="pr">${p.price ? won(p.price) : "가격 확인 중"}</span><small>${p.sub.filter(Boolean).map(esc).join(", ")}</small></div>`).join("")}</div>` : t.price ? `<p class="lead">${won(t.price)}, ${esc(t.size)} (${esc(t.priceNote)})</p>` : ""}</section>
 ${quotes(t, data)}
 ${!s && al ? `<section><p class="who2">AI가 한 말</p><h2>이 다이소 제품도 AI가 말했어요</h2><blockquote>“${esc(al.quote.text)}”<small>${src(al.quote, data)}</small></blockquote><small>${esc(data.noun)} 답변 ${data.answers}개 중 ${al.answers}개에 나왔어요 (${al.ais.map(esc).join(", ")})</small></section>` : ""}
 <section><p class="who2">우리가 확인한 것</p>${s ? `<h2>왜 같은 회사인가요</h2><p>${esc(s.proof)} <a href="${esc(s.proofUrl)}">확인한 곳</a></p><p>회사가 같아도 색, 지속력, 성분은 다를 수 있어요. 매장에서 먼저 확인해 보세요.</p>` : `<h2>찾아본 범위</h2><p>다이소에서 ${esc(josa(t.company, "이", "가"))} 낸 ${esc(josa(t.type, "을", "를"))} 찾지 못했어요. ${esc(t.near || "")} 새로 나왔을 수도 있어요.</p>${al ? `<p>${esc(josa(al.name, "은", "는"))} 회사가 다른 제품이에요. 같은 종류라는 것과 가격만 확인했고, ${esc(t.name)}처럼 표현되는지는 비교하지 않았어요.${al.note ? ` ${esc(al.note)}` : ""}</p>` : ""}`}
