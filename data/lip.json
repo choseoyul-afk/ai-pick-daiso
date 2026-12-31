@@ -96,7 +96,29 @@
     "proofUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396"
    },
    "type": "립",
-   "alt": null
+   "claimUrl": "https://www.glowpick.com/products/173327",
+   "features": [
+    {
+     "name": "지속력",
+     "ok": true,
+     "quote": {
+      "text": "지속력 끝판왕을 논할 때 절대 빠지지 않는 제품입니다.",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-lip-best-general"
+     }
+    },
+    {
+     "name": "물에 번지지 않음",
+     "ok": true,
+     "quote": {
+      "text": "쇼킹립은 워터프루프 제품이고",
+      "ai": "네이버 AI탭",
+      "week": "2026-12-06",
+      "question": "beauty-lip-best-general"
+     }
+    }
+   ]
   },
   {
    "id": "mac",
@@ -119,7 +141,7 @@
    ],
    "same": null,
    "type": "립",
-   "alt": null
+   "features": []
   },
   {
    "id": "romand",
@@ -142,7 +164,7 @@
    ],
    "same": null,
    "type": "립",
-   "alt": null
+   "features": []
   },
   {
    "id": "peripera",
@@ -173,7 +195,29 @@
     "proofUrl": "https://www.onews.tv/news/articleView.html?idxno=204038"
    },
    "type": "립",
-   "alt": null
+   "claimUrl": "https://www.glowpick.com/products/177360",
+   "features": [
+    {
+     "name": "맑은 광택",
+     "ok": true,
+     "quote": {
+      "text": "처음에는 예쁜 물빛 광택과 촉촉함이 올라오는데",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-lip-best-general"
+     }
+    },
+    {
+     "name": "촉촉함",
+     "ok": false,
+     "quote": {
+      "text": "촉촉하고 맑은 광택감을 원할 때",
+      "ai": "ChatGPT",
+      "week": "2026-12-06",
+      "question": "beauty-lip-transactional-general"
+     }
+    }
+   ]
   },
   {
    "id": "3ce",
@@ -196,7 +240,7 @@
    ],
    "same": null,
    "type": "립",
-   "alt": null
+   "features": []
   },
   {
    "id": "etude",
@@ -227,7 +271,39 @@
     "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
    },
    "type": "립",
-   "alt": null
+   "claimUrl": "https://www.glowpick.com/products/188015",
+   "features": [
+    {
+     "name": "보송한 마무리",
+     "ok": false,
+     "quote": {
+      "text": "수분감 있게 발리면서 보송하게 픽싱되는 타입입니다.",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-lip-best-general"
+     }
+    },
+    {
+     "name": "지속력",
+     "ok": true,
+     "quote": {
+      "text": "입술에 밀착되어 지속력이 매우 뛰어납니다.",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-lip-best-general"
+     }
+    },
+    {
+     "name": "묻어남 적음",
+     "ok": false,
+     "quote": {
+      "text": "컵이나 마스크 등에 묻어남이 적고",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-lip-best-general"
+     }
+    }
+   ]
   },
   {
    "id": "juicy",
@@ -250,23 +326,44 @@
    ],
    "same": null,
    "type": "틴트",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/178140",
+   "features": [
+    {
+     "name": "촉촉함",
+     "ok": true,
+     "quote": {
+      "text": "촉촉하고 윤기 있는 쪽: 롬앤 더 쥬시 래스팅 틴트",
+      "ai": "ChatGPT",
+      "week": "2026-12-27",
+      "question": "beauty-lip-best-general"
+     }
+    },
+    {
+     "name": "윤기",
+     "ok": true,
+     "quote": {
+      "text": "촉촉하고 윤기 있는 쪽: 롬앤 더 쥬시 래스팅 틴트",
+      "ai": "ChatGPT",
+      "week": "2026-12-27",
+      "question": "beauty-lip-best-general"
+     }
+    },
+    {
+     "name": "가벼움",
+     "ok": false,
+     "quote": {
+      "text": "얇고 가볍게 발리며 수분감 있게 표현",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-20",
+      "question": "beauty-lip-transactional-general"
+     }
+    }
+   ],
+   "feat": {
     "name": "프릴루드 딘토 라벨르 로즈 플럼핑 립틴트",
     "price": 5000,
     "size": "5g",
-    "url": "https://www.glowpick.com/stores/42?cate1Id=3&cate2Id=15",
-    "quote": {
-     "ai": "구글 AI 개요",
-     "question": "beauty-lip-transactional-general",
-     "week": "2026-12-27",
-     "text": "글로시한 마무리감으로 도톰한 입술 연출에 좋으며"
-    },
-    "answers": 4,
-    "ais": [
-     "Claude",
-     "구글 AI 개요"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/178140"
    }
   },
   {
@@ -290,7 +387,7 @@
    ],
    "same": null,
    "type": "립",
-   "alt": null
+   "features": []
   },
   {
    "id": "colorgram",
@@ -313,7 +410,7 @@
    ],
    "same": null,
    "type": "틴트",
-   "alt": {
+   "ref": {
     "name": "홀리카홀리카 소프튠 누디 워터 틴트",
     "price": 3000,
     "size": "4ml",
@@ -330,7 +427,8 @@
      "구글 AI 개요"
     ],
     "note": "워터 틴트라 보송한 블러 틴트와는 마무리가 다를 수 있어요."
-   }
+   },
+   "features": []
   },
   {
    "id": "laneige",
@@ -353,7 +451,7 @@
    ],
    "same": null,
    "type": "립",
-   "alt": null
+   "features": []
   }
  ],
  "group": "헤라, 라네즈와 에뛰드"

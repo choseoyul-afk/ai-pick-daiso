@@ -15,15 +15,23 @@ test("순위가 빠짐없이 있다 (세럼 6위는 5위와 합침)", () => {
 });
 test("AI 인용문에 어느 AI, 어느 질문, 어느 주인지 있다", () => { for (const k of kinds) for (const q of [...k.top.flatMap((t) => t.quotes), ...k.direct.map((d) => d.quote)]) { assert.ok(q.ai && k.questions[q.question], q.text); assert.match(q.week, /^\d{4}-\d\d-\d\d$/); } });
 test("같은 회사라고 한 제품에는 확인한 곳이 있다", () => { for (const t of [lip, base, eye].flatMap((k) => k.top)) if (t.same) assert.match(t.same.proofUrl, /^https:/); });
-test("화면에 쓰는 크림 판정", () => assert.deepEqual(got(cream), { aestura: "yes vtpdrn 4/4", illiyoon: "yes fusidum 4/4", torriden: "few", drg: "yes fusidum 3/3", oasis: "few", squalane: "yes vtpdrn 3/3", bioheal: "no fusidum 1/2", sulwhasoo: "few", physiogel: "few", laroche: "yes fusidum 2/3" }));
+test("화면에 쓰는 크림 판정", () => assert.deepEqual(got(cream), { aestura: "yes vtpdrn 4/4", illiyoon: "yes fusidum 4/4", torriden: "few", drg: "yes fusidum 3/3", oasis: "few", squalane: "yes vtpdrn 3/3", bioheal: "no fusidum 1/2", sulwhasoo: "few", physiogel: "few", laroche: "yes fusidum-sos 2/3" }));
 test("화면에 쓰는 세럼 판정", () => assert.deepEqual(got(serum), { iope: "yes boncept 2/3", "torriden-serum": "yes editor 3/3", goodal: "yes dropbe 2/3", cosrx13: "dose cledam 4/4", cosrx23: "dose cledam 3/3", "innisfree-c": "yes dropbe 2/3", "innisfree-retinol": "yes boncept 3/3", numbuzin: "yes vtgluta 4/6", birch: "no editor 1/2" }));
 test("화면에 쓰는 토너 판정", () => assert.deepEqual(got(toner), { "mochi-toner": "yes jm 2/2", "dokdo-toner": "few", "beplain-toner": "few", "abib-pad": "yes jmpad 2/3", "torriden-toner": "yes jm 3/3", "anua-pad": "no medipeel 1/2", "mediheal-pad": "no medipeel 1/2", "drdifferent-toner": "few", "celimax-pad": "yes calamine 2/3", "carrot-pad": "few" }));
 test("화면에 쓰는 색조 개수", () => assert.deepEqual([lip, base, eye].map((k) => k.top.filter((t) => t.same).map((t) => t.id)), [["tonymoly", "peripera", "etude"], ["nuder"], ["curlfix", "simpliner", "clio-palette"]]));
-test("다이소 대안을 찾은 개수와 AI 인용", () => { assert.deepEqual([lip, base, eye].map((k) => k.top.filter((t) => statusOf(t, k) !== "no").length), [5, 8, 9]); for (const t of [lip, base, eye].flatMap((k) => k.top)) if (t.alt) assert.ok(!t.same && t.alt.answers > 0 && t.alt.quote.text && /^https:/.test(t.alt.url), t.id); });
+test("특징 비교는 2개 이상, 절반 이상 겹칠 때만 보여준다", () => {
+  assert.deepEqual([lip, base, eye].map((k) => k.top.filter((t) => statusOf(t, k) === "feat").map((t) => t.id)), [["juicy"], ["blackcushion", "killcover", "allnighter", "beglow", "alldaytight", "waterglow"], ["killlash", "innisfree-brow", "wakemake-brow", "killbrow", "hanall"]]);
+  for (const k of [lip, base, eye]) for (const t of k.top) {
+    for (const f of t.features) assert.ok(f.quote.text && f.quote.ai && k.questions[f.quote.question], `${t.id} ${f.name}`);
+    if (t.features.length) assert.match(t.claimUrl, /^https:/, t.id);
+    if (t.feat) { const ok = t.features.filter((f) => f.ok).length; assert.ok(!t.same && ok >= 2 && ok * 2 >= t.features.length, t.id); }
+  }
+});
+test("다이소 크림과 세럼을 각각 13개 확인했다", () => assert.deepEqual([cream.daiso.length, serum.daiso.length, toner.daiso.length], [13, 13, 13]));
 const every = kinds.flatMap((k) => k.top.map((t) => compare(t, k))), ins = J("insights");
-test("비교 유형이 섞이지 않고, AI 별도 추천은 기준 충족으로 세지 않는다", () => {
-  assert.equal(every.length, 59); assert.equal(every.filter((c) => c.met).length, 22);
-  for (const c of every) { assert.equal(c.type === "ingredient", c.k.mode !== "company", c.t.id); if (["ai", "none"].includes(c.type)) assert.equal(c.met, false, c.t.id); if (c.type === "ingredient" && c.met) assert.ok(c.j.best.same.length >= 2 && c.j.best.same.length * 2 >= c.j.real.length); }
+test("비교 유형이 섞이지 않고, 못 찾은 제품은 기준 충족으로 세지 않는다", () => {
+  assert.equal(every.length, 59); assert.equal(every.filter((c) => c.met).length, 34);
+  for (const c of every) { assert.equal(c.type === "ingredient", c.k.mode !== "company", c.t.id); if (c.type === "none") assert.equal(c.met, false, c.t.id); if (c.type === "ingredient" && c.met) assert.ok(c.j.best.same.length >= 2 && c.j.best.same.length * 2 >= c.j.real.length); }
 });
 test("가격이 없으면 차이를 계산하지 않고, 있으면 정확하다", () => { assert.equal(every.filter((c) => !c.t.price).length, 12); for (const c of every) if (!c.t.price || !c.d) assert.equal(c.gap, null, c.t.id); else assert.equal(c.gap, c.t.price - c.d.price, c.t.id); });
 test("AI별 개수와 주별 개수의 합이 같다", () => {

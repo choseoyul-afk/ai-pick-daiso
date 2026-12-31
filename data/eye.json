@@ -80,7 +80,29 @@
     "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
    },
    "near": "",
-   "alt": null
+   "claimUrl": "https://www.glowpick.com/products/179199",
+   "features": [
+    {
+     "name": "컬 유지",
+     "ok": true,
+     "quote": {
+      "text": "강력한 컬링 고정력을 자랑하는 제품입니다.",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "번짐 방지",
+     "ok": true,
+     "quote": {
+      "text": "강력한 워터프루프와 24시간 컬 고정 기술로",
+      "ai": "구글 AI 개요",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    }
+   ]
   },
   {
    "id": "killlash",
@@ -104,22 +126,44 @@
    ],
    "same": null,
    "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 마스카라는 없었어요.",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/179199",
+   "features": [
+    {
+     "name": "컬 유지",
+     "ok": true,
+     "quote": {
+      "text": "아침에 올린 컬이 저녁까지 유지되는 점이",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "번짐 방지",
+     "ok": true,
+     "quote": {
+      "text": "슈퍼프루프 기능으로 눈 밑 번짐에 강하며",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "볼륨",
+     "ok": false,
+     "quote": {
+      "text": "오래가면서 또렷하고 풍성한 연출을 원할 때.",
+      "ai": "ChatGPT",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    }
+   ],
+   "feat": {
     "name": "플레이101 엣지 컬 틴트 마스카라",
     "price": 5000,
     "size": "3g",
-    "url": "https://www.glowpick.com/products/179199",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-eye-makeup-best-general-4",
-     "week": "2026-12-27",
-     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다."
-    },
-    "answers": 2,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/179199"
    }
   },
   {
@@ -152,7 +196,50 @@
     "proofUrl": "https://www.insight.co.kr/news/466939"
    },
    "near": "",
-   "alt": null
+   "claimUrl": "https://unpa.me/products/149677-eye-drawing-gel-pencil-liner",
+   "features": [
+    {
+     "name": "번짐 방지",
+     "ok": false,
+     "quote": {
+      "text": "유분에 강해 시간이 지나도 지저분하게 번지지 않고",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general"
+     }
+    },
+    {
+     "name": "얇은 심",
+     "ok": false,
+     "quote": {
+      "text": "초슬림 심(2mm)으로 제작되어",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general"
+     }
+    },
+    {
+     "name": "부드러운 발림",
+     "ok": false,
+     "quote": {
+      "text": "부드럽게 잘 그려지는 펜슬로 추천되었고",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general"
+     }
+    }
+   ],
+   "also": {
+    "name": "머지 렛츠 픽싱 슬림 젤 아이라이너",
+    "price": 3000,
+    "size": "0.05g",
+    "url": "https://www.glowpick.com/products/175917",
+    "ok": [
+     "번짐 방지",
+     "얇은 심",
+     "부드러운 발림"
+    ]
+   }
   },
   {
    "id": "innisfree-brow",
@@ -176,23 +263,44 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/137885",
+   "features": [
+    {
+     "name": "그리기 쉬움",
+     "ok": true,
+     "quote": {
+      "text": "납작한 형태라 그리기가 쉽고 색이 자연스럽다는 후기가 있어요.",
+      "ai": "네이버 AI탭",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "연하고 자연스러운 색",
+     "ok": true,
+     "quote": {
+      "text": "납작한 형태라 그리기가 쉽고 색이 자연스럽다는 후기가 있어요.",
+      "ai": "네이버 AI탭",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "넓은 면으로 채우기",
+     "ok": false,
+     "quote": {
+      "text": "펜슬을 뉘어서 넓은 면으로 슥슥 채우면",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    }
+   ],
+   "feat": {
     "name": "태그 슬림 브로우 펜슬",
     "price": 3000,
     "size": "0.06g",
-    "url": "https://www.glowpick.com/products/137885",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-eye-makeup-best-general-3",
-     "week": "2026-12-20",
-     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
-    },
-    "answers": 4,
-    "ais": [
-     "네이버 AI 브리핑",
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/137885"
    }
   },
   {
@@ -225,7 +333,39 @@
     "proofUrl": "https://www.insight.co.kr/news/466939"
    },
    "near": "",
-   "alt": null
+   "claimUrl": "https://www.glowpick.com/products/176944",
+   "features": [
+    {
+     "name": "고운 입자",
+     "ok": false,
+     "quote": {
+      "text": "입자가 곱고 맑게 쌓이는 제형으로",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "내 톤에 맞는 색 구성",
+     "ok": false,
+     "quote": {
+      "text": "웜톤부터 쿨톤까지 다양한 색상 구성",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "부드러운 발림",
+     "ok": true,
+     "quote": {
+      "text": "더욱 고운 입자와 부드러운 블렌딩 감으로",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-eye-makeup-best-general-2"
+     }
+    }
+   ]
   },
   {
    "id": "wakemake-palette",
@@ -249,7 +389,7 @@
    ],
    "same": null,
    "near": "",
-   "alt": null
+   "features": []
   },
   {
    "id": "wakemake-brow",
@@ -273,23 +413,44 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/137885",
+   "features": [
+    {
+     "name": "그리기 쉬움",
+     "ok": true,
+     "quote": {
+      "text": "초보자가 슥슥 채워 그리기에 가장 부담 없는",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "연하고 자연스러운 색",
+     "ok": true,
+     "quote": {
+      "text": "뭉침 없이 은은하고 자연스럽게 발색됩니다.",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "고른 발색",
+     "ok": false,
+     "quote": {
+      "text": "발색이 고르다는 평이에요.",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    }
+   ],
+   "feat": {
     "name": "태그 슬림 브로우 펜슬",
     "price": 3000,
     "size": "0.06g",
-    "url": "https://www.glowpick.com/products/137885",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-eye-makeup-best-general-3",
-     "week": "2026-12-20",
-     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
-    },
-    "answers": 4,
-    "ais": [
-     "네이버 AI 브리핑",
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/137885"
    }
   },
   {
@@ -314,23 +475,44 @@
    ],
    "same": null,
    "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 아이브로우는 없었어요.",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/137885",
+   "features": [
+    {
+     "name": "그리기 쉬움",
+     "ok": true,
+     "quote": {
+      "text": "힘 조절이 쉬운 편이라는 평이 많아요.",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "연하고 자연스러운 색",
+     "ok": true,
+     "quote": {
+      "text": "과하게 진해지는 것을 막아준다고 해요.",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "넓은 면으로 채우기",
+     "ok": false,
+     "quote": {
+      "text": "넓은 면으로 눈썹을 채우고 뾰족한 부분으로 꼬리를 그릴 수 있다는 점도",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-eye-makeup-best-general-3"
+     }
+    }
+   ],
+   "feat": {
     "name": "태그 슬림 브로우 펜슬",
     "price": 3000,
     "size": "0.06g",
-    "url": "https://www.glowpick.com/products/137885",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-eye-makeup-best-general-3",
-     "week": "2026-12-20",
-     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
-    },
-    "answers": 4,
-    "ais": [
-     "네이버 AI 브리핑",
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/137885"
    }
   },
   {
@@ -355,7 +537,7 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "ref": {
     "name": "머지 렛츠 픽싱 슬림 젤 아이라이너",
     "price": 3000,
     "size": "0.05g",
@@ -372,7 +554,8 @@
      "Gemini"
     ],
     "note": ""
-   }
+   },
+   "features": []
   },
   {
    "id": "hanall",
@@ -396,22 +579,44 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/179199",
+   "features": [
+    {
+     "name": "컬 유지",
+     "ok": true,
+     "quote": {
+      "text": "깔끔하게 올라간 컬을 단단하게 고정합니다.",
+      "ai": "구글 AI 개요",
+      "week": "2026-12-27",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "번짐 방지",
+     "ok": true,
+     "quote": {
+      "text": "픽스된 후에는 번짐이나 가루 날림이 적어",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "가벼움",
+     "ok": false,
+     "quote": {
+      "text": "무게감이 거의 느껴지지 않을 정도로 가볍게",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-eye-makeup-best-general-4"
+     }
+    }
+   ],
+   "feat": {
     "name": "플레이101 엣지 컬 틴트 마스카라",
     "price": 5000,
     "size": "3g",
-    "url": "https://www.glowpick.com/products/179199",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-eye-makeup-best-general-4",
-     "week": "2026-12-27",
-     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다."
-    },
-    "answers": 2,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/179199"
    }
   }
  ]

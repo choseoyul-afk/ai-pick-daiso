@@ -96,7 +96,49 @@
     "proofUrl": "https://www.wikitree.co.kr/articles/1108534"
    },
    "near": "",
-   "alt": null
+   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072799",
+   "features": [
+    {
+     "name": "광채",
+     "ok": true,
+     "quote": {
+      "text": "맑고 투명한 윤광을 살려주면서도 밀착 커버가 가능해",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "커버력",
+     "ok": false,
+     "quote": {
+      "text": "맑고 투명한 윤광을 살려주면서도 밀착 커버가 가능해",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "밀착력",
+     "ok": false,
+     "quote": {
+      "text": "맑고 투명한 윤광을 살려주면서도 밀착 커버가 가능해",
+      "ai": "Gemini",
+      "week": "2026-12-13",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    }
+   ],
+   "also": {
+    "name": "프릴루드 딘토 운초 블러래디언스 쿠션",
+    "price": 5000,
+    "size": "15g",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1071670",
+    "ok": [
+     "광채",
+     "커버력"
+    ]
+   }
   },
   {
    "id": "porefessional",
@@ -120,7 +162,7 @@
    ],
    "same": null,
    "near": "",
-   "alt": null
+   "features": []
   },
   {
    "id": "doublewear",
@@ -144,7 +186,7 @@
    ],
    "same": null,
    "near": "",
-   "alt": null
+   "features": []
   },
   {
    "id": "blackcushion",
@@ -168,22 +210,54 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/168150",
+   "features": [
+    {
+     "name": "커버력",
+     "ok": true,
+     "quote": {
+      "text": "커버력과 함께 얇고 세련된 세미매트 표현을 원할 때.",
+      "ai": "ChatGPT",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "보송한 마무리",
+     "ok": true,
+     "quote": {
+      "text": "커버력과 함께 얇고 세련된 세미매트 표현을 원할 때.",
+      "ai": "ChatGPT",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "밀착력",
+     "ok": true,
+     "quote": {
+      "text": "밀착력과 지속력을 중요하게 생각하는 분들에게 적합하다는 평가가",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "지속력",
+     "ok": false,
+     "quote": {
+      "text": "밀착력과 지속력을 중요하게 생각하는 분들에게 적합하다는 평가가",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    }
+   ],
+   "feat": {
     "name": "태그 벨벳 커버 쿠션",
     "price": 5000,
     "size": "15g",
-    "url": "https://www.glowpick.com/products/168150",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-2",
-     "week": "2026-12-13",
-     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다."
-    },
-    "answers": 1,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/168150"
    }
   },
   {
@@ -208,22 +282,54 @@
    ],
    "same": null,
    "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 쿠션은 없었어요.",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/168150",
+   "features": [
+    {
+     "name": "커버력",
+     "ok": true,
+     "quote": {
+      "text": "커버력을 중심으로 보송하게 마무리되는 대표 라인업이에요",
+      "ai": "구글 AI 개요",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "보송한 마무리",
+     "ok": true,
+     "quote": {
+      "text": "커버력을 중심으로 보송하게 마무리되는 대표 라인업이에요",
+      "ai": "구글 AI 개요",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "밀착력",
+     "ok": true,
+     "quote": {
+      "text": "세미 매트하게 밀착되어 묻어남이 적고",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    },
+    {
+     "name": "묻어남 적음",
+     "ok": false,
+     "quote": {
+      "text": "세미 매트하게 밀착되어 묻어남이 적고",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-2"
+     }
+    }
+   ],
+   "feat": {
     "name": "태그 벨벳 커버 쿠션",
     "price": 5000,
     "size": "15g",
-    "url": "https://www.glowpick.com/products/168150",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-2",
-     "week": "2026-12-13",
-     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다."
-    },
-    "answers": 1,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/168150"
    }
   },
   {
@@ -248,22 +354,34 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/176081",
+   "features": [
+    {
+     "name": "화장 고정",
+     "ok": true,
+     "quote": {
+      "text": "강력한 픽싱력으로 오랜 시간 메이크업을 안정적으로 고정해준다는",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    },
+    {
+     "name": "피지에 무너지지 않음",
+     "ok": true,
+     "quote": {
+      "text": "피지 등 외부 자극에도 화장이 무너지지 않도록",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    }
+   ],
+   "feat": {
     "name": "태그 벨벳 세팅 픽서",
     "price": 5000,
     "size": "100ml",
-    "url": "https://www.glowpick.com/products/176081",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-6",
-     "week": "2026-12-20",
-     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
-    },
-    "answers": 2,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
+    "url": "https://www.glowpick.com/products/176081"
    }
   },
   {
@@ -288,7 +406,8 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
+   "claimUrl": "https://www.glowpick.com/products/169096",
+   "ref": {
     "name": "드롭비 컬러즈 커버 픽 컨실러",
     "price": 3000,
     "size": "4.5g",
@@ -304,7 +423,39 @@
      "Claude"
     ],
     "note": ""
-   }
+   },
+   "features": [
+    {
+     "name": "촉촉함",
+     "ok": false,
+     "quote": {
+      "text": "촉촉하고 끼임이 없으며 얇게 발려 들뜸도 적다는 평이 있습니다.",
+      "ai": "Claude",
+      "week": "2026-12-20",
+      "question": "beauty-base-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "얇은 발림",
+     "ok": false,
+     "quote": {
+      "text": "촉촉하고 끼임이 없으며 얇게 발려 들뜸도 적다는 평이 있습니다.",
+      "ai": "Claude",
+      "week": "2026-12-20",
+      "question": "beauty-base-makeup-best-general-3"
+     }
+    },
+    {
+     "name": "들뜸 적음",
+     "ok": true,
+     "quote": {
+      "text": "촉촉하고 끼임이 없으며 얇게 발려 들뜸도 적다는 평이 있습니다.",
+      "ai": "Claude",
+      "week": "2026-12-20",
+      "question": "beauty-base-makeup-best-general-3"
+     }
+    }
+   ]
   },
   {
    "id": "beglow",
@@ -328,22 +479,54 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
-    "name": "태그 벨벳 커버 쿠션",
+   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1071670",
+   "features": [
+    {
+     "name": "광채",
+     "ok": true,
+     "quote": {
+      "text": "촉촉한 광이 더해져",
+      "ai": "Claude",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "가벼움",
+     "ok": true,
+     "quote": {
+      "text": "너무 무겁거나 끈적이지 않으면서도 얇게 밀착되어",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "밀착력",
+     "ok": false,
+     "quote": {
+      "text": "얇게 밀착되면서 볼륨 있는 광채를 내줘서",
+      "ai": "Claude",
+      "week": "2026-12-13",
+      "question": "beauty-base-makeup-best-general-4"
+     }
+    },
+    {
+     "name": "볼륨",
+     "ok": false,
+     "quote": {
+      "text": "얇게 밀착되면서 볼륨 있는 광채를 내줘서",
+      "ai": "Claude",
+      "week": "2026-12-13",
+      "question": "beauty-base-makeup-best-general-4"
+     }
+    }
+   ],
+   "feat": {
+    "name": "프릴루드 딘토 운초 블러래디언스 쿠션",
     "price": 5000,
     "size": "15g",
-    "url": "https://www.glowpick.com/products/168150",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-2",
-     "week": "2026-12-13",
-     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다."
-    },
-    "answers": 1,
-    "ais": [
-     "Claude"
-    ],
-    "note": "이름처럼 보송한 쪽이라, 촉촉한 광을 찾는다면 마무리가 다를 수 있어요."
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1071670"
    }
   },
   {
@@ -368,22 +551,44 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
-    "name": "태그 벨벳 세팅 픽서",
-    "price": 5000,
-    "size": "100ml",
-    "url": "https://www.glowpick.com/products/176081",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-6",
-     "week": "2026-12-20",
-     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
+   "claimUrl": "https://www.glowpick.com/products/185737",
+   "features": [
+    {
+     "name": "화장 고정",
+     "ok": true,
+     "quote": {
+      "text": "메이크업을 들뜸 없이 밀착시켜 가성비와 지속력이 모두 뛰어난",
+      "ai": "구글 AI 개요",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-6"
+     }
     },
-    "answers": 2,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
+    {
+     "name": "고운 안개 분사",
+     "ok": true,
+     "quote": {
+      "text": "미세한 안개 분사로 얼굴에 뭉침 없이 가볍게 내려앉으며",
+      "ai": "Gemini",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    },
+    {
+     "name": "촉촉함",
+     "ok": true,
+     "quote": {
+      "text": "쏘내추럴 올데이 타이트는 촉촉한 안개 분사",
+      "ai": "네이버 AI탭",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    }
+   ],
+   "feat": {
+    "name": "줌 바이 정샘물 메이크업 픽서",
+    "price": 5000,
+    "size": "50ml",
+    "url": "https://www.glowpick.com/products/185737"
    }
   },
   {
@@ -408,22 +613,54 @@
    ],
    "same": null,
    "near": "",
-   "alt": {
-    "name": "태그 벨벳 세팅 픽서",
-    "price": 5000,
-    "size": "100ml",
-    "url": "https://www.glowpick.com/products/176081",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-6",
-     "week": "2026-12-20",
-     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
+   "claimUrl": "https://www.glowpick.com/products/185737",
+   "features": [
+    {
+     "name": "화장 고정",
+     "ok": true,
+     "quote": {
+      "text": "자연스러운 윤광 연출 및 메이크업 고정",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-06",
+      "question": "beauty-base-makeup-best-general-6"
+     }
     },
-    "answers": 2,
-    "ais": [
-     "Claude"
-    ],
-    "note": "이름처럼 보송한 쪽이라, 촉촉한 광을 찾는다면 마무리가 다를 수 있어요."
+    {
+     "name": "촉촉함",
+     "ok": true,
+     "quote": {
+      "text": "촉촉한 수분감과 은은한 광채를 더해주어",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-20",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    },
+    {
+     "name": "피부 진정",
+     "ok": true,
+     "quote": {
+      "text": "고정력과 함께 피부 진정에도 도움을 줍니다.",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-20",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    },
+    {
+     "name": "광채",
+     "ok": false,
+     "quote": {
+      "text": "촉촉한 수분감과 은은한 광채를 더해주어",
+      "ai": "네이버 AI 브리핑",
+      "week": "2026-12-20",
+      "question": "beauty-base-makeup-best-general-6"
+     }
+    }
+   ],
+   "feat": {
+    "name": "줌 바이 정샘물 메이크업 픽서",
+    "price": 5000,
+    "size": "50ml",
+    "url": "https://www.glowpick.com/products/185737"
    }
   }
  ]

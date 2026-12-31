@@ -17,18 +17,20 @@ export function judge(top, daiso, match) {
   return { real, missing, list, best: list[0], status };
 }
 
-// 색조: 같은 회사가 다이소에도 같은 종류를 냈는지 봅니다. 없으면 AI가 추천한 같은 종류의 다이소 제품(alt)을 보여줍니다. 제품과 성분이 같다는 뜻은 아닙니다.
-export const statusOf = (t, data) => (data.mode === "company" ? (t.same ? "yes" : t.alt ? "alt" : "no") : judge(t, data.daiso, data.match).status);
+// 색조: 성분보다 사용감이 중요해서 다르게 봅니다.
+// 1순위는 같은 회사가 다이소에도 낸 같은 종류(same), 2순위는 AI가 말한 특징이 제품 설명에도 있는 같은 종류(feat)입니다.
+// 특징도 성분과 같은 기준을 씁니다: 2개 이상, 그리고 절반 이상. 제품 설명은 판매하는 쪽이 쓴 글이라 써 본 결과가 아닙니다.
+export const traits = (t) => { const all = t.features || [], ok = all.filter((f) => f.ok); return { all, ok, met: ok.length >= 2 && ok.length * 2 >= all.length }; };
+export const statusOf = (t, data) => (data.mode === "company" ? (t.same ? "yes" : t.feat && traits(t).met ? "feat" : "no") : judge(t, data.daiso, data.match).status);
 
 // 화면에 쓰는 비교 결과를 한 곳에서 만듭니다.
-// type: ingredient(성분 비교) | brand(동일 브랜드) | ai(AI 별도 추천) | none(못 찾음)
-// met: 비교 기준을 충족했는지. AI 별도 추천은 검증한 것이 아니라서 충족으로 세지 않습니다.
+// type: ingredient(성분 비교) | brand(동일 브랜드) | feature(특징 비교) | none(못 찾음)
 export function compare(t, k) {
-  const st = statusOf(t, k), co = k.mode === "company", j = co ? null : judge(t, k.daiso, k.match);
-  const type = !co ? "ingredient" : { yes: "brand", alt: "ai", no: "none" }[st];
-  const d = co ? t.same || t.alt || null : st === "yes" || st === "dose" ? j.best : null;
+  const st = statusOf(t, k), co = k.mode === "company", j = co ? null : judge(t, k.daiso, k.match), f = co ? traits(t) : null;
+  const type = !co ? "ingredient" : { yes: "brand", feat: "feature", no: "none" }[st];
+  const d = co ? { yes: t.same, feat: t.feat, no: null }[st] : st === "yes" || st === "dose" ? j.best : null;
   const gap = d && t.price && d.price ? t.price - d.price : null;
   // 용량 단위가 같을 때만 1ml(1매) 값을 비교합니다.
   const per = d && t.price && t.ml && d.ml ? [t.price / t.ml, d.price / d.ml] : null;
-  return { t, k, st, type, d, j, gap, per, met: st === "yes" };
+  return { t, k, st, type, d, j, f, gap, per, met: st === "yes" || st === "feat" };
 }
