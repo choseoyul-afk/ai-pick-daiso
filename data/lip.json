@@ -118,7 +118,28 @@
       "question": "beauty-lip-best-general"
      }
     }
-   ]
+   ],
+   "one": {
+    "name": "본셉 워터 베일 틴트",
+    "price": 3000,
+    "size": "4.5g",
+    "url": "https://www.glowpick.com/products/173327",
+    "question": "beauty-lip-best-general",
+    "of": 24,
+    "top": 20,
+    "answers": 1,
+    "together": 1,
+    "ais": [
+     "Claude"
+    ],
+    "same": true,
+    "quote": {
+     "text": "4.5g에 3,000원으로 가격 부담이 적고 여러 컬러를 골라 사용하기 좋은 가성비템으로 소개되어 있어요.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-lip-transactional-general"
+    }
+   }
   },
   {
    "id": "mac",
@@ -195,11 +216,11 @@
     "proofUrl": "https://www.onews.tv/news/articleView.html?idxno=204038"
    },
    "type": "립",
-   "claimUrl": "https://www.glowpick.com/products/177360",
+   "claimUrl": "https://www.glowpick.com/products/173327",
    "features": [
     {
      "name": "맑은 광택",
-     "ok": true,
+     "ok": false,
      "quote": {
       "text": "처음에는 예쁜 물빛 광택과 촉촉함이 올라오는데",
       "ai": "Gemini",
@@ -209,7 +230,7 @@
     },
     {
      "name": "촉촉함",
-     "ok": false,
+     "ok": true,
      "quote": {
       "text": "촉촉하고 맑은 광택감을 원할 때",
       "ai": "ChatGPT",
@@ -217,7 +238,29 @@
       "question": "beauty-lip-transactional-general"
      }
     }
-   ]
+   ],
+   "ask": {
+    "name": "본셉 워터 베일 틴트",
+    "price": 3000,
+    "size": "4.5g",
+    "url": "https://www.glowpick.com/products/173327",
+    "question": "beauty-lip-transactional-general",
+    "of": 24,
+    "top": 16,
+    "answers": 5,
+    "together": 2,
+    "ais": [
+     "ChatGPT",
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "4.5g에 3,000원으로 가격 부담이 적고 여러 컬러를 골라 사용하기 좋은 가성비템으로 소개되어 있어요.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-lip-transactional-general"
+    }
+   }
   },
   {
    "id": "3ce",
@@ -303,7 +346,28 @@
       "question": "beauty-lip-best-general"
      }
     }
-   ]
+   ],
+   "one": {
+    "name": "본셉 워터 베일 틴트",
+    "price": 3000,
+    "size": "4.5g",
+    "url": "https://www.glowpick.com/products/173327",
+    "question": "beauty-lip-best-general",
+    "of": 24,
+    "top": 14,
+    "answers": 1,
+    "together": 0,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "4.5g에 3,000원으로 가격 부담이 적고 여러 컬러를 골라 사용하기 좋은 가성비템으로 소개되어 있어요.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-lip-transactional-general"
+    }
+   }
   },
   {
    "id": "juicy",
@@ -359,11 +423,27 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "프릴루드 딘토 라벨르 로즈 플럼핑 립틴트",
     "price": 5000,
     "size": "5g",
-    "url": "https://www.glowpick.com/products/178140"
+    "url": "https://www.glowpick.com/products/178140",
+    "question": "beauty-lip-transactional-general",
+    "of": 24,
+    "top": 13,
+    "answers": 4,
+    "together": 1,
+    "ais": [
+     "Claude",
+     "구글 AI 개요"
+    ],
+    "same": false,
+    "quote": {
+     "text": "글로시한 마무리감으로 도톰한 입술 연출에 좋으며",
+     "ai": "구글 AI 개요",
+     "week": "2026-12-27",
+     "question": "beauty-lip-transactional-general"
+    }
    }
   },
   {
@@ -410,25 +490,30 @@
    ],
    "same": null,
    "type": "틴트",
-   "ref": {
+   "features": [],
+   "ask": {
     "name": "홀리카홀리카 소프튠 누디 워터 틴트",
     "price": 3000,
     "size": "4ml",
-    "url": "https://www.glowpick.com/stores/42?cate1Id=3",
-    "quote": {
-     "ai": "구글 AI 개요",
-     "question": "beauty-lip-transactional-general",
-     "week": "2026-12-20",
-     "text": "다이소몰에서 3,000원이라는 압도적인 가성비로 구매할 수 있습니다."
-    },
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082380",
+    "question": "beauty-lip-transactional-general",
+    "of": 24,
+    "top": 11,
     "answers": 6,
+    "together": 2,
     "ais": [
      "Claude",
      "구글 AI 개요"
     ],
-    "note": "워터 틴트라 보송한 블러 틴트와는 마무리가 다를 수 있어요."
+    "same": false,
+    "quote": {
+     "text": "다이소몰에서 3,000원이라는 압도적인 가성비로 구매할 수 있습니다.",
+     "ai": "구글 AI 개요",
+     "week": "2026-12-20",
+     "question": "beauty-lip-transactional-general"
+    }
    },
-   "features": []
+   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082380"
   },
   {
    "id": "laneige",

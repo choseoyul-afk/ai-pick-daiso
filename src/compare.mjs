@@ -17,20 +17,22 @@ export function judge(top, daiso, match) {
   return { real, missing, list, best: list[0], status };
 }
 
-// 색조: 성분보다 사용감이 중요해서 다르게 봅니다.
-// 1순위는 같은 회사가 다이소에도 낸 같은 종류(same), 2순위는 AI가 말한 특징이 제품 설명에도 있는 같은 종류(feat)입니다.
-// 특징도 성분과 같은 기준을 씁니다: 2개 이상, 그리고 절반 이상. 제품 설명은 판매하는 쪽이 쓴 글이라 써 본 결과가 아닙니다.
+// 색조: 성분보다 사용감이 중요해서 GenRank 답변으로 봅니다.
+// 1순위(ask): AI 추천템이 가장 많이 나온 질문에, 다이소 제품도 답변 2개 이상에서 추천됐는지 봅니다.
+// 2순위(same): 없으면 같은 회사가 다이소에도 낸 같은 종류를 봅니다.
+// 참고(feat): 둘 다 없으면 AI가 말한 특징이 제품 설명에도 2개 이상, 절반 이상 있는지 봅니다. 파는 쪽이 쓴 설명이라 기준 충족으로 세지 않습니다.
 export const traits = (t) => { const all = t.features || [], ok = all.filter((f) => f.ok); return { all, ok, met: ok.length >= 2 && ok.length * 2 >= all.length }; };
-export const statusOf = (t, data) => (data.mode === "company" ? (t.same ? "yes" : t.feat && traits(t).met ? "feat" : "no") : judge(t, data.daiso, data.match).status);
+export const MIN_ANSWERS = 2;
+export const statusOf = (t, data) => (data.mode === "company" ? (t.ask && t.ask.answers >= MIN_ANSWERS ? "ask" : t.same ? "yes" : t.feat && traits(t).met ? "feat" : "no") : judge(t, data.daiso, data.match).status);
 
 // 화면에 쓰는 비교 결과를 한 곳에서 만듭니다.
-// type: ingredient(성분 비교) | brand(동일 브랜드) | feature(특징 비교) | none(못 찾음)
+// type: ingredient(성분 비교) | ask(같은 질문 추천) | brand(동일 브랜드) | feature(특징 참고) | none(못 찾음)
 export function compare(t, k) {
   const st = statusOf(t, k), co = k.mode === "company", j = co ? null : judge(t, k.daiso, k.match), f = co ? traits(t) : null;
-  const type = !co ? "ingredient" : { yes: "brand", feat: "feature", no: "none" }[st];
-  const d = co ? { yes: t.same, feat: t.feat, no: null }[st] : st === "yes" || st === "dose" ? j.best : null;
+  const type = !co ? "ingredient" : { ask: "ask", yes: "brand", feat: "feature", no: "none" }[st];
+  const d = co ? { ask: t.ask, yes: t.same, feat: t.feat, no: null }[st] : st === "yes" || st === "dose" ? j.best : null;
   const gap = d && t.price && d.price ? t.price - d.price : null;
   // 용량 단위가 같을 때만 1ml(1매) 값을 비교합니다.
   const per = d && t.price && t.ml && d.ml ? [t.price / t.ml, d.price / d.ml] : null;
-  return { t, k, st, type, d, j, f, gap, per, met: st === "yes" || st === "feat" };
+  return { t, k, st, type, d, j, f, gap, per, met: st === "yes" || st === "ask" };
 }

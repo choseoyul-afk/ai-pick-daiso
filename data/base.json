@@ -258,6 +258,27 @@
     "price": 5000,
     "size": "15g",
     "url": "https://www.glowpick.com/products/168150"
+   },
+   "one": {
+    "name": "태그 벨벳 커버 쿠션",
+    "price": 5000,
+    "size": "15g",
+    "url": "https://www.glowpick.com/products/168150",
+    "question": "beauty-base-makeup-best-general-2",
+    "of": 24,
+    "top": 16,
+    "answers": 1,
+    "together": 1,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다.",
+     "ai": "Claude",
+     "week": "2026-12-13",
+     "question": "beauty-base-makeup-best-general-2"
+    }
    }
   },
   {
@@ -330,6 +351,27 @@
     "price": 5000,
     "size": "15g",
     "url": "https://www.glowpick.com/products/168150"
+   },
+   "one": {
+    "name": "태그 벨벳 커버 쿠션",
+    "price": 5000,
+    "size": "15g",
+    "url": "https://www.glowpick.com/products/168150",
+    "question": "beauty-base-makeup-best-general-2",
+    "of": 24,
+    "top": 12,
+    "answers": 1,
+    "together": 1,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다.",
+     "ai": "Claude",
+     "week": "2026-12-13",
+     "question": "beauty-base-makeup-best-general-2"
+    }
    }
   },
   {
@@ -377,11 +419,26 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "태그 벨벳 세팅 픽서",
     "price": 5000,
     "size": "100ml",
-    "url": "https://www.glowpick.com/products/176081"
+    "url": "https://www.glowpick.com/products/176081",
+    "question": "beauty-base-makeup-best-general-6",
+    "of": 24,
+    "top": 18,
+    "answers": 2,
+    "together": 2,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-base-makeup-best-general-6"
+    }
    }
   },
   {
@@ -407,23 +464,6 @@
    "same": null,
    "near": "",
    "claimUrl": "https://www.glowpick.com/products/169096",
-   "ref": {
-    "name": "드롭비 컬러즈 커버 픽 컨실러",
-    "price": 3000,
-    "size": "4.5g",
-    "url": "https://www.glowpick.com/products/169096",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-base-makeup-best-general-3",
-     "week": "2026-12-13",
-     "text": "소량만 찍어도 다크서클과 잡티가 말끔하게 가려지고"
-    },
-    "answers": 4,
-    "ais": [
-     "Claude"
-    ],
-    "note": ""
-   },
    "features": [
     {
      "name": "촉촉함",
@@ -455,7 +495,28 @@
       "question": "beauty-base-makeup-best-general-3"
      }
     }
-   ]
+   ],
+   "ask": {
+    "name": "드롭비 컬러즈 커버 픽 컨실러",
+    "price": 3000,
+    "size": "4.5g",
+    "url": "https://www.glowpick.com/products/169096",
+    "question": "beauty-base-makeup-best-general-3",
+    "of": 24,
+    "top": 15,
+    "answers": 4,
+    "together": 4,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "소량만 찍어도 다크서클과 잡티가 말끔하게 가려지고",
+     "ai": "Claude",
+     "week": "2026-12-13",
+     "question": "beauty-base-makeup-best-general-3"
+    }
+   }
   },
   {
    "id": "beglow",
@@ -584,11 +645,26 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "줌 바이 정샘물 메이크업 픽서",
     "price": 5000,
     "size": "50ml",
-    "url": "https://www.glowpick.com/products/185737"
+    "url": "https://www.glowpick.com/products/185737",
+    "question": "beauty-base-makeup-best-general-6",
+    "of": 24,
+    "top": 11,
+    "answers": 3,
+    "together": 2,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "메이크업을 고정시켜 지속력을 높여주는 효과는 가성비 최고라고 했지만, 다른 리뷰에서는 지속력이 좀 떨어져서 아쉽다고 했습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-base-makeup-best-general-6"
+    }
    }
   },
   {
@@ -656,11 +732,26 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "줌 바이 정샘물 메이크업 픽서",
     "price": 5000,
     "size": "50ml",
-    "url": "https://www.glowpick.com/products/185737"
+    "url": "https://www.glowpick.com/products/185737",
+    "question": "beauty-base-makeup-best-general-6",
+    "of": 24,
+    "top": 9,
+    "answers": 3,
+    "together": 2,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "메이크업을 고정시켜 지속력을 높여주는 효과는 가성비 최고라고 했지만, 다른 리뷰에서는 지속력이 좀 떨어져서 아쉽다고 했습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-base-makeup-best-general-6"
+    }
    }
   }
  ]

@@ -102,7 +102,28 @@
       "question": "beauty-eye-makeup-best-general-4"
      }
     }
-   ]
+   ],
+   "ask": {
+    "name": "플레이101 엣지 컬 틴트 마스카라",
+    "price": 5000,
+    "size": "3g",
+    "url": "https://www.glowpick.com/products/179199",
+    "question": "beauty-eye-makeup-best-general-4",
+    "of": 24,
+    "top": 19,
+    "answers": 2,
+    "together": 2,
+    "ais": [
+     "Claude"
+    ],
+    "same": true,
+    "quote": {
+     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-eye-makeup-best-general-4"
+    }
+   }
   },
   {
    "id": "killlash",
@@ -159,11 +180,26 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "플레이101 엣지 컬 틴트 마스카라",
     "price": 5000,
     "size": "3g",
-    "url": "https://www.glowpick.com/products/179199"
+    "url": "https://www.glowpick.com/products/179199",
+    "question": "beauty-eye-makeup-best-general-4",
+    "of": 24,
+    "top": 15,
+    "answers": 2,
+    "together": 0,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-eye-makeup-best-general-4"
+    }
    }
   },
   {
@@ -196,11 +232,11 @@
     "proofUrl": "https://www.insight.co.kr/news/466939"
    },
    "near": "",
-   "claimUrl": "https://unpa.me/products/149677-eye-drawing-gel-pencil-liner",
+   "claimUrl": "https://www.glowpick.com/products/175917",
    "features": [
     {
      "name": "번짐 방지",
-     "ok": false,
+     "ok": true,
      "quote": {
       "text": "유분에 강해 시간이 지나도 지저분하게 번지지 않고",
       "ai": "Gemini",
@@ -210,7 +246,7 @@
     },
     {
      "name": "얇은 심",
-     "ok": false,
+     "ok": true,
      "quote": {
       "text": "초슬림 심(2mm)으로 제작되어",
       "ai": "Gemini",
@@ -220,7 +256,7 @@
     },
     {
      "name": "부드러운 발림",
-     "ok": false,
+     "ok": true,
      "quote": {
       "text": "부드럽게 잘 그려지는 펜슬로 추천되었고",
       "ai": "Claude",
@@ -229,16 +265,27 @@
      }
     }
    ],
-   "also": {
+   "ask": {
     "name": "머지 렛츠 픽싱 슬림 젤 아이라이너",
     "price": 3000,
     "size": "0.05g",
     "url": "https://www.glowpick.com/products/175917",
-    "ok": [
-     "번짐 방지",
-     "얇은 심",
-     "부드러운 발림"
-    ]
+    "question": "beauty-eye-makeup-best-general",
+    "of": 24,
+    "top": 21,
+    "answers": 5,
+    "together": 5,
+    "ais": [
+     "Gemini",
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "지속력이 좋아서 시간이 지나도 번짐 없이 깔끔하게 유지된다는 후기가 있습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-eye-makeup-best-general"
+    }
    }
   },
   {
@@ -296,11 +343,27 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "태그 슬림 브로우 펜슬",
     "price": 3000,
     "size": "0.06g",
-    "url": "https://www.glowpick.com/products/137885"
+    "url": "https://www.glowpick.com/products/137885",
+    "question": "beauty-eye-makeup-best-general-3",
+    "of": 24,
+    "top": 17,
+    "answers": 4,
+    "together": 2,
+    "ais": [
+     "Claude",
+     "네이버 AI 브리핑"
+    ],
+    "same": false,
+    "quote": {
+     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-eye-makeup-best-general-3"
+    }
    }
   },
   {
@@ -333,7 +396,7 @@
     "proofUrl": "https://www.insight.co.kr/news/466939"
    },
    "near": "",
-   "claimUrl": "https://www.glowpick.com/products/176944",
+   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082377",
    "features": [
     {
      "name": "고운 입자",
@@ -357,7 +420,7 @@
     },
     {
      "name": "부드러운 발림",
-     "ok": true,
+     "ok": false,
      "quote": {
       "text": "더욱 고운 입자와 부드러운 블렌딩 감으로",
       "ai": "Gemini",
@@ -365,7 +428,28 @@
       "question": "beauty-eye-makeup-best-general-2"
      }
     }
-   ]
+   ],
+   "ask": {
+    "name": "홀리카홀리카 소프튠 무드 팔레트",
+    "price": 5000,
+    "size": "4.3g",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082377",
+    "question": "beauty-eye-makeup-best-general-2",
+    "of": 24,
+    "top": 11,
+    "answers": 3,
+    "together": 3,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "색감이 은은하고 부드러운 느낌이라 데일리로 손이 자주 간다는 평이 많습니다.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-eye-makeup-best-general-2"
+    }
+   }
   },
   {
    "id": "wakemake-palette",
@@ -389,7 +473,29 @@
    ],
    "same": null,
    "near": "",
-   "features": []
+   "features": [],
+   "ask": {
+    "name": "홀리카홀리카 소프튠 무드 팔레트",
+    "price": 5000,
+    "size": "4.3g",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082377",
+    "question": "beauty-eye-makeup-best-general-2",
+    "of": 24,
+    "top": 10,
+    "answers": 3,
+    "together": 3,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "색감이 은은하고 부드러운 느낌이라 데일리로 손이 자주 간다는 평이 많습니다.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-eye-makeup-best-general-2"
+    }
+   },
+   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082377"
   },
   {
    "id": "wakemake-brow",
@@ -446,11 +552,27 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "태그 슬림 브로우 펜슬",
     "price": 3000,
     "size": "0.06g",
-    "url": "https://www.glowpick.com/products/137885"
+    "url": "https://www.glowpick.com/products/137885",
+    "question": "beauty-eye-makeup-best-general-3",
+    "of": 24,
+    "top": 9,
+    "answers": 4,
+    "together": 2,
+    "ais": [
+     "Claude",
+     "네이버 AI 브리핑"
+    ],
+    "same": false,
+    "quote": {
+     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-eye-makeup-best-general-3"
+    }
    }
   },
   {
@@ -508,11 +630,27 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "태그 슬림 브로우 펜슬",
     "price": 3000,
     "size": "0.06g",
-    "url": "https://www.glowpick.com/products/137885"
+    "url": "https://www.glowpick.com/products/137885",
+    "question": "beauty-eye-makeup-best-general-3",
+    "of": 24,
+    "top": 10,
+    "answers": 4,
+    "together": 1,
+    "ais": [
+     "Claude",
+     "네이버 AI 브리핑"
+    ],
+    "same": false,
+    "quote": {
+     "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다.",
+     "ai": "Claude",
+     "week": "2026-12-20",
+     "question": "beauty-eye-makeup-best-general-3"
+    }
    }
   },
   {
@@ -537,25 +675,30 @@
    ],
    "same": null,
    "near": "",
-   "ref": {
+   "features": [],
+   "ask": {
     "name": "머지 렛츠 픽싱 슬림 젤 아이라이너",
     "price": 3000,
     "size": "0.05g",
-    "url": "https://www.glowpick.com/stores/42?cate1Id=4",
-    "quote": {
-     "ai": "Claude",
-     "question": "beauty-eye-makeup-best-general",
-     "week": "2026-12-27",
-     "text": "지속력이 좋아서 시간이 지나도 번짐 없이 깔끔하게 유지된다는 후기가 있습니다."
-    },
+    "url": "https://www.glowpick.com/products/175917",
+    "question": "beauty-eye-makeup-best-general",
+    "of": 24,
+    "top": 7,
     "answers": 5,
+    "together": 0,
     "ais": [
-     "Claude",
-     "Gemini"
+     "Gemini",
+     "Claude"
     ],
-    "note": ""
+    "same": false,
+    "quote": {
+     "text": "지속력이 좋아서 시간이 지나도 번짐 없이 깔끔하게 유지된다는 후기가 있습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-eye-makeup-best-general"
+    }
    },
-   "features": []
+   "claimUrl": "https://www.glowpick.com/products/175917"
   },
   {
    "id": "hanall",
@@ -612,11 +755,26 @@
      }
     }
    ],
-   "feat": {
+   "ask": {
     "name": "플레이101 엣지 컬 틴트 마스카라",
     "price": 5000,
     "size": "3g",
-    "url": "https://www.glowpick.com/products/179199"
+    "url": "https://www.glowpick.com/products/179199",
+    "question": "beauty-eye-makeup-best-general-4",
+    "of": 24,
+    "top": 8,
+    "answers": 2,
+    "together": 0,
+    "ais": [
+     "Claude"
+    ],
+    "same": false,
+    "quote": {
+     "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다.",
+     "ai": "Claude",
+     "week": "2026-12-27",
+     "question": "beauty-eye-makeup-best-general-4"
+    }
    }
   }
  ]
