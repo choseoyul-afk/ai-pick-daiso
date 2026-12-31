@@ -26,17 +26,18 @@ test("같은 질문 추천은 답변 2개 이상일 때만 충족이다", () => 
   for (const k of [lip, base, eye]) for (const t of k.top) {
     for (const f of t.features) assert.ok(f.quote.text && f.quote.ai && k.questions[f.quote.question], `${t.id} ${f.name}`);
     if (t.features.length) assert.match(t.claimUrl, /^https:/, t.id);
-    for (const a of [t.ask, t.one].filter(Boolean)) { assert.ok(k.questions[a.question] && k.questions[a.quote.question], t.id); assert.equal(a.of, 24, t.id); assert.ok(a.together <= Math.min(a.answers, a.top) && a.answers <= a.of && a.ais.length <= a.answers, t.id); }
+    for (const a of [t.ask, t.one].filter(Boolean)) { assert.ok(k.questions[a.question] && k.questions[a.quote.question], t.id); assert.equal(a.of, 24, t.id); assert.equal(Object.values(a.byAi).reduce((x, y) => x + y, 0), a.answers, t.id); assert.ok(a.together <= Math.min(a.answers, a.top) && a.answers <= a.of && a.ais.length <= a.answers, t.id); }
     if (t.ask) assert.ok(t.ask.answers >= 2, t.id); if (t.one) assert.equal(t.one.answers, 1, t.id);
   }
 });
 test("다이소 크림과 세럼을 각각 13개 확인했다", () => assert.deepEqual([cream.daiso.length, serum.daiso.length, toner.daiso.length], [13, 13, 13]));
 const every = kinds.flatMap((k) => k.top.map((t) => compare(t, k))), ins = J("insights");
-test("비교 유형이 섞이지 않고, 못 찾은 제품은 기준 충족으로 세지 않는다", () => {
-  assert.equal(every.length, 59); assert.equal(every.filter((c) => c.met).length, 35);
-  for (const c of every) { assert.equal(c.type === "ingredient", c.k.mode !== "company", c.t.id); if (["none", "feature"].includes(c.type)) assert.equal(c.met, false, c.t.id); if (c.type === "ingredient" && c.met) assert.ok(c.j.best.same.length >= 2 && c.j.best.same.length * 2 >= c.j.real.length); }
+test("비교 유형이 섞이지 않고, 성분표에서 확인한 것만 초록으로 센다", () => {
+  assert.equal(every.length, 59); const n = (g) => every.filter((c) => c.grp === g).length;
+  assert.deepEqual([n("ingredient"), n("ask"), n("ref"), n("none")], [15, 17, 8, 19]);
+  for (const c of every) { assert.equal(c.type === "ingredient", c.k.mode !== "company", c.t.id); assert.equal(c.met, c.type === "ingredient" && c.st === "yes", c.t.id); assert.equal(!!c.d, c.grp !== "none", c.t.id); if (c.type === "ingredient" && c.met) assert.ok(c.j.best.same.length >= 2 && c.j.best.same.length * 2 >= c.j.real.length); }
 });
-test("가격이 없으면 차이를 계산하지 않고, 있으면 정확하다", () => { assert.equal(every.filter((c) => !c.t.price).length, 12); for (const c of every) if (!c.t.price || !c.d) assert.equal(c.gap, null, c.t.id); else assert.equal(c.gap, c.t.price - c.d.price, c.t.id); });
+test("가격이 없으면 차이를 계산하지 않고, 있으면 정확하다", () => { assert.equal(every.filter((c) => !c.t.price).length, 4); for (const c of every) if (!c.t.price || !c.d) assert.equal(c.gap, null, c.t.id); else assert.equal(c.gap, c.t.price - c.d.price, c.t.id); });
 test("AI별 개수와 주별 개수의 합이 같다", () => {
   assert.equal(ins.answers, 792); assert.equal(Object.values(ins.kinds).reduce((n, k) => n + k.answers, 0), 792);
   const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
@@ -47,4 +48,13 @@ test("추천 일치도는 같은 질문 안에서만 세고, 판정에 영향을
   const { agree } = await import("../src/render.mjs"); assert.equal(ins.questions.length, 33);
   for (const q of ins.questions) { assert.equal(new Set(q.asked).size, q.asked.length, q.slug); for (const x of [...q.top.map((t) => t.ais), ...Object.values(q.ours)]) { assert.equal(new Set(x).size, x.length); assert.ok(x.length <= q.asked.length && x.every((a) => q.asked.includes(a)), q.slug); } for (const v of Object.values(q.ours)) assert.ok(v.length <= q.top[0].ais.length, q.slug); }
   const n = (id) => agree(id, ins)[0]?.n; assert.deepEqual([n("aestura"), n("iope"), n("blackcushion")], [6, 5, 4]);
+});
+test("다이소를 말한 답변 수가 맞다", () => {
+  const d = ins.daiso, sum = Object.values(d.byAi).reduce((a, b) => a + b, 0);
+  assert.equal(d.each * ins.ais.length, ins.answers); assert.deepEqual(Object.keys(d.byAi).sort(), [...ins.ais].sort());
+  assert.equal(sum, d.questions.reduce((a, q) => a + q.n, 0)); assert.equal(d.byAi.Claude, 33);
+});
+test("짝을 못 찾은 제품은 접어 두고, 화면에 충족이나 퍼센트를 쓰지 않는다", async () => {
+  const { category, detail } = await import("../src/render.mjs"); const U = (p) => `/${p}`;
+  for (const k of kinds) { const h = category(k, kinds, ins, U), miss = h.split('class="nofind"')[1] || ""; assert.equal((miss.match(/card miss/g) || []).length, every.filter((c) => c.k === k && !c.d).length); for (const t of k.top) assert.doesNotMatch(detail(t, k, ins, U) + h, /기준 충족|\d%<|undefined|NaN/, t.id); }
 });

@@ -19,8 +19,8 @@ export function judge(top, daiso, match) {
 
 // 색조: 성분보다 사용감이 중요해서 GenRank 답변으로 봅니다.
 // 1순위(ask): AI 추천템이 가장 많이 나온 질문에, 다이소 제품도 답변 2개 이상에서 추천됐는지 봅니다.
-// 2순위(same): 없으면 같은 회사가 다이소에도 낸 같은 종류를 봅니다.
-// 참고(feat): 둘 다 없으면 AI가 말한 특징이 제품 설명에도 2개 이상, 절반 이상 있는지 봅니다. 파는 쪽이 쓴 설명이라 기준 충족으로 세지 않습니다.
+// 참고(same): 없으면 같은 회사가 다이소에도 낸 같은 종류를 봅니다.
+// 참고(feat): 둘 다 없으면 AI가 말한 특징이 제품 설명에도 2개 이상, 절반 이상 있는지 봅니다. 파는 쪽이 쓴 설명입니다.
 export const traits = (t) => { const all = t.features || [], ok = all.filter((f) => f.ok); return { all, ok, met: ok.length >= 2 && ok.length * 2 >= all.length }; };
 export const MIN_ANSWERS = 2;
 export const statusOf = (t, data) => (data.mode === "company" ? (t.ask && t.ask.answers >= MIN_ANSWERS ? "ask" : t.same ? "yes" : t.feat && traits(t).met ? "feat" : "no") : judge(t, data.daiso, data.match).status);
@@ -31,8 +31,11 @@ export function compare(t, k) {
   const st = statusOf(t, k), co = k.mode === "company", j = co ? null : judge(t, k.daiso, k.match), f = co ? traits(t) : null;
   const type = !co ? "ingredient" : { ask: "ask", yes: "brand", feat: "feature", no: "none" }[st];
   const d = co ? { ask: t.ask, yes: t.same, feat: t.feat, no: null }[st] : st === "yes" || st === "dose" ? j.best : null;
+  // 근거의 세기가 다르므로 묶어서 "충족"이라고 하지 않고 나눠 보여줍니다.
+  // grp: ingredient(성분표에서 확인) | ask(AI 답변에서 발견) | ref(참고만: 함량 미확인, 같은 회사, 특징) | none(짝 못 찾음)
+  const grp = !d ? "none" : !co && st === "yes" ? "ingredient" : type === "ask" ? "ask" : "ref";
   const gap = d && t.price && d.price ? t.price - d.price : null;
   // 용량 단위가 같을 때만 1ml(1매) 값을 비교합니다.
   const per = d && t.price && t.ml && d.ml ? [t.price / t.ml, d.price / d.ml] : null;
-  return { t, k, st, type, d, j, f, gap, per, met: st === "yes" || st === "ask" };
+  return { t, k, st, type, d, j, f, gap, per, grp, met: grp === "ingredient" };
 }

@@ -91,7 +91,7 @@
     "brand": "줌 바이 정샘물",
     "price": 5000,
     "size": "",
-    "url": "https://unpa.me/en-US/community/beautytip/139276249",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072799",
     "proof": "줌 바이 정샘물은 정샘물뷰티가 낸 다이소 전용 브랜드예요. 둘 다 쿠션이에요.",
     "proofUrl": "https://www.wikitree.co.kr/articles/1108534"
    },
@@ -272,6 +272,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 1
+    },
     "same": false,
     "quote": {
      "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다.",
@@ -365,6 +368,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 1
+    },
     "same": false,
     "quote": {
      "text": "글로우픽 리뷰에서 커버력이 좋다는 후기가 여럿 보입니다.",
@@ -432,6 +438,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 2
+    },
     "same": false,
     "quote": {
      "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다.",
@@ -509,6 +518,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 4
+    },
     "same": false,
     "quote": {
      "text": "소량만 찍어도 다크서클과 잡티가 말끔하게 가려지고",
@@ -525,10 +537,10 @@
    "genrankName": "에스쁘아 프로 테일러 비글로우 볼륨 쿠션",
    "name": "에스쁘아 비글로우 볼륨 쿠션",
    "type": "쿠션",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 40000,
+   "size": "13g 2개",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/175229",
    "company": "에스쁘아",
    "quotes": [
     {
@@ -658,6 +670,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 3
+    },
     "same": false,
     "quote": {
      "text": "메이크업을 고정시켜 지속력을 높여주는 효과는 가성비 최고라고 했지만, 다른 리뷰에서는 지속력이 좀 떨어져서 아쉽다고 했습니다.",
@@ -745,6 +760,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 3
+    },
     "same": false,
     "quote": {
      "text": "메이크업을 고정시켜 지속력을 높여주는 효과는 가성비 최고라고 했지만, 다른 리뷰에서는 지속력이 좀 떨어져서 아쉽다고 했습니다.",

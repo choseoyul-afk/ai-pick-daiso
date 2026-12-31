@@ -8,7 +8,8 @@ const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 // 답변에 이 낱말이 나온 수를 셉니다. 뜻이 좋은지 나쁜지는 가리지 않습니다.
 const ING = { 히알루론산: /히알루론/, 세라마이드: /세라마이드/, 판테놀: /판테놀/, 병풀: /병풀|시카|마데카|센텔라/, 나이아신아마이드: /나이아신/, 비타민C: /비타민 ?C|비타C/i, 레티놀: /레티놀|레티날/, 어성초: /어성초/, 펩타이드: /펩타이드/, 스쿠알란: /스쿠알란/, "산 성분(AHA·BHA·PHA)": /AHA|BHA|PHA|LHA|바하|살리실/i, 글루타치온: /글루타치온/ };
 const WHY = { 지속력: /지속력|오래 ?가|롱래스팅/, 커버력: /커버력|커버가/, 가성비: /가성비|저렴|부담 없는 가격/, "촉촉함·보습": /촉촉|보습|수분/, "진정·순함": /진정|저자극|순한|민감/, "번짐 적음": /번짐|워터프루프/, "발색·색상": /발색|컬러|색상/, "밀착력": /밀착/, "산뜻함": /산뜻|끈적/, "후기·순위": /후기|리뷰|랭킹|1위|어워즈/ };
-const out = { answers: 0, weeks: [], ais: [], questions: [], kinds: {} };
+const byText = {};
+const out = { daiso: { byAi: {}, each: 0, questions: [] }, answers: 0, weeks: [], ais: [], questions: [], kinds: {} };
 for (const k of KINDS) {
   const dir = path.join(root, k), names = fs.readdirSync(dir), rf = names.find((f) => /^ranking/.test(f)), rj = J(path.join(dir, rf));
   const ranks = rj.rankings ?? rj.items, data = J(`data/${k}.json`), byId = {};
@@ -23,6 +24,9 @@ for (const k of KINDS) {
       if (r.status !== "ok" || !r.response_text) continue;
       const ai = nm[r.model_id]; if (!out.ais.includes(ai)) out.ais.push(ai);
       out.answers++; K.answers++;
+      // 답변 글이나 GenRank가 뽑은 제품 이름에 "다이소"가 있는 답변만 셉니다. 추천인지 언급인지는 가리지 않습니다.
+      const say = r.response_text.includes("다이소") || (r.entities || []).some((e) => e.name.includes("다이소")), q = (byText[j.question.slug] ??= { text: j.question.text, n: 0, of: 0 });
+      out.daiso.byAi[ai] = (out.daiso.byAi[ai] || 0) + say; q.of++; q.n += say;
       for (const [n, re] of Object.entries(ING)) if (re.test(r.response_text)) K.ingredients[n] = (K.ingredients[n] || 0) + 1;
       for (const [n, re] of Object.entries(WHY)) if (re.test(r.response_text)) K.reasons[n] = (K.reasons[n] || 0) + 1;
       for (const id of new Set((r.entities || []).map((e) => byId[e.id]).filter(Boolean))) { const p = K.products[id]; p.total++; p.ais[ai] = (p.ais[ai] || 0) + 1; p.weeks[j.week_start] = (p.weeks[j.week_start] || 0) + 1; }
@@ -42,6 +46,8 @@ for (const k of KINDS) {
     out.questions.push({ kind: k, slug: j.question.slug, text: j.question.text, asked, products: list.length, top: list.slice(0, 3), ours: Object.fromEntries(list.filter((x) => x.id).map((x) => [x.id, x.ais])) });
   }
 }
+out.daiso.questions = Object.values(byText).filter((q) => q.n).sort((a, b) => b.n - a.n);
+out.daiso.each = out.answers / out.ais.length;
 out.weeks.sort();
 out.ais.sort((a, b) => Object.values(AI).indexOf(a) - Object.values(AI).indexOf(b));
 fs.writeFileSync("data/insights.json", JSON.stringify(out, null, 1));

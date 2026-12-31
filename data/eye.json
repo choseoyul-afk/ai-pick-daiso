@@ -116,6 +116,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 2
+    },
     "same": true,
     "quote": {
      "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다.",
@@ -193,6 +196,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 2
+    },
     "same": false,
     "quote": {
      "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다.",
@@ -209,10 +215,10 @@
    "genrankName": "클리오 (샤프, 쏘 심플 워터프루프 펜슬 라이너)",
    "name": "클리오 샤프 쏘 심플 워터프루프 펜슬 라이너",
    "type": "펜슬 라이너",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 11000,
+   "size": "0.14g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://glowpick.com/products/173071",
    "company": "클리오",
    "quotes": [
     {
@@ -279,6 +285,10 @@
      "Gemini",
      "Claude"
     ],
+    "byAi": {
+     "Gemini": 1,
+     "Claude": 4
+    },
     "same": false,
     "quote": {
      "text": "지속력이 좋아서 시간이 지나도 번짐 없이 깔끔하게 유지된다는 후기가 있습니다.",
@@ -357,6 +367,10 @@
      "Claude",
      "네이버 AI 브리핑"
     ],
+    "byAi": {
+     "Claude": 1,
+     "네이버 AI 브리핑": 3
+    },
     "same": false,
     "quote": {
      "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다.",
@@ -442,6 +456,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 3
+    },
     "same": false,
     "quote": {
      "text": "색감이 은은하고 부드러운 느낌이라 데일리로 손이 자주 간다는 평이 많습니다.",
@@ -458,10 +475,10 @@
    "genrankName": "소프트 블러링 아이 팔레트",
    "name": "웨이크메이크 소프트 블러링 아이 팔레트",
    "type": "아이 팔레트",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 34000,
+   "size": "14g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://glowpick.co.kr/product/163314",
    "company": "웨이크메이크",
    "quotes": [
     {
@@ -473,6 +490,7 @@
    ],
    "same": null,
    "near": "",
+   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082377",
    "features": [],
    "ask": {
     "name": "홀리카홀리카 소프튠 무드 팔레트",
@@ -487,6 +505,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 3
+    },
     "same": false,
     "quote": {
      "text": "색감이 은은하고 부드러운 느낌이라 데일리로 손이 자주 간다는 평이 많습니다.",
@@ -494,8 +515,7 @@
      "week": "2026-12-20",
      "question": "beauty-eye-makeup-best-general-2"
     }
-   },
-   "claimUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082377"
+   }
   },
   {
    "id": "wakemake-brow",
@@ -566,6 +586,10 @@
      "Claude",
      "네이버 AI 브리핑"
     ],
+    "byAi": {
+     "Claude": 1,
+     "네이버 AI 브리핑": 3
+    },
     "same": false,
     "quote": {
      "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다.",
@@ -644,6 +668,10 @@
      "Claude",
      "네이버 AI 브리핑"
     ],
+    "byAi": {
+     "Claude": 1,
+     "네이버 AI 브리핑": 3
+    },
     "same": false,
     "quote": {
      "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다.",
@@ -660,10 +688,10 @@
    "genrankName": "데자뷰 래스팅파인 크림 펜슬 아이라이너",
    "name": "데자뷰 래스팅파인 크림 펜슬 아이라이너",
    "type": "펜슬 라이너",
-   "price": null,
-   "size": "",
-   "priceNote": "",
-   "url": "",
+   "price": 18000,
+   "size": "0.15g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/108061",
    "company": "데자뷰",
    "quotes": [
     {
@@ -675,6 +703,7 @@
    ],
    "same": null,
    "near": "",
+   "claimUrl": "https://www.glowpick.com/products/175917",
    "features": [],
    "ask": {
     "name": "머지 렛츠 픽싱 슬림 젤 아이라이너",
@@ -690,6 +719,10 @@
      "Gemini",
      "Claude"
     ],
+    "byAi": {
+     "Gemini": 1,
+     "Claude": 4
+    },
     "same": false,
     "quote": {
      "text": "지속력이 좋아서 시간이 지나도 번짐 없이 깔끔하게 유지된다는 후기가 있습니다.",
@@ -697,8 +730,7 @@
      "week": "2026-12-27",
      "question": "beauty-eye-makeup-best-general"
     }
-   },
-   "claimUrl": "https://www.glowpick.com/products/175917"
+   }
   },
   {
    "id": "hanall",
@@ -768,6 +800,9 @@
     "ais": [
      "Claude"
     ],
+    "byAi": {
+     "Claude": 2
+    },
     "same": false,
     "quote": {
      "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다.",

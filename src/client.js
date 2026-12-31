@@ -1,19 +1,19 @@
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)], norm = (s) => s.toLowerCase().replace(/\s+/g, ""), won = (n) => n.toLocaleString("ko-KR") + "원";
   const lists = $$("[data-list]").map((root) => {
-    const ul = root.querySelector(".cards"), cards = $$(".card", ul), sel = root.querySelector("select"), input = root.querySelector("input[type=search]"), chips = $$("[data-f]", root), cnt = root.querySelector(".cnt"), empty = root.querySelector(".empty");
+    const cards = $$(".card", root), fold = root.querySelector(".nofind"), sel = root.querySelector("select"), input = root.querySelector("input[type=search]"), chips = $$("[data-f]", root), cnt = root.querySelector(".cnt"), empty = root.querySelector(".empty");
     let f = "all";
     const num = (c, k, none) => (c.dataset[k] === "" ? none : +c.dataset[k]);
     const by = { rank: (a, b) => a.dataset.rank - b.dataset.rank, price: (a, b) => num(a, "price", Infinity) - num(b, "price", Infinity) || 0, gap: (a, b) => num(b, "gap", -1) - num(a, "gap", -1), agree: (a, b) => b.dataset.agree - a.dataset.agree };
     const apply = () => {
       const words = input ? input.value.toLowerCase().split(/\s+/).filter(Boolean) : [];
-      let n = 0;
+      let n = 0, m = 0;
       cards.slice().sort((a, b) => by[sel.value](a, b) || cards.indexOf(a) - cards.indexOf(b)).forEach((c) => {
-        const ok = (f === "all" || (f === "met" ? c.dataset.met === "1" : c.dataset.type === f)) && words.every((w) => c.dataset.q.includes(norm(w)));
-        c.hidden = !ok; n += ok; ul.append(c);
+        const ok = (f === "all" || c.dataset.type === f) && words.every((w) => c.dataset.q.includes(norm(w)));
+        c.hidden = !ok; if (c.dataset.type === "none") m += ok; else n += ok; c.parentNode.append(c);
       });
       cnt.textContent = n + "개" + (sel.value === "price" ? " (가격 미확인은 맨 뒤)" : sel.value === "gap" ? " (차이를 계산할 수 없는 제품은 맨 뒤)" : "");
-      empty.hidden = n > 0; chips.forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
+      if (fold) { fold.hidden = !m; fold.querySelector("summary span").textContent = m; if (words.length && m && !n) fold.open = true; } empty.hidden = n + m > 0; cnt.hidden = !n && m > 0; chips.forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
     };
     chips.forEach((b) => b.addEventListener("click", () => { f = b.dataset.f; apply(); }));
     sel.addEventListener("change", apply); if (input) input.addEventListener("input", apply);
