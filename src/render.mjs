@@ -65,7 +65,7 @@ const searchBox = (U, id, live) => `<form class="find" role="search" action="${U
 export function home(kinds, ins, U) {
   const list = all(kinds), n = tally(list), pick = kinds.map((k) => k.top.map((t) => compare(t, k)).find((c) => c.met)).filter(Boolean);
   const idx = list.map((c) => ({ n: c.t.name, d: c.d ? c.d.name : "", u: U(c.t.id), t: TYPE[c.type], g: c.gap }));
-  return `<section class="hero"><h1>${HERO}</h1><p>${LEAD}</p>${searchBox(U, "q-home", true)}<div class="sug" hidden></div><script type="application/json" class="idx">${JSON.stringify(idx).replace(/</g, "\\u003c")}</script>
+  return `<section class="hero"><div class="cover sw-lip"><h1>${HERO.replace(", ", ",<br>")}</h1></div><p>${LEAD}</p>${searchBox(U, "q-home", true)}<div class="sug" hidden></div><script type="application/json" class="idx">${JSON.stringify(idx).replace(/</g, "\\u003c")}</script>
 </section><section class="pick"><h2>어떤 화장품이 궁금해요?</h2>${cats(kinds, U)}</section>
 <section><h2>이번 주 주요 비교 제품</h2><p class="sub">종류마다 AI 추천 순위가 가장 높고 비교 기준을 충족한 제품이에요. ${date(kinds[0].week)} 주 순위예요.</p><ul class="cards">${pick.map((c) => card(c, U, true)).join("")}</ul><a class="btn wide" href="${U("all")}">${n.total}개 전체 보기</a></section>
 <section><h2>비교는 세 가지로 나눠요</h2><ul class="kinds3"><li><span class="ty ty-ingredient">${TYPE.ingredient}</span><b>${n.ingredient}개 충족</b><p>크림, 세럼, 토너. AI가 말한 성분이 두 제품 성분표에 모두 있는지 확인했어요.</p></li><li><span class="ty ty-brand">${TYPE.brand}</span><b>${n.brand}개 충족</b><p>립, 베이스, 아이. 같은 회사가 다이소에도 같은 종류를 냈는지 확인했어요. 성분은 비교하지 않았어요.</p></li><li><span class="ty ty-ai">${TYPE.ai}</span><b>${n.ai}개 참고</b><p>회사가 다른 같은 종류예요. AI가 이름을 말했을 뿐, 대신 쓸 수 있는지 검증하지 않았어요.</p></li></ul></section>
@@ -124,7 +124,7 @@ ${judged ? `<p>${d ? "비교한" : "가장 많이 겹친"} 다이소 제품은 $
   const un = [...(j ? j.missing.map((m) => (st === "none" ? `${m}: 성분표를 찾지 못했어요` : `${m}: AI는 말했지만 성분표에서 확인되지 않았어요`)) : []), ...(t.note ? [t.note] : []), ...(t.price ? [] : [`${t.name} 가격`]), ...(type === "ingredient" ? ["성분이 얼마나 들어 있는지 (성분표에는 양이 나오지 않아요)"] : ["색, 지속력, 마무리, 성분이 얼마나 비슷한지"]), "지금 매장에 재고가 있는지"];
   const s6 = `<ul class="un">${un.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const s7 = `<p>${type === "ingredient" ? "같은 성분이 들어 있다는 뜻이지, 효과가 같다는 뜻이 아니에요. 성분이 모두 겹쳐도 들어간 양과 만드는 방법이 다르면 다른 제품이에요." : type === "brand" ? "회사가 같다는 뜻이지, 같은 제품이라는 뜻이 아니에요. 다이소 매장에서 먼저 색과 사용감을 확인해 보세요." : "AI의 추천은 검증이 아니에요. 다이소 매장에서 먼저 색과 사용감을 확인해 보세요."}</p>${type === "ingredient" ? `<p>처음 쓰는 제품은 팔 안쪽에 먼저 발라 보세요.${t.reasons.includes("레티놀") ? " 레티놀은 따갑거나 붉어질 수 있어 밤에 조금씩 시작하고, 임신 중이거나 준비 중이면 쓰기 전에 의사와 상의하세요." : ""}</p>` : ""}<p>가격은 ${date(k.checked)}에 확인했고 행사에 따라 달라질 수 있어요. 리뉴얼되면 성분도 바뀔 수 있으니 용기 뒷면을 확인하세요.</p>`;
-  return `<section class="page top">${crumbs(U, [["처음", ""], [k.tab, k.key], [t.name]])}${swatch(k.key)}<h1>${esc(t.name)}</h1><p class="verdict ${c.met ? "g" : ""}">${esc(headline)}</p></section>
+  return `<section class="page top">${swatch(k.key)}${crumbs(U, [["처음", ""], [k.tab, k.key], [t.name]])}<h1>${esc(t.name)}</h1><p class="verdict ${c.met ? "g" : ""}">${esc(headline)}</p></section>
 ${step(1, "두 제품 비교", s1)}${step(2, "가격 차이", s2)}${step(3, "AI가 추천한 이유", s3)}${step(4, "AI 답변 원문", s4)}${step(5, type === "ingredient" ? "성분표와 비교한 결과" : "확인한 결과", s5)}${step(6, "확인하지 못한 것", s6, "gray")}${step(7, "어디까지 믿을 수 있나요", s7)}
 <section><a class="btn wide" href="${U(k.key)}">${esc(k.tab)} 비교 더 보기</a></section>`;
 }
@@ -150,6 +150,6 @@ export function page({ title, desc, body, week, checked, now, U, css, js, base =
 <link rel="canonical" href="${base}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="${TITLE}"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base}${path}"><meta property="og:image" content="${base}/og.png"><meta name="twitter:card" content="summary_large_image">` : `
 <meta name="claude:search" content="${esc(desc)} 검색창과 비교 카드가 있는 화장품 비교 페이지.">`}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>${css}</style>${ld}</head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header><a class="logo" href="${U("")}">${TITLE}</a><nav aria-label="주요 화면"><a href="${U("all")}"${now === "all" ? ' aria-current="page"' : ""}>전체 비교</a><a href="${U("ai")}"${now === "ai" ? ' aria-current="page"' : ""}>AI 추천 분석</a></nav></header>
+<style>${css}</style>${ld}</head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header><a class="logo" href="${U("")}">${TITLE}</a><nav aria-label="주요 화면"><a href="${U("all")}"${now === "all" ? ' aria-current="page"' : ""}>전체 비교</a><a href="${U("ai")}"${now === "ai" ? ' aria-current="page"' : ""}>AI 분석</a></nav></header>
 <main id="main">${body}</main><footer class="site"><b>출처: ${ext(GR, "GenRank.com")}</b><p>순위 기준 주: ${date(week)}. 가격 확인일: ${date(checked)}. 가격과 전성분은 GenRank와 별도로 직접 확인했어요.</p></footer><script>${js}</script></body></html>`;
 }
