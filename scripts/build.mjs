@@ -21,8 +21,7 @@ const pages = [
   ...kinds.map((k) => { const n = tally(k.top.map((t) => compare(t, k))); return { p: k.key, title: `AI가 추천한 ${josa(k.noun, "과", "와")} 다이소 제품 비교 | ${TITLE}`, desc: `AI가 추천한 ${k.noun} ${n.total}개 중 ${n.met}개가 비교 기준을 충족했어요.${n.ai ? ` AI가 따로 추천한 다이소 제품은 ${n.ai}개예요.` : ""} 추천 이유와 가격 차이를 확인해 보세요.`, body: (u) => category(k, kinds, u), ld: [crumb([["처음", ""], [k.tab, k.key]]), { "@type": "ItemList", itemListElement: k.top.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: base + U(t.id) })) }] }; }),
   ...kinds.flatMap((k) => k.top.map((t) => ({ p: t.id, title: `${t.name}, 다이소에도 있을까? | 성분과 가격 비교`, desc: describe(t, k), body: (u) => detail(t, k, ins, u), ld: [crumb([["처음", ""], [k.tab, k.key], [t.name, t.id]]), { "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `${josa(t.name, "을", "를")} 다이소 제품으로 바꿔 볼 수 있나요?`, acceptedAnswer: { "@type": "Answer", text: `${describe(t, k)} 효과가 같다는 뜻은 아니에요.` } }] }] }))),
 ];
-const tex = kinds.map((k) => k.key), vars = (url) => `:root{${tex.map((k) => `--t-${k}:url(${url(k)})`).join(";")}}`;
-const common = { week, checked, css: vars((k) => `/tex/${k}.webp`) + css, js };
+const common = { week, checked, css, js };
 
 fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
 for (const x of pages) write(`dist${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
@@ -30,10 +29,9 @@ write("dist/404.html", page({ ...common, title: `페이지를 찾지 못했어�
 write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((x) => `<url><loc>${base}${U(x.p)}</loc><lastmod>${checked}</lastmod></url>`).join("")}</urlset>\n`);
 fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
-fs.cpSync(new URL("src/tex/", root), new URL("dist/tex/", root), { recursive: true });
 
 const H = (p) => `#${p || "home"}`;
-write("preview/index.html", page({ ...common, css: vars((k) => "data:image/webp;base64," + fs.readFileSync(new URL(`src/tex/${k}.webp`, root)).toString("base64")) + css, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),
+write("preview/index.html", page({ ...common, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),
   js: `{const v=[...document.querySelectorAll("[data-v]")];const show=()=>{const k=location.hash.slice(1),t=v.find(e=>e.dataset.v===k)||v[0];v.forEach(e=>e.hidden=e!==t);scrollTo(0,0)};window.__go=k=>{location.hash=k;show()};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.className!=="skip"){e.preventDefault();__go(a.getAttribute("href").slice(1))}});addEventListener("hashchange",show);show()}` + js }));
 const n = tally(kinds.flatMap((k) => k.top.map((t) => compare(t, k))));
 console.log(`${base}: ${pages.length}개 화면, ${JSON.stringify(n)}`);

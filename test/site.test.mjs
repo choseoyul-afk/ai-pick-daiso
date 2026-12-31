@@ -31,3 +31,4 @@ test("AI별 개수와 주별 개수의 합이 같다", () => {
   const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
   for (const k of kinds) { assert.equal(ins.kinds[k.key].answers, k.answers, k.key); for (const t of k.top) { const p = ins.kinds[k.key].products[t.id]; assert.ok(p.total > 0, t.id); assert.equal(sum(p.ais), p.total, t.id); assert.equal(sum(p.weeks), p.total, t.id); } }
 });
+test("첫 화면의 키워드는 모두 결과가 있다", async () => { const { card, KEYWORDS } = await import("../src/render.mjs"); const q = every.map((c) => card(c, (p) => p).match(/data-q="([^"]*)"/)[1]); for (const w of KEYWORDS) assert.ok(q.some((x) => x.includes(w)), w); });

@@ -24,6 +24,9 @@
   const main = lists.find((l) => l.input), q = new URLSearchParams(location.search).get("q");
   if (main && q) main.set(q);
 
+  // 미리보기에서는 주소에 검색어를 붙일 수 없어 직접 넣어 줍니다.
+  $$("[data-k]").forEach((a) => a.addEventListener("click", () => { if (window.__go) main.set(a.dataset.k); }));
+
   $$("form.find").forEach((form) => {
     const input = form.querySelector("input"), live = form.hasAttribute("data-live");
     form.addEventListener("submit", (e) => {

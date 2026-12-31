@@ -111,7 +111,6 @@ GenRank 데이터를 새로 받으려면 저장소 Secrets에 `GENRANK_API_KEY`�
 | `src/compare.mjs` | 판정 기준 |
 | `src/render.mjs`, `src/style.css`, `src/client.js` | 화면, 검색과 정렬 |
 | `scripts/build.mjs` | 사이트 만들기 |
-| `scripts/textures.py`, `src/tex/` | 제형 질감 그림 (계산으로 그린 것이며 실제 제품 사진이 아님) |
 | `genrank-data.mjs` | GenRank 데이터 받기 |
 | `scripts/insights.mjs` | 받은 답변에서 AI별, 주별 개수 세기 |
 
