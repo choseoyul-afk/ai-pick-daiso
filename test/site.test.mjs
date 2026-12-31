@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { judge, statusOf } from "../src/compare.mjs";
+import { compare, judge, statusOf } from "../src/compare.mjs";
 const J = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map(J), [cream, serum, toner, lip, base, eye] = kinds;
 const got = (k) => Object.fromEntries(k.top.map((t) => { const s = statusOf(t, k); if (k.mode === "company") return [t.id, s]; const j = judge(t, k.daiso, k.match); return [t.id, s === "few" || s === "none" ? s : `${s} ${j.best.id} ${j.best.same.length}/${j.real.length}`]; }));
@@ -20,3 +20,14 @@ test("화면에 쓰는 세럼 판정", () => assert.deepEqual(got(serum), { iope
 test("화면에 쓰는 토너 판정", () => assert.deepEqual(got(toner), { "mochi-toner": "yes jm 2/2", "dokdo-toner": "few", "beplain-toner": "few", "abib-pad": "yes jmpad 2/3", "torriden-toner": "yes jm 3/3", "anua-pad": "no medipeel 1/2", "mediheal-pad": "no medipeel 1/2", "drdifferent-toner": "few", "celimax-pad": "yes calamine 2/3", "carrot-pad": "few" }));
 test("화면에 쓰는 색조 개수", () => assert.deepEqual([lip, base, eye].map((k) => k.top.filter((t) => t.same).map((t) => t.id)), [["tonymoly", "peripera", "etude"], ["nuder"], ["curlfix", "simpliner", "clio-palette"]]));
 test("다이소 대안을 찾은 개수와 AI 인용", () => { assert.deepEqual([lip, base, eye].map((k) => k.top.filter((t) => statusOf(t, k) !== "no").length), [5, 8, 9]); for (const t of [lip, base, eye].flatMap((k) => k.top)) if (t.alt) assert.ok(!t.same && t.alt.answers > 0 && t.alt.quote.text && /^https:/.test(t.alt.url), t.id); });
+const every = kinds.flatMap((k) => k.top.map((t) => compare(t, k))), ins = J("insights");
+test("비교 유형이 섞이지 않고, AI 별도 추천은 기준 충족으로 세지 않는다", () => {
+  assert.equal(every.length, 59); assert.equal(every.filter((c) => c.met).length, 22);
+  for (const c of every) { assert.equal(c.type === "ingredient", c.k.mode !== "company", c.t.id); if (["ai", "none"].includes(c.type)) assert.equal(c.met, false, c.t.id); if (c.type === "ingredient" && c.met) assert.ok(c.j.best.same.length >= 2 && c.j.best.same.length * 2 >= c.j.real.length); }
+});
+test("가격이 없으면 차이를 계산하지 않고, 있으면 정확하다", () => { assert.equal(every.filter((c) => !c.t.price).length, 12); for (const c of every) if (!c.t.price || !c.d) assert.equal(c.gap, null, c.t.id); else assert.equal(c.gap, c.t.price - c.d.price, c.t.id); });
+test("AI별 개수와 주별 개수의 합이 같다", () => {
+  assert.equal(ins.answers, 792); assert.equal(Object.values(ins.kinds).reduce((n, k) => n + k.answers, 0), 792);
+  const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  for (const k of kinds) { assert.equal(ins.kinds[k.key].answers, k.answers, k.key); for (const t of k.top) { const p = ins.kinds[k.key].products[t.id]; assert.ok(p.total > 0, t.id); assert.equal(sum(p.ais), p.total, t.id); assert.equal(sum(p.weeks), p.total, t.id); } }
+});

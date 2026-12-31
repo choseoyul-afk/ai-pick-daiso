@@ -1,41 +1,37 @@
 // data/*.json 으로 dist/ (배포용)와 preview/index.html (한 파일 미리보기)을 만듭니다. 외부 패키지가 필요 없습니다.
 import fs from "node:fs";
-import { detail, headline, home, josa, page, tail, TITLE, yesCount } from "../src/render.mjs";
-import { judge, statusOf } from "../src/compare.mjs";
+import { category, detail, everything, home, insights, josa, LEAD, page, reason, tally, TITLE } from "../src/render.mjs";
+import { compare } from "../src/compare.mjs";
 
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
-const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), css = read("src/style.css");
-const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, ""), week = kinds[0].week;
-const sub = `AI가 추천한 화장품 ${kinds.reduce((n, k) => n + k.top.length, 0)}개를 다이소 제품과 비교했어요`;
+const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), ins = JSON.parse(read("data/insights.json")), css = read("src/style.css"), js = read("src/client.js");
+const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, ""), week = kinds[0].week, checked = kinds.map((k) => k.checked).sort().at(-1);
 const write = (f, s) => { const u = new URL(f, root); fs.mkdirSync(new URL(".", u), { recursive: true }); fs.writeFileSync(u, s); };
-const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
-const at = (k) => (k.key === "cream" ? "/" : `/${k.key}/`);
-const homeDesc = (k) => `AI가 추천한 ${k.noun} ${headline(k)} ${tail(k)} ${yesCount(k)}개. AI가 꼽은 이유를 하나씩 확인해 다이소 제품과 비교합니다. 출처 GenRank.com.`;
-const describe = (t, k) => {
-  const st = statusOf(t, k);
-  if (k.mode === "company") return t.same ? `${josa(t.name, "을", "를")} 만든 회사가 다이소에도 ${t.same.name}(${t.same.price.toLocaleString("ko-KR")}원) 제품을 냈습니다.` : t.alt ? `AI 추천 ${t.rank}위 ${t.name}. 같은 회사 제품은 없지만, AI가 추천한 같은 종류의 다이소 제품으로 ${t.alt.name}(${t.alt.price.toLocaleString("ko-KR")}원)이 있습니다.` : `AI 추천 ${t.rank}위 ${t.name}. 다이소에서 같은 회사의 ${josa(t.type, "은", "는")} 찾지 못했습니다.`;
-  const j = judge(t, k.daiso, k.match);
-  if (st === "yes") return `AI가 ${josa(t.name, "을", "를")} 꼽은 성분 이유 ${j.real.length}개 중 ${j.best.same.length}개가 다이소 ${j.best.name}에도 들어 있습니다.`;
-  if (st === "dose") return `${josa(t.name, "과", "와")} 같은 성분이 다이소 ${j.best.name}에도 있지만, AI가 이유로 든 ${t.dose}% 함량은 확인할 수 없습니다.`;
-  if (st === "no") return `AI 추천 ${t.rank}위 ${t.name}. AI가 꼽은 성분 이유가 2개 이상, 절반 이상 겹치는 다이소 제품은 찾지 못했습니다.`;
-  if (st === "none") return `AI 추천 ${t.rank}위 ${t.name}. 공개된 전성분을 찾지 못해 다이소 제품과 비교하지 않았습니다.`;
-  return `AI 추천 ${t.rank}위 ${t.name}. AI가 말한 성분 이유가 적어 다이소 제품과 비교하지 않았습니다.`;
-};
+const won = (n) => n.toLocaleString("ko-KR") + "원", ldj = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const U = (p) => (p ? `/${p}/` : "/");
+const crumb = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: base + U(p) })) });
+const total = kinds.reduce((n, k) => n + k.top.length, 0);
+
+const describe = (t, k) => { const c = compare(t, k); return `AI 추천 ${t.rankLabel || t.rank}위 ${t.name}${c.d ? `, 다이소 ${josa(c.d.name, "과", "와")} 비교했어요.` : "의 다이소 비교 결과예요."} ${reason(c)}.${c.gap ? ` 가격은 ${won(c.gap)} 차이예요.` : ""}`; };
+// 모든 화면을 한 목록으로 만들어 배포용과 미리보기에 같이 씁니다.
+const pages = [
+  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
+  { p: "all", title: `비교한 화장품 ${total}개 전체 | ${TITLE}`, desc: `AI가 추천한 화장품 ${total}개를 성분 비교, 동일 브랜드, AI 별도 추천으로 나눠 다이소 제품과 비교했어요. 가격 차이순으로 볼 수 있어요.`, body: (u) => everything(kinds, u), ld: [crumb([["처음", ""], ["전체", "all"]])] },
+  { p: "ai", title: `AI ${ins.ais.length}곳의 화장품 추천 분석 | ${TITLE}`, desc: `AI 답변 ${ins.answers}개에서 AI마다 자주 말한 화장품, 함께 추천한 제품, 순위 변화, 자주 나온 성분을 세었어요. 출처 GenRank.com.`, body: (u) => insights(kinds, ins, u), ld: [crumb([["처음", ""], ["AI 추천 분석", "ai"]])] },
+  ...kinds.map((k) => { const n = tally(k.top.map((t) => compare(t, k))); return { p: k.key, title: `AI가 추천한 ${josa(k.noun, "과", "와")} 다이소 제품 비교 | ${TITLE}`, desc: `AI가 추천한 ${k.noun} ${n.total}개 중 ${n.met}개가 비교 기준을 충족했어요.${n.ai ? ` AI가 따로 추천한 다이소 제품은 ${n.ai}개예요.` : ""} 추천 이유와 가격 차이를 확인해 보세요.`, body: (u) => category(k, kinds, u), ld: [crumb([["처음", ""], [k.tab, k.key]]), { "@type": "ItemList", itemListElement: k.top.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: base + U(t.id) })) }] }; }),
+  ...kinds.flatMap((k) => k.top.map((t) => ({ p: t.id, title: `${t.name}, 다이소에도 있을까? | 성분과 가격 비교`, desc: describe(t, k), body: (u) => detail(t, k, ins, u), ld: [crumb([["처음", ""], [k.tab, k.key], [t.name, t.id]]), { "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `${josa(t.name, "을", "를")} 다이소 제품으로 바꿔 볼 수 있나요?`, acceptedAnswer: { "@type": "Answer", text: `${describe(t, k)} 효과가 같다는 뜻은 아니에요.` } }] }] }))),
+];
+const common = { week, checked, css, js };
 
 fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
-for (const k of kinds) {
-  write(`dist${at(k)}index.html`, page({ title: k.key === "cream" ? TITLE : `${TITLE}: ${k.tab}`, desc: homeDesc(k), body: home(k, kinds, (s) => `/${s}/`, at), week, homeLink: "/", sub, css, base, path: at(k) }));
-  for (const t of k.top) {
-    const desc = describe(t, k), q = k.mode === "company" ? `${josa(t.name, "과", "와")} 같은 종류의 다이소 제품이 있나요?` : `${josa(t.name, "과", "와")} 같은 성분이 든 다이소 제품이 있나요?`;
-    write(`dist/${t.id}/index.html`, page({ title: `${t.name}, 다이소로 바꿔도 될까?`, desc, body: detail(t, k, at(k)), week, homeLink: "/", sub, css, base, path: `/${t.id}/`, ld: ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: desc } }] }) }));
-  }
-}
-write("dist/404.html", page({ title: "페이지를 찾지 못했어요", desc: "주소를 다시 확인해 주세요.", body: '<section class="first"><h1>페이지를 찾지 못했어요</h1><p class="lead"><a href="/">처음으로 돌아가기</a></p></section>', week, homeLink: "/", sub, css, base, path: "/404.html" }));
+for (const x of pages) write(`dist${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
+write("dist/404.html", page({ ...common, title: `페이지를 찾지 못했어요 | ${TITLE}`, desc: "주소를 다시 확인해 주세요.", body: '<section class="page"><h1>페이지를 찾지 못했어요</h1><p>주소가 바뀌었거나 없는 제품이에요.</p><a class="btn wide" href="/">처음으로 가기</a></section>', U, base, path: "/404.html" }));
 write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
-write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${kinds.flatMap((k) => [at(k), ...k.top.map((t) => `/${t.id}/`)].map((p) => `<url><loc>${base}${p}</loc><lastmod>${k.checked}</lastmod></url>`)).join("")}</urlset>\n`);
-if (fs.existsSync(new URL("src/og.png", root))) fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
+write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((x) => `<url><loc>${base}${U(x.p)}</loc><lastmod>${checked}</lastmod></url>`).join("")}</urlset>\n`);
+fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
 
-const views = kinds.map((k) => `<div data-v="${k.key}"${k.key === "cream" ? "" : " hidden"}>${home(k, kinds, (s) => `#${s}`, (x) => `#${x.key}`)}</div>` + k.top.map((t) => `<div data-v="${t.id}" hidden>${detail(t, k, `#${k.key}`)}</div>`).join("")).join("");
-write("preview/index.html", page({ title: TITLE, desc: homeDesc(kinds[0]), body: views, week, homeLink: "#cream", sub, css,
-  script: `<script>{const go=()=>{const v=[...document.querySelectorAll("[data-v]")],k=location.hash.slice(1),t=v.find(e=>e.dataset.v==k)||v[0];v.forEach(e=>e.hidden=e!=t);scrollTo(0,0)};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.hash=a.getAttribute("href");go()}});addEventListener("hashchange",go);go()}</script>` }));
-console.log(`${base}, 기준 주 ${week}: ${kinds.map((k) => `${k.tab} ${k.top.length}개 중 ${yesCount(k)}개`).join(", ")}`);
+const H = (p) => `#${p || "home"}`;
+write("preview/index.html", page({ ...common, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),
+  js: `{const v=[...document.querySelectorAll("[data-v]")];const show=()=>{const k=location.hash.slice(1),t=v.find(e=>e.dataset.v===k)||v[0];v.forEach(e=>e.hidden=e!==t);scrollTo(0,0)};window.__go=k=>{location.hash=k;show()};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.className!=="skip"){e.preventDefault();__go(a.getAttribute("href").slice(1))}});addEventListener("hashchange",show);show()}` + js }));
+const n = tally(kinds.flatMap((k) => k.top.map((t) => compare(t, k))));
+console.log(`${base}: ${pages.length}개 화면, ${JSON.stringify(n)}`);

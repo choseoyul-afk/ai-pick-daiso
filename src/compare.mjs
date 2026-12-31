@@ -19,3 +19,16 @@ export function judge(top, daiso, match) {
 
 // 색조: 같은 회사가 다이소에도 같은 종류를 냈는지 봅니다. 없으면 AI가 추천한 같은 종류의 다이소 제품(alt)을 보여줍니다. 제품과 성분이 같다는 뜻은 아닙니다.
 export const statusOf = (t, data) => (data.mode === "company" ? (t.same ? "yes" : t.alt ? "alt" : "no") : judge(t, data.daiso, data.match).status);
+
+// 화면에 쓰는 비교 결과를 한 곳에서 만듭니다.
+// type: ingredient(성분 비교) | brand(동일 브랜드) | ai(AI 별도 추천) | none(못 찾음)
+// met: 비교 기준을 충족했는지. AI 별도 추천은 검증한 것이 아니라서 충족으로 세지 않습니다.
+export function compare(t, k) {
+  const st = statusOf(t, k), co = k.mode === "company", j = co ? null : judge(t, k.daiso, k.match);
+  const type = !co ? "ingredient" : { yes: "brand", alt: "ai", no: "none" }[st];
+  const d = co ? t.same || t.alt || null : st === "yes" || st === "dose" ? j.best : null;
+  const gap = d && t.price && d.price ? t.price - d.price : null;
+  // 용량 단위가 같을 때만 1ml(1매) 값을 비교합니다.
+  const per = d && t.price && t.ml && d.ml ? [t.price / t.ml, d.price / d.ml] : null;
+  return { t, k, st, type, d, j, gap, per, met: st === "yes" };
+}
