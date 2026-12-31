@@ -7,11 +7,13 @@ export function judge(top, daiso, match) {
   const re = (r) => new RegExp(match[r]);
   // AI가 말했고 성분표에도 있는 성분만 이유로 셉니다.
   const real = top.reasons.filter((r) => has(top, re(r)).length), missing = top.reasons.filter((r) => !real.includes(r));
-  const list = daiso.map((d) => ({ ...d, same: real.filter((r) => has(d, re(r)).length), shared: top.ingredients.filter((x) => d.ingredients.includes(x)).length }))
+  const list = daiso.filter((d) => (d.unit || "ml") === (top.unit || "ml")).map((d) => ({ ...d, same: real.filter((r) => has(d, re(r)).length), shared: top.ingredients.filter((x) => d.ingredients.includes(x)).length }))
     .sort((a, b) => b.same.length - a.same.length || b.shared - a.shared);
-  // 성분 이유가 2개 이상일 때만 판정하고, 절반 이상 겹치면 "있음"입니다.
+  // 겹치는 이유가 2개 이상이고, 전체 이유의 절반 이상이어야 "있음"입니다. 토너는 토너끼리, 패드는 패드끼리 봅니다.
+  // 성분표를 못 찾았으면 none, AI가 말한 성분 이유가 2개 미만이면 few로 두고 판정하지 않습니다.
   // AI가 "비타민C 23%"처럼 함량을 이유로 들었으면 성분표만으로 판정하지 않습니다.
-  const status = real.length < 2 ? "few" : list[0].same.length * 2 < real.length ? "no" : top.dose ? "dose" : "yes";
+  const n = list[0].same.length;
+  const status = !top.ingredients.length ? "none" : real.length < 2 ? "few" : n < 2 || n * 2 < real.length ? "no" : top.dose ? "dose" : "yes";
   return { real, missing, list, best: list[0], status };
 }
 

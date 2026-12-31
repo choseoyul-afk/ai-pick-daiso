@@ -1,0 +1,308 @@
+{
+ "week": "2026-12-27",
+ "checked": "2026-12-31",
+ "key": "eye",
+ "noun": "아이 메이크업",
+ "tab": "아이",
+ "mode": "company",
+ "group": "이니스프리와 에뛰드",
+ "answers": 120,
+ "asked": 5,
+ "category": "products-beauty-eye-makeup",
+ "rankName": "아이 메이크업",
+ "questions": {
+  "beauty-eye-makeup-best-general-3": "눈썹 그리기 쉬운 아이브로우 펜슬 추천해 줘",
+  "beauty-eye-makeup-best-general-4": "컬링 오래가는 마스카라 추천해 줘",
+  "beauty-eye-makeup-best-general": "번짐 없는 아이라이너 추천해 줘",
+  "beauty-eye-makeup-best-general-2": "데일리로 쓰기 좋은 아이섀도우 팔레트 추천해 줘"
+ },
+ "direct": [
+  {
+   "name": "태그 슬림 브로우 펜슬",
+   "price": 3000,
+   "url": "https://www.glowpick.com/products/137885",
+   "answers": 4,
+   "ais": [
+    "네이버 AI 브리핑",
+    "Claude"
+   ],
+   "quote": {
+    "ai": "Claude",
+    "question": "beauty-eye-makeup-best-general-3",
+    "week": "2026-12-20",
+    "text": "심이 얇아서 손재주가 없는 사람도 섬세하게 그릴 수 있다는 평이 많습니다."
+   }
+  },
+  {
+   "name": "플레이101 엣지 컬 틴트 마스카라",
+   "price": 5000,
+   "url": "https://www.glowpick.com/products/179199",
+   "answers": 2,
+   "ais": [
+    "Claude"
+   ],
+   "quote": {
+    "ai": "Claude",
+    "question": "beauty-eye-makeup-best-general-4",
+    "week": "2026-12-27",
+    "text": "처짐과 번짐이 거의 없고 컬링 유지력이 아주 좋다고 평가했습니다."
+   }
+  }
+ ],
+ "top": [
+  {
+   "id": "curlfix",
+   "rank": 1,
+   "score": 148.9,
+   "genrankName": "에뛰드 컬픽스 마스카라",
+   "name": "에뛰드 컬 픽스 마스카라",
+   "type": "마스카라",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "에뛰드",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-eye-makeup-best-general-4",
+     "week": "2026-12-06",
+     "text": "강력한 컬링 고정력을 자랑하는 제품입니다."
+    }
+   ],
+   "same": {
+    "name": "플레이101 엣지 컬 틴트 마스카라",
+    "brand": "플레이101",
+    "price": 5000,
+    "size": "3g",
+    "url": "https://www.glowpick.com/products/179199",
+    "proof": "플레이101은 에뛰드가 다이소용으로 만든 브랜드예요. 둘 다 마스카라예요.",
+    "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
+   },
+   "near": ""
+  },
+  {
+   "id": "killlash",
+   "rank": 2,
+   "score": 85.5,
+   "genrankName": "클리오 킬래쉬 슈퍼프루프 마스카라",
+   "name": "클리오 킬래쉬 슈퍼프루프 마스카라",
+   "type": "마스카라",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "클리오",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-eye-makeup-best-general-4",
+     "week": "2026-12-06",
+     "text": "오래가면서 또렷하고 풍성한 연출을 원할 때."
+    }
+   ],
+   "same": null,
+   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 마스카라는 없었어요."
+  },
+  {
+   "id": "simpliner",
+   "rank": 3,
+   "score": 67.9,
+   "genrankName": "클리오 (샤프, 쏘 심플 워터프루프 펜슬 라이너)",
+   "name": "클리오 샤프 쏘 심플 워터프루프 펜슬 라이너",
+   "type": "펜슬 라이너",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "클리오",
+   "quotes": [
+    {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general",
+     "week": "2026-12-06",
+     "text": "부드럽게 잘 그려지는 펜슬로 추천되었고"
+    }
+   ],
+   "same": {
+    "name": "트윙클팝 아이 드로잉 젤 펜슬 라이너",
+    "brand": "트윙클팝",
+    "price": 3000,
+    "size": "0.13g",
+    "url": "https://www.glowpick.com/brands/10028",
+    "proof": "트윙클팝은 (주)클리오의 브랜드예요. 둘 다 펜슬 아이라이너예요.",
+    "proofUrl": "https://www.insight.co.kr/news/466939"
+   },
+   "near": ""
+  },
+  {
+   "id": "innisfree-brow",
+   "rank": 4,
+   "score": 59.4,
+   "genrankName": "이니스프리 납작 아이브로우 펜슬",
+   "name": "이니스프리 납작 아이브로우 펜슬",
+   "type": "아이브로우",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "이니스프리",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-eye-makeup-best-general-3",
+     "week": "2026-12-06",
+     "text": "납작한 심이라 눈썹을 채우기 편하고"
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "clio-palette",
+   "rank": 5,
+   "score": 39.0,
+   "genrankName": "클리오 프로 아이 팔레트 에어",
+   "name": "클리오 프로 아이 팔레트 에어",
+   "type": "아이 팔레트",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "클리오",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-eye-makeup-best-general-2",
+     "week": "2026-12-06",
+     "text": "입자가 곱고 맑게 쌓이는 제형으로"
+    }
+   ],
+   "same": {
+    "name": "트윙클팝 레이어링 무드 팔레트",
+    "brand": "트윙클팝",
+    "price": 5000,
+    "size": "5g",
+    "url": "https://www.glowpick.com/products/176944",
+    "proof": "트윙클팝은 (주)클리오의 브랜드예요. 둘 다 아이섀도우 팔레트예요.",
+    "proofUrl": "https://www.insight.co.kr/news/466939"
+   },
+   "near": ""
+  },
+  {
+   "id": "wakemake-palette",
+   "rank": 6,
+   "score": 35.8,
+   "genrankName": "소프트 블러링 아이 팔레트",
+   "name": "웨이크메이크 소프트 블러링 아이 팔레트",
+   "type": "아이 팔레트",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "웨이크메이크",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-eye-makeup-best-general-2",
+     "week": "2026-12-06",
+     "text": "색 구성이 다양해서 기본 음영부터 가벼운 포인트까지 활용하기 좋아요."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "wakemake-brow",
+   "rank": 7,
+   "score": 32.1,
+   "genrankName": "웨이크메이크 내추럴 하드 브로우 펜슬",
+   "name": "웨이크메이크 내추럴 하드 브로우 펜슬",
+   "type": "아이브로우",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "웨이크메이크",
+   "quotes": [
+    {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-3",
+     "week": "2026-12-06",
+     "text": "너무 무르지도 단단하지도 않아서 발색이 고르다는 평이에요."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "killbrow",
+   "rank": 8,
+   "score": 31.0,
+   "genrankName": "클리오 킬 브로우 오토 하드 브로우 펜슬",
+   "name": "클리오 킬 브로우 오토 하드 브로우 펜슬",
+   "type": "아이브로우",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "클리오",
+   "quotes": [
+    {
+     "ai": "Claude",
+     "question": "beauty-eye-makeup-best-general-3",
+     "week": "2026-12-06",
+     "text": "힘 조절이 쉬운 편이라는 평이 많아요."
+    }
+   ],
+   "same": null,
+   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 아이브로우는 없었어요."
+  },
+  {
+   "id": "dejavu",
+   "rank": 9,
+   "score": 31.0,
+   "genrankName": "데자뷰 래스팅파인 크림 펜슬 아이라이너",
+   "name": "데자뷰 래스팅파인 크림 펜슬 아이라이너",
+   "type": "펜슬 라이너",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "데자뷰",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-eye-makeup-best-general",
+     "week": "2026-12-13",
+     "text": "멀티프루프·워터프루프 타입으로 소개돼 있어요."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "hanall",
+   "rank": 10,
+   "score": 28.7,
+   "genrankName": "롬앤 한올 픽스 마스카라",
+   "name": "롬앤 한올 픽스 마스카라",
+   "type": "마스카라",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "롬앤",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-eye-makeup-best-general-4",
+     "week": "2026-12-06",
+     "text": "무게감이 거의 느껴지지 않을 만큼 가볍게 밀착되어"
+    }
+   ],
+   "same": null,
+   "near": ""
+  }
+ ]
+}

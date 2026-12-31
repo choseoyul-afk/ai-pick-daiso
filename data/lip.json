@@ -94,7 +94,8 @@
     "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396",
     "proof": "다이소몰에 책임판매업자가 (주)토니모리로 적혀 있어요.",
     "proofUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396"
-   }
+   },
+   "type": "립"
   },
   {
    "id": "mac",
@@ -115,7 +116,8 @@
      "text": "매트 립스틱의 스테디셀러"
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   },
   {
    "id": "romand",
@@ -136,7 +138,8 @@
      "text": "제로 매트 립스틱은 부담 없는 가격대에 색상 선택 폭이 넓어요."
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   },
   {
    "id": "peripera",
@@ -165,7 +168,8 @@
     "url": "https://www.glowpick.com/stores/42?cate1Id=3&monthTerm=24",
     "proof": "페리페라와 트윙클팝은 둘 다 (주)클리오의 브랜드예요.",
     "proofUrl": "https://www.onews.tv/news/articleView.html?idxno=204038"
-   }
+   },
+   "type": "립"
   },
   {
    "id": "3ce",
@@ -186,7 +190,8 @@
      "text": "감각적인 MLBB 및 웜·쿨톤 색조 맛집으로 꼽히며"
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   },
   {
    "id": "etude",
@@ -215,7 +220,8 @@
     "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1075944",
     "proof": "플레이101은 에뛰드가 다이소용으로 만든 브랜드예요.",
     "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
-   }
+   },
+   "type": "립"
   },
   {
    "id": "juicy",
@@ -236,7 +242,8 @@
      "text": "촉촉한 글로우 틴트 중 대중적으로 가장 사랑받는 제품입니다."
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   },
   {
    "id": "hera",
@@ -257,7 +264,8 @@
      "text": "고급스럽고 세련된 색감 선호할 때."
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   },
   {
    "id": "colorgram",
@@ -278,7 +286,8 @@
      "text": "각질 부각 없이 보송하게 마무리되는 블러 벨벳 틴트로"
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   },
   {
    "id": "laneige",
@@ -299,7 +308,9 @@
      "text": "밤사이 입술 각질을 부드럽게 녹여내고 수분을 공급해 주는 슬리핑 팩."
     }
    ],
-   "same": null
+   "same": null,
+   "type": "립"
   }
- ]
+ ],
+ "group": "헤라, 라네즈와 에뛰드"
 }

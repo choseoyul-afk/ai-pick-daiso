@@ -1,0 +1,308 @@
+{
+ "week": "2026-12-27",
+ "checked": "2026-12-31",
+ "key": "base",
+ "noun": "베이스 메이크업",
+ "tab": "베이스",
+ "mode": "company",
+ "group": "헤라, 에스쁘아와 에뛰드",
+ "answers": 144,
+ "asked": 6,
+ "category": "products-beauty-base-makeup",
+ "rankName": "베이스 메이크업",
+ "questions": {
+  "beauty-base-makeup-best-general-3": "다크서클 잘 가려주는 컨실러 추천해 줘",
+  "beauty-base-makeup-best-general-6": "화장 오래가게 해주는 메이크업 픽서 추천해 줘",
+  "beauty-base-makeup-best-general-2": "커버력 좋은 쿠션 팩트 추천해 줘",
+  "beauty-base-makeup-best-general-5": "모공 커버되는 프라이머 추천해 줘",
+  "beauty-base-makeup-best-general": "지성 피부가 쓰기 제일 좋은 파운데이션 추천해 줘",
+  "beauty-base-makeup-best-general-4": "건성 피부에 촉촉한 쿠션 추천해 줘"
+ },
+ "direct": [
+  {
+   "name": "드롭비 컬러즈 커버 픽 컨실러",
+   "price": 3000,
+   "url": "https://www.glowpick.com/products/169096",
+   "answers": 4,
+   "ais": [
+    "Claude"
+   ],
+   "quote": {
+    "ai": "Claude",
+    "question": "beauty-base-makeup-best-general-3",
+    "week": "2026-12-13",
+    "text": "소량만 찍어도 다크서클과 잡티가 말끔하게 가려지고"
+   }
+  },
+  {
+   "name": "줌 바이 정샘물 메이크업 픽서",
+   "price": 5000,
+   "url": "https://www.glowpick.com/products/185737",
+   "answers": 3,
+   "ais": [
+    "Claude"
+   ],
+   "quote": {
+    "ai": "Claude",
+    "question": "beauty-base-makeup-best-general-6",
+    "week": "2026-12-27",
+    "text": "메이크업을 고정시켜 지속력을 높여주는 효과는 가성비 최고라고 했지만, 다른 리뷰에서는 지속력이 좀 떨어져서 아쉽다고 했습니다."
+   }
+  },
+  {
+   "name": "태그 벨벳 세팅 픽서",
+   "price": 5000,
+   "url": "https://www.glowpick.com/products/176081",
+   "answers": 2,
+   "ais": [
+    "Claude"
+   ],
+   "quote": {
+    "ai": "Claude",
+    "question": "beauty-base-makeup-best-general-6",
+    "week": "2026-12-20",
+    "text": "다이소 랭킹 1위이며 100ml / 5,000원 수준입니다."
+   }
+  }
+ ],
+ "top": [
+  {
+   "id": "nuder",
+   "rank": 1,
+   "score": 88.0,
+   "genrankName": "정샘물 에센셜 스킨 누더 쿠션",
+   "name": "정샘물 에센셜 스킨 누더 쿠션",
+   "type": "쿠션",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "정샘물뷰티",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-base-makeup-best-general-2",
+     "week": "2026-12-13",
+     "text": "얇고 자연스럽게 결점을 정돈해 줍니다."
+    }
+   ],
+   "same": {
+    "name": "줌 바이 정샘물 글로시업 쿠션",
+    "brand": "줌 바이 정샘물",
+    "price": 5000,
+    "size": "",
+    "url": "https://unpa.me/en-US/community/beautytip/139276249",
+    "proof": "줌 바이 정샘물은 정샘물뷰티가 낸 다이소 전용 브랜드예요. 둘 다 쿠션이에요.",
+    "proofUrl": "https://www.wikitree.co.kr/articles/1108534"
+   },
+   "near": ""
+  },
+  {
+   "id": "porefessional",
+   "rank": 2,
+   "score": 76.4,
+   "genrankName": "베네피트 더 포어페셔널",
+   "name": "베네피트 더 포어페셔널",
+   "type": "프라이머",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "베네피트",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-base-makeup-best-general-5",
+     "week": "2026-12-06",
+     "text": "모공·잔요철을 매끈하게 보정하고 싶은 분께 무난한 선택."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "doublewear",
+   "rank": 3,
+   "score": 72.4,
+   "genrankName": "에스티 로더 – 더블웨어 스테이 인 플레이스 메이크업",
+   "name": "에스티 로더 더블웨어 파운데이션",
+   "type": "파운데이션",
+   "price": 91000,
+   "size": "30ml",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/casts/1020",
+   "company": "에스티 로더",
+   "quotes": [
+    {
+     "ai": "네이버 AI 브리핑",
+     "question": "beauty-base-makeup-best-general",
+     "week": "2026-12-06",
+     "text": "강력한 커버력과 지속력이 뛰어나"
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "blackcushion",
+   "rank": 4,
+   "score": 68.2,
+   "genrankName": "헤라 블랙 쿠션",
+   "name": "헤라 블랙 쿠션",
+   "type": "쿠션",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "헤라",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-base-makeup-best-general-2",
+     "week": "2026-12-06",
+     "text": "커버력과 함께 얇고 세련된 세미매트 표현을 원할 때."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "killcover",
+   "rank": 5,
+   "score": 56.6,
+   "genrankName": "클리오 킬커버 파운웨어 쿠션",
+   "name": "클리오 킬커버 파운웨어 쿠션",
+   "type": "쿠션",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "클리오",
+   "quotes": [
+    {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-2",
+     "week": "2026-12-06",
+     "text": "고커버를 원하는 분들 사이에서 스테디셀러로 알려져 있습니다."
+    }
+   ],
+   "same": null,
+   "near": "클리오는 다이소에 트윙클팝을 내고 있어요. 그런데 그중에 쿠션은 없었어요."
+  },
+  {
+   "id": "allnighter",
+   "rank": 6,
+   "score": 55.8,
+   "genrankName": "어반디케이 올 나이터 메이크업 세팅 픽서",
+   "name": "어반디케이 올 나이터 픽서",
+   "type": "픽서",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "어반디케이",
+   "quotes": [
+    {
+     "ai": "Claude",
+     "question": "beauty-base-makeup-best-general-6",
+     "week": "2026-12-06",
+     "text": "강력한 픽싱력으로 오랜 시간 메이크업을 안정적으로 고정해준다는 평가를 받습니다."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "salmon",
+   "rank": 7,
+   "score": 51.4,
+   "genrankName": "스킨푸드 연어 다크서클 컨실러",
+   "name": "스킨푸드 연어 다크서클 컨실러",
+   "type": "컨실러",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "스킨푸드",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-base-makeup-best-general-3",
+     "week": "2026-12-06",
+     "text": "눈 밑에 쓰기 좋은 크림 타입이고"
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "beglow",
+   "rank": 8,
+   "score": 45.9,
+   "genrankName": "에스쁘아 프로 테일러 비글로우 볼륨 쿠션",
+   "name": "에스쁘아 비글로우 볼륨 쿠션",
+   "type": "쿠션",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "에스쁘아",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-base-makeup-best-general-4",
+     "week": "2026-12-06",
+     "text": "브랜드가 수분 볼륨·광채 표현을 강조해요."
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "alldaytight",
+   "rank": 9,
+   "score": 41.9,
+   "genrankName": "So Natural All Day Tight Makeup Setting Fixer",
+   "name": "쏘내추럴 올 데이 타이트 픽서",
+   "type": "픽서",
+   "price": 18000,
+   "size": "75ml",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/brands/142",
+   "company": "쏘내추럴",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-base-makeup-best-general-6",
+     "week": "2026-12-06",
+     "text": "미세한 안개 분사로 얼굴에 뭉침 없이 가볍게 내려앉으며"
+    }
+   ],
+   "same": null,
+   "near": ""
+  },
+  {
+   "id": "waterglow",
+   "rank": 10,
+   "score": 36.3,
+   "genrankName": "쏘내추럴 워터 글로우 타입",
+   "name": "쏘내추럴 워터 글로우 픽서",
+   "type": "픽서",
+   "price": 18000,
+   "size": "75ml",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/brands/142",
+   "company": "쏘내추럴",
+   "quotes": [
+    {
+     "ai": "네이버 AI 브리핑",
+     "question": "beauty-base-makeup-best-general-6",
+     "week": "2026-12-06",
+     "text": "자연스러운 윤광 연출 및 메이크업 고정"
+    }
+   ],
+   "same": null,
+   "near": ""
+  }
+ ]
+}

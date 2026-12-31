@@ -36,5 +36,5 @@ footer{padding:24px 18px 40px;border-top:8px solid var(--gap);font-size:14px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-bottom:10px}
 blockquote{margin:0 0 12px;padding:14px 16px;background:var(--gap);border-radius:4px 16px 16px 16px}blockquote small{margin-top:6px}
 .who2{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:8px}.keys small{margin:2px 0 0}.back{display:inline-block;padding:10px 0;color:var(--soft);text-decoration:none}
-.tabs{display:flex;gap:8px;padding:4px 18px 0;overflow-x:auto}.tabs a{padding:11px 18px;border-radius:99px;background:var(--gap);color:var(--soft);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}.tabs [aria-current]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;gap:6px;padding:4px 18px 0;overflow-x:auto}.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:99px;background:var(--gap);color:var(--soft);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}.tabs [aria-current]{background:var(--ink);color:var(--bg)}
 .lst .r.s{font-size:16px;line-height:1.7}.dir{padding:14px 0;border-bottom:1px solid var(--line)}.dir div{display:flex;justify-content:space-between;gap:10px;font-weight:700}.dir a{color:inherit}.dir p{margin:6px 0}
