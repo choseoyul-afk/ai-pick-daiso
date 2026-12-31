@@ -1,0 +1,305 @@
+{
+ "week": "2026-12-27",
+ "checked": "2026-12-31",
+ "key": "lip",
+ "noun": "립 제품",
+ "tab": "립",
+ "mode": "company",
+ "answers": 120,
+ "asked": 5,
+ "category": "products-beauty-lip",
+ "rankName": "립 메이크업",
+ "questions": {
+  "beauty-lip-best-general": "지속력 좋은 립틴트 추천해 줘",
+  "beauty-lip-best-general-2": "매트 립스틱 인기 있는 브랜드 추천해 줘",
+  "beauty-lip-best-general-4": "쿨톤에 어울리는 립 제품 추천해 줘",
+  "beauty-lip-transactional-general": "만원 이하 가성비 립틴트 추천해 줘",
+  "beauty-lip-best-general-3": "각질 안 뜨는 촉촉한 립밤 추천해 줘"
+ },
+ "direct": [
+  {
+   "name": "홀리카홀리카 소프튠 누디 워터 틴트",
+   "price": 3000,
+   "url": "https://www.glowpick.com/stores/42?cate1Id=3",
+   "answers": 6,
+   "ais": [
+    "Claude",
+    "구글 AI 개요"
+   ],
+   "quote": {
+    "ai": "구글 AI 개요",
+    "question": "beauty-lip-transactional-general",
+    "week": "2026-12-20",
+    "text": "다이소몰에서 3,000원이라는 압도적인 가성비로 구매할 수 있습니다."
+   }
+  },
+  {
+   "name": "본셉 워터 베일 틴트",
+   "price": 3000,
+   "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396",
+   "answers": 6,
+   "ais": [
+    "Claude",
+    "ChatGPT"
+   ],
+   "quote": {
+    "ai": "ChatGPT",
+    "question": "beauty-lip-transactional-general",
+    "week": "2026-12-06",
+    "text": "다이소에서 부담 없이 고르기 좋은 저가 옵션이에요."
+   }
+  },
+  {
+   "name": "플레이101 물광 톡 틴트",
+   "price": 3000,
+   "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1075944",
+   "answers": 2,
+   "ais": [
+    "Claude",
+    "ChatGPT"
+   ],
+   "quote": {
+    "ai": "ChatGPT",
+    "question": "beauty-lip-transactional-general",
+    "week": "2026-12-06",
+    "text": "최대한 저렴하게 촉촉한 틴트를 써보고 싶을 때."
+   }
+  }
+ ],
+ "top": [
+  {
+   "id": "tonymoly",
+   "rank": 1,
+   "score": 85.3,
+   "genrankName": "토니모리 - 퍼펙트립스 쇼킹립",
+   "name": "토니모리 퍼펙트립스 쇼킹립",
+   "price": 13000,
+   "size": "4g",
+   "priceNote": "글로우픽 표시 가격",
+   "url": "https://www.glowpick.com/products/93885",
+   "company": "토니모리",
+   "quotes": [
+    {
+     "ai": "Claude",
+     "question": "beauty-lip-best-general",
+     "week": "2026-12-06",
+     "text": "강력한 지속력을 원하는 이들에게 꾸준히 사랑받는 제품이며"
+    }
+   ],
+   "same": {
+    "name": "본셉 워터 베일 틴트",
+    "brand": "본셉",
+    "price": 3000,
+    "size": "4.5g",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396",
+    "proof": "다이소몰에 책임판매업자가 (주)토니모리로 적혀 있어요.",
+    "proofUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079396"
+   }
+  },
+  {
+   "id": "mac",
+   "rank": 2,
+   "score": 82.9,
+   "genrankName": "맥",
+   "name": "맥 (브랜드)",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "맥",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-lip-best-general-2",
+     "week": "2026-12-06",
+     "text": "매트 립스틱의 스테디셀러"
+    }
+   ],
+   "same": null
+  },
+  {
+   "id": "romand",
+   "rank": 3,
+   "score": 65.5,
+   "genrankName": "Romand",
+   "name": "롬앤 (브랜드)",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "아이패밀리에스씨",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-lip-best-general-2",
+     "week": "2026-12-06",
+     "text": "제로 매트 립스틱은 부담 없는 가격대에 색상 선택 폭이 넓어요."
+    }
+   ],
+   "same": null
+  },
+  {
+   "id": "peripera",
+   "rank": 4,
+   "score": 64.7,
+   "genrankName": "페리페라 잉크 무드 글로이 틴트",
+   "name": "페리페라 잉크 무드 글로이 틴트",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "클리오",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-lip-best-general-4",
+     "week": "2026-12-06",
+     "text": "촉촉하고 맑은 데일리 립:"
+    }
+   ],
+   "same": {
+    "name": "트윙클팝 탱글 컬러 글로스",
+    "brand": "트윙클팝",
+    "price": 3000,
+    "size": "3.6g",
+    "url": "https://www.glowpick.com/stores/42?cate1Id=3&monthTerm=24",
+    "proof": "페리페라와 트윙클팝은 둘 다 (주)클리오의 브랜드예요.",
+    "proofUrl": "https://www.onews.tv/news/articleView.html?idxno=204038"
+   }
+  },
+  {
+   "id": "3ce",
+   "rank": 5,
+   "score": 63.8,
+   "genrankName": "3CE",
+   "name": "3CE (브랜드)",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "3CE",
+   "quotes": [
+    {
+     "ai": "구글 AI 개요",
+     "question": "beauty-lip-best-general-2",
+     "week": "2026-12-06",
+     "text": "감각적인 MLBB 및 웜·쿨톤 색조 맛집으로 꼽히며"
+    }
+   ],
+   "same": null
+  },
+  {
+   "id": "etude",
+   "rank": 6,
+   "score": 63.6,
+   "genrankName": "에뛰드 픽싱 틴트",
+   "name": "에뛰드 픽싱 틴트",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "에뛰드",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-lip-best-general",
+     "week": "2026-12-06",
+     "text": "매트한 마무리를 선호하고 묻어남을 줄이고 싶을 때요."
+    }
+   ],
+   "same": {
+    "name": "플레이101 물광 톡 틴트",
+    "brand": "플레이101",
+    "price": 3000,
+    "size": "4g",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1075944",
+    "proof": "플레이101은 에뛰드가 다이소용으로 만든 브랜드예요.",
+    "proofUrl": "https://news.tf.co.kr/read/economy/2182355.htm"
+   }
+  },
+  {
+   "id": "juicy",
+   "rank": 7,
+   "score": 44.6,
+   "genrankName": "롬앤 더 쥬시 래스팅 틴트",
+   "name": "롬앤 더 쥬시 래스팅 틴트",
+   "price": 13000,
+   "size": "",
+   "priceNote": "W컨셉 정상가",
+   "url": "https://www.wconcept.co.kr/Product/301448890",
+   "company": "아이패밀리에스씨",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-lip-best-general",
+     "week": "2026-12-27",
+     "text": "촉촉한 글로우 틴트 중 대중적으로 가장 사랑받는 제품입니다."
+    }
+   ],
+   "same": null
+  },
+  {
+   "id": "hera",
+   "rank": 8,
+   "score": 41.0,
+   "genrankName": "헤라",
+   "name": "헤라 (브랜드)",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "아모레퍼시픽",
+   "quotes": [
+    {
+     "ai": "ChatGPT",
+     "question": "beauty-lip-best-general-2",
+     "week": "2026-12-06",
+     "text": "고급스럽고 세련된 색감 선호할 때."
+    }
+   ],
+   "same": null
+  },
+  {
+   "id": "colorgram",
+   "rank": 9,
+   "score": 38.9,
+   "genrankName": "컬러그램 누디 블러 틴트",
+   "name": "컬러그램 누디 블러 틴트",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "CJ올리브영",
+   "quotes": [
+    {
+     "ai": "구글 AI 개요",
+     "question": "beauty-lip-transactional-general",
+     "week": "2026-12-06",
+     "text": "각질 부각 없이 보송하게 마무리되는 블러 벨벳 틴트로"
+    }
+   ],
+   "same": null
+  },
+  {
+   "id": "laneige",
+   "rank": 10,
+   "score": 37.7,
+   "genrankName": "라네즈 립슬리핑마스크EX",
+   "name": "라네즈 립 슬리핑 마스크 EX",
+   "price": null,
+   "size": "",
+   "priceNote": "",
+   "url": "",
+   "company": "아모레퍼시픽",
+   "quotes": [
+    {
+     "ai": "Gemini",
+     "question": "beauty-lip-best-general-3",
+     "week": "2026-12-06",
+     "text": "밤사이 입술 각질을 부드럽게 녹여내고 수분을 공급해 주는 슬리핑 팩."
+    }
+   ],
+   "same": null
+  }
+ ]
+}

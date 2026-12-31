@@ -1,13 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { judge } from "../src/compare.mjs";
-const J = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url)));
-const data = J("cream.json"), daiso = J("daiso.json");
-test("전성분에 중복이 없고 출처가 있다", () => { for (const p of [...data.top, ...daiso]) { assert.equal(new Set(p.ingredients).size, p.ingredients.length, p.id); assert.match(p.ingredientSource, /^https:/); } });
-test("순위는 1위부터 10위까지 빠짐없이 있다", () => assert.deepEqual(data.top.map((t) => t.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
-test("화면에 쓰는 판정", () => {
-  const got = Object.fromEntries(data.top.map((t) => { const j = judge(t, daiso, data.match); return [t.id, j.status === "yes" ? `${j.best.id} ${j.best.same.length}/${j.real.length}` : j.status]; }));
-  assert.deepEqual(got, { aestura: "vtpdrn 4/4", illiyoon: "fusidum 4/4", torriden: "few", drg: "fusidum 3/3", oasis: "few", squalane: "vtpdrn 3/3", bioheal: got.bioheal, sulwhasoo: "few", physiogel: "few", laroche: "fusidum 2/3" });
-  assert.match(got.bioheal, / 1\/2$/);
+import { judge, statusOf } from "../src/compare.mjs";
+const J = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const kinds = ["cream", "serum", "lip"].map(J), [cream, serum, lip] = kinds;
+const got = (k) => Object.fromEntries(k.top.map((t) => { const s = statusOf(t, k); if (k.mode === "company") return [t.id, s]; const j = judge(t, k.daiso, k.match); return [t.id, s === "few" ? s : `${s} ${j.best.id} ${j.best.same.length}/${j.real.length}`]; }));
+
+test("전성분에 중복이 없고 출처가 있다", () => { for (const p of [cream, serum].flatMap((k) => [...k.top, ...k.daiso])) { assert.equal(new Set(p.ingredients).size, p.ingredients.length, p.id); assert.match(p.ingredientSource, /^https:/); } });
+test("주소로 쓰는 이름이 겹치지 않는다", () => { const ids = kinds.flatMap((k) => [k.key, ...k.top.map((t) => t.id)]); assert.equal(new Set(ids).size, ids.length); });
+test("순위가 빠짐없이 있다 (세럼 6위는 5위와 합침)", () => {
+  const all = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  assert.deepEqual(cream.top.map((t) => t.rank), all); assert.deepEqual(lip.top.map((t) => t.rank), all);
+  assert.deepEqual(serum.top.map((t) => t.rank), all.filter((n) => n !== 6));
 });
+test("AI 인용문에 어느 AI, 어느 질문, 어느 주인지 있다", () => { for (const k of kinds) for (const q of [...k.top.flatMap((t) => t.quotes), ...k.direct.map((d) => d.quote)]) { assert.ok(q.ai && k.questions[q.question], q.text); assert.match(q.week, /^\d{4}-\d\d-\d\d$/); } });
+test("같은 회사라고 한 제품에는 확인한 곳이 있다", () => { for (const t of lip.top) if (t.same) assert.match(t.same.proofUrl, /^https:/); });
+test("화면에 쓰는 크림 판정", () => assert.deepEqual(got(cream), { aestura: "yes vtpdrn 4/4", illiyoon: "yes fusidum 4/4", torriden: "few", drg: "yes fusidum 3/3", oasis: "few", squalane: "yes vtpdrn 3/3", bioheal: "yes fusidum 1/2", sulwhasoo: "few", physiogel: "few", laroche: "yes fusidum 2/3" }));
+test("화면에 쓰는 세럼 판정", () => assert.deepEqual(got(serum), { iope: "yes boncept 2/3", "torriden-serum": "yes editor 3/3", goodal: "yes dropbe 2/3", cosrx13: "dose cledam 4/4", cosrx23: "dose cledam 3/3", "innisfree-c": "yes dropbe 2/3", "innisfree-retinol": "yes boncept 3/3", numbuzin: "yes vtgluta 4/6", birch: "yes editor 1/2" }));
