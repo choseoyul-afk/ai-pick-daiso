@@ -1,0 +1,243 @@
+{
+ "week": "2026-12-27",
+ "prev": "2026-12-20",
+ "fresh": 0,
+ "ranks": {
+  "aestura": {
+   "rank": 1,
+   "prev": 1
+  },
+  "illiyoon": {
+   "rank": 2,
+   "prev": 2
+  },
+  "torriden": {
+   "rank": 3,
+   "prev": 4
+  },
+  "drg": {
+   "rank": 4,
+   "prev": 7
+  },
+  "oasis": {
+   "rank": 5,
+   "prev": 3
+  },
+  "squalane": {
+   "rank": 6,
+   "prev": 11
+  },
+  "bioheal": {
+   "rank": 7,
+   "prev": 6
+  },
+  "sulwhasoo": {
+   "rank": 8,
+   "prev": 8
+  },
+  "physiogel": {
+   "rank": 9,
+   "prev": 9
+  },
+  "laroche": {
+   "rank": 10,
+   "prev": 5
+  },
+  "iope": {
+   "rank": 1,
+   "prev": 1
+  },
+  "torriden-serum": {
+   "rank": 2,
+   "prev": 2
+  },
+  "goodal": {
+   "rank": 3,
+   "prev": 3
+  },
+  "cosrx13": {
+   "rank": 4,
+   "prev": 5
+  },
+  "cosrx23": {
+   "rank": 5,
+   "prev": 4
+  },
+  "innisfree-c": {
+   "rank": 7,
+   "prev": 9
+  },
+  "innisfree-retinol": {
+   "rank": 8,
+   "prev": 6
+  },
+  "numbuzin": {
+   "rank": 9,
+   "prev": 10
+  },
+  "birch": {
+   "rank": 10,
+   "prev": 7
+  },
+  "mochi-toner": {
+   "rank": 1,
+   "prev": 1
+  },
+  "dokdo-toner": {
+   "rank": 2,
+   "prev": 3
+  },
+  "beplain-toner": {
+   "rank": 3,
+   "prev": 2
+  },
+  "abib-pad": {
+   "rank": 4,
+   "prev": 4
+  },
+  "torriden-toner": {
+   "rank": 5,
+   "prev": 7
+  },
+  "anua-pad": {
+   "rank": 6,
+   "prev": 10
+  },
+  "mediheal-pad": {
+   "rank": 7,
+   "prev": 5
+  },
+  "drdifferent-toner": {
+   "rank": 8,
+   "prev": 15
+  },
+  "celimax-pad": {
+   "rank": 9,
+   "prev": 9
+  },
+  "carrot-pad": {
+   "rank": 10,
+   "prev": 6
+  },
+  "tonymoly": {
+   "rank": 1,
+   "prev": 1
+  },
+  "mac": {
+   "rank": 2,
+   "prev": 2
+  },
+  "romand": {
+   "rank": 3,
+   "prev": 5
+  },
+  "peripera": {
+   "rank": 4,
+   "prev": 3
+  },
+  "3ce": {
+   "rank": 5,
+   "prev": 6
+  },
+  "etude": {
+   "rank": 6,
+   "prev": 4
+  },
+  "juicy": {
+   "rank": 7,
+   "prev": 7
+  },
+  "hera": {
+   "rank": 8,
+   "prev": 8
+  },
+  "colorgram": {
+   "rank": 9,
+   "prev": 9
+  },
+  "laneige": {
+   "rank": 10,
+   "prev": 11
+  },
+  "nuder": {
+   "rank": 1,
+   "prev": 1
+  },
+  "porefessional": {
+   "rank": 2,
+   "prev": 2
+  },
+  "doublewear": {
+   "rank": 3,
+   "prev": 3
+  },
+  "blackcushion": {
+   "rank": 4,
+   "prev": 4
+  },
+  "killcover": {
+   "rank": 5,
+   "prev": 5
+  },
+  "allnighter": {
+   "rank": 6,
+   "prev": 6
+  },
+  "salmon": {
+   "rank": 7,
+   "prev": 7
+  },
+  "beglow": {
+   "rank": 8,
+   "prev": 8
+  },
+  "alldaytight": {
+   "rank": 9,
+   "prev": 12
+  },
+  "waterglow": {
+   "rank": 10,
+   "prev": 11
+  },
+  "curlfix": {
+   "rank": 1,
+   "prev": 1
+  },
+  "killlash": {
+   "rank": 2,
+   "prev": 2
+  },
+  "simpliner": {
+   "rank": 3,
+   "prev": 4
+  },
+  "innisfree-brow": {
+   "rank": 4,
+   "prev": 3
+  },
+  "clio-palette": {
+   "rank": 5,
+   "prev": 8
+  },
+  "wakemake-palette": {
+   "rank": 6,
+   "prev": 5
+  },
+  "wakemake-brow": {
+   "rank": 7,
+   "prev": 6
+  },
+  "killbrow": {
+   "rank": 8,
+   "prev": 10
+  },
+  "dejavu": {
+   "rank": 9,
+   "prev": 9
+  },
+  "hanall": {
+   "rank": 10,
+   "prev": 13
+  }
+ }
+}

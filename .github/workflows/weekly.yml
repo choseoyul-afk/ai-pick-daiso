@@ -1,0 +1,33 @@
+name: 매주 순위 갱신
+
+# GenRank는 매주 일요일에 측정합니다. 월요일과 목요일 아침(한국 시각)에 새 순위가 나왔는지 확인합니다.
+on:
+  schedule:
+    - cron: "17 0 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: weekly
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: 새 순위 받기
+        run: node scripts/refresh.mjs
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - name: 검사하고 사이트 만들어 보기
+        run: npm test && npm run build
+      - name: 바뀌었으면 저장 (저장하면 Netlify가 새로 배포)
+        run: |
+          if git diff --quiet -- data/latest.json; then echo "바뀐 것이 없습니다."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          git commit -m "GenRank 새 주 순위 반영"
+          git push

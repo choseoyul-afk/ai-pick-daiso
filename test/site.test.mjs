@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { KINDS, pick } from "../scripts/refresh.mjs";
 import { compare, judge, statusOf } from "../src/compare.mjs";
 const J = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map(J), [cream, serum, toner, lip, base, eye] = kinds;
@@ -60,7 +61,7 @@ test("짝을 못 찾은 제품은 접어 두고, 화면에 충족이나 퍼센�
 });
 test("짝을 찾은 다이소 제품은 모두 다이소몰로 이어진다", async () => { const { buy } = await import("../src/buy.mjs"); for (const c of every) if (c.d) assert.match(buy(c.d)?.url || "", /^https:\/\/www\.daisomall\.co\.kr\//, c.d.name); });
 test("화면마다 GenRank 순위와 질문으로 가는 링크가 있다", async () => {
-  const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, h = home(kinds, ins, U, J("voices"));
+  const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, h = home(kinds, ins, U, J("voices"), J("latest"));
   for (const k of kinds) { assert.ok(h.includes(`/c/${k.category}"`), k.key); assert.ok(category(k, kinds, ins, U).includes(`/c/${k.category}"`), k.key); for (const t of k.top) assert.ok(detail(t, k, ins, U).includes(`/c/${k.category}"`), t.id); }
   assert.ok((h.match(/genrank\.com\/ko-kr\/q\//g) || []).length >= 6); assert.ok(ins.questions.every((q) => insights(kinds, ins, U).includes(`/q/${q.slug}"`)));
 });
@@ -69,3 +70,9 @@ test("첫 화면의 질문 비교는 집계와 맞고, 다이소를 말한 AI에
   for (const a of ins.ais) assert.equal(add(a), D.byAi[a], a);
   for (const x of v.questions) { const q = D.questions.find((y) => y.slug === x.slug); assert.ok(q, x.slug); assert.deepEqual(Object.keys(x.said).sort(), ins.ais.filter((a) => q.ais[a]).sort(), x.slug); for (const a of ins.ais) if (!q.ais[a]) assert.ok(q.other[a].length, `${x.slug} ${a}`); for (const s of Object.values(x.said)) { assert.ok(ins.weeks.includes(s.week)); assert.ok(s.text.length <= 60, s.text); } }
 });
+test("새 순위는 온전할 때만 받아들인다", () => {
+  const tops = Object.fromEntries(kinds.map((k) => [k.key, k.top])), make = (week, shift = 0) => Object.fromEntries(KINDS.map((k) => [k, { week_start: week, previous_week: "2026-12-27", rankings: kinds.find((x) => x.key === k).top.map((t) => ({ slug: ins.kinds[k].products[t.id].slug, rank: t.rank + shift, previous_rank: t.rank })).concat([{ slug: "new-item", rank: 1, previous_rank: null }]) }]));
+  const n = pick(make("2027-01-03", 1), tops, ins); assert.equal(n.week, "2027-01-03"); assert.equal(n.ranks.aestura.rank, 2); assert.equal(n.ranks.aestura.prev, 1);
+  const bad = make("2027-01-03"); bad.lip.week_start = "2026-12-27"; assert.throws(() => pick(bad, tops, ins)); const few = make("2027-01-03"); few.eye.rankings = []; assert.throws(() => pick(few, tops, ins));
+});
+test("지금 순위 파일은 온전하다", () => { const now = J("latest"); assert.match(now.week, /^\d{4}-\d\d-\d\d$/); assert.ok(now.week >= ins.weeks.at(-1) && now.prev < now.week); const ids = new Set(every.map((c) => c.t.id)); for (const [id, r] of Object.entries(now.ranks)) { assert.ok(ids.has(id), id); assert.ok(Number.isInteger(r.rank) && r.rank > 0, id); } });

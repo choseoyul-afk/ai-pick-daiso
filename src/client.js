@@ -56,7 +56,7 @@
     have.reverse().forEach((x) => {
       const li = el("li"), a = el("a", "ttl", x.n), was = kept[x.id], act = el("div", "act"), off = el("button", "hrt", "빼기"); a.href = x.u;
       li.append(a, el("p", "", x.d ? "다이소: " + x.d + " " + won(x.dp) + (x.g > 0 ? " (" + won(x.g) + " 차이)" : "") : "맞는 다이소 제품을 아직 못 찾았어요"));
-      li.append(el("p", "chg", was.w === x.w ? x.k + " AI 추천 " + x.r + "위" : was.r === x.r ? "찜했을 때와 같은 " + x.r + "위" : "찜했을 때 " + was.r + "위 → 지금 " + x.r + "위"));
+      li.append(el("p", "chg", x.r === null ? "지금은 " + x.k + " 20위 밖" : was.w === x.w ? x.k + " AI 추천 " + x.r + "위" : was.r === x.r ? "찜했을 때와 같은 " + x.r + "위" : "찜했을 때 " + was.r + "위 → 지금 " + x.r + "위"));
       if (x.b) { const g = el("a", "buy", x.b.text); g.href = x.b.url; g.target = "_blank"; g.rel = "noopener"; act.append(g); }
       off.type = "button"; off.dataset.save = x.id; off.setAttribute("aria-label", x.n + " 찜 빼기"); act.append(off); li.append(act); sv.append(li);
     });
