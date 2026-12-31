@@ -1,6 +1,6 @@
 // data/*.json 으로 dist/ (배포용)와 preview/index.html (한 파일 미리보기)을 만듭니다. 외부 패키지가 필요 없습니다.
 import fs from "node:fs";
-import { category, detail, everything, home, insights, josa, LEAD, page, reason, tally, TITLE } from "../src/render.mjs";
+import { category, detail, everything, home, insights, josa, LEAD, page, reason, searchIndex, tally, TITLE } from "../src/render.mjs";
 import { compare } from "../src/compare.mjs";
 
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
@@ -26,12 +26,13 @@ const common = { week, checked, css, js };
 fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
 for (const x of pages) write(`dist${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
 write("dist/404.html", page({ ...common, title: `페이지를 찾지 못했어요 | ${TITLE}`, desc: "주소를 다시 확인해 주세요.", body: '<section class="page"><h1>페이지를 찾지 못했어요</h1><p>주소가 바뀌었거나 없는 제품이에요.</p><a class="btn wide" href="/">처음으로 가기</a></section>', U, base, path: "/404.html" }));
+write("dist/search.json", JSON.stringify(searchIndex(kinds, U)));
 write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((x) => `<url><loc>${base}${U(x.p)}</loc><lastmod>${checked}</lastmod></url>`).join("")}</urlset>\n`);
 fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
 
 const H = (p) => `#${p || "home"}`;
 write("preview/index.html", page({ ...common, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),
-  js: `{const v=[...document.querySelectorAll("[data-v]")];const show=()=>{const k=location.hash.slice(1),t=v.find(e=>e.dataset.v===k)||v[0];v.forEach(e=>e.hidden=e!==t);scrollTo(0,0)};window.__go=k=>{location.hash=k;show()};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.className!=="skip"){e.preventDefault();__go(a.getAttribute("href").slice(1))}});addEventListener("hashchange",show);show()}` + js }));
+  js: `window.__idx=${JSON.stringify(searchIndex(kinds, H)).replace(/</g, "\\u003c")};{const v=[...document.querySelectorAll("[data-v]")];const show=()=>{const k=location.hash.slice(1),t=v.find(e=>e.dataset.v===k)||v[0];v.forEach(e=>e.hidden=e!==t);scrollTo(0,0)};window.__go=k=>{location.hash=k;show()};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.className!=="skip"){e.preventDefault();__go(a.getAttribute("href").slice(1))}});addEventListener("hashchange",show);show()}` + js }));
 const n = tally(kinds.flatMap((k) => k.top.map((t) => compare(t, k))));
 console.log(`${base}: ${pages.length}개 화면, ${JSON.stringify(n)}`);

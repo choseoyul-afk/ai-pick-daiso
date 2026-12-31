@@ -34,12 +34,41 @@
       if (window.__go) { e.preventDefault(); main.set(input.value); window.__go("all"); }
     });
     if (!live) return;
-    const box = form.parentNode.querySelector(".sug"), idx = JSON.parse(form.parentNode.querySelector(".idx").textContent);
-    input.addEventListener("input", () => {
+    // 추천 검색어 목록은 처음 쓸 때 받아 옵니다. 늦으면 "찾는 중", 실패하면 다시 시도할 수 있게 알려 줍니다.
+    const box = form.parentNode.querySelector(".sug"); let idx = window.__idx || null, state = idx ? "ok" : "idle";
+    const say = (text, again) => { const p = document.createElement("p"); p.textContent = text; box.append(p); if (again) { const b = document.createElement("button"); b.type = "button"; b.className = "retry"; b.textContent = "다시 시도"; b.addEventListener("click", () => { load(); input.focus(); }); box.append(b); } };
+    const load = async () => {
+      if (state === "ok" || state === "load") return; state = "load"; show();
+      const stop = new AbortController(), t = setTimeout(() => stop.abort(), 8000);
+      try { const r = await fetch("/search.json", { signal: stop.signal }); if (!r.ok) throw new Error(r.status); idx = await r.json(); state = "ok"; } catch { state = "fail"; } finally { clearTimeout(t); }
+      show();
+    };
+    const show = () => {
       const w = input.value.toLowerCase().split(/\s+/).filter(Boolean); box.textContent = ""; box.hidden = !w.length; if (!w.length) return;
+      if (state === "load") return say("제품을 찾는 중이에요…");
+      if (state === "fail") return say(navigator.onLine === false ? "인터넷이 끊겨 제품 목록을 불러오지 못했어요." : "제품 목록을 불러오지 못했어요. 찾기를 누르면 전체 목록에서 찾을 수 있어요.", true);
+      if (state === "idle") return load();
       const hit = idx.filter((x) => w.every((y) => norm(x.n + x.d).includes(y))).slice(0, 5);
-      if (!hit.length) { const p = document.createElement("p"); p.textContent = "이름이 맞는 제품이 없어요. 찾기를 누르면 성분과 종류까지 찾아요."; box.append(p); return; }
+      if (!hit.length) return say("이름이 맞는 제품이 없어요. 찾기를 누르면 성분과 종류까지 찾아요.");
       hit.forEach((x) => { const a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("small"); a.href = x.u; b.textContent = x.n; s.textContent = x.t + (x.g ? ", " + won(x.g) + " 차이" : ""); a.append(b, s); box.append(a); });
-    });
+    };
+    input.addEventListener("focus", load); input.addEventListener("input", show);
   });
+
+  // 매장 메모: 제품 이름과 가격을 크게 보여주고 복사합니다.
+  const note = document.querySelector(".note"), $ = (s) => note.querySelector(s); let memo = "";
+  document.addEventListener("click", (e) => {
+    const m = e.target.closest(".memo"); if (!m) return;
+    const { n, p, s, t } = m.dataset, line = [p, s].filter(Boolean).join(", ");
+    $(".nt").textContent = "찾는 제품 (" + t + ")"; $(".nn").textContent = n; $(".np").textContent = line; $(".msg").textContent = "";
+    memo = "다이소에서 찾을 제품\n" + n + (line ? "\n" + line : "") + "\n재고와 가격은 매장마다 다를 수 있어요."; note.showModal();
+  });
+  $("[data-close]").addEventListener("click", () => note.close()); note.addEventListener("click", (e) => { if (e.target === note) note.close(); });
+  $("[data-copy]").addEventListener("click", async () => { try { await navigator.clipboard.writeText(memo); $(".msg").textContent = "복사했어요."; } catch { $(".msg").textContent = "복사하지 못했어요. 이 화면을 캡처해 두세요."; } });
+
+  const net = document.querySelector(".off-line"), check = () => { net.hidden = navigator.onLine !== false; };
+  addEventListener("online", check); addEventListener("offline", check); check();
+  // 새 주 자료를 받지 못해 오래된 순위를 보여줄 때 알려 줍니다.
+  const old = document.querySelector(".old"), days = Math.floor((Date.now() - new Date(old.dataset.week + "T00:00:00+09:00")) / 864e5);
+  if (days >= 14) { old.textContent = "새 순위를 아직 받지 못해 " + Math.floor(days / 7) + "주 전 자료를 보여드리고 있어요."; old.hidden = false; }
 })();
