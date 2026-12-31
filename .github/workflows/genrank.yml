@@ -1,6 +1,12 @@
 name: GenRank 데이터 받기
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      kinds:
+        description: "받을 종류 (비워 두면 전부): cream serum toner sun mask lip base eye"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -8,16 +14,17 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
 
       - name: AI 답변 받기
-        run: node genrank-cream.mjs
+        run: node genrank-data.mjs
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          KINDS: ${{ inputs.kinds }}
 
       - name: 결과 파일에 키가 없는지 확인
         id: check

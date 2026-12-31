@@ -100,7 +100,7 @@ GenRank 데이터를 새로 받으려면 저장소 Secrets에 `GENRANK_API_KEY`�
 | `src/compare.mjs` | 판정 기준 |
 | `src/render.mjs`, `src/style.css` | 화면 |
 | `scripts/build.mjs` | 사이트 만들기 |
-| `genrank-cream.mjs` | GenRank 데이터 받기 |
+| `genrank-data.mjs` | GenRank 데이터 받기 |
 
 ## 10. 소개 글과 영상
 
