@@ -75,3 +75,4 @@ footer.site{padding-block:26px 48px;border-top:1px solid var(--line);font-size:1
 @media(min-width:720px){.box{max-width:640px}.qt{margin-inline:0;padding-inline:0;flex-wrap:wrap}.svs{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){header nav{gap:10px}.logo{font-size:14px}}
 .card .ag{display:none}[data-sort=agree] .card .ag{display:flex}.card{padding:18px 16px 14px}.cards{gap:14px}.card .src{margin-top:2px}.card .ft{margin-bottom:16px}.same .sm{margin-top:10px;font-size:14px}
+.pn .btn{margin-top:12px}
