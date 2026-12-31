@@ -1,0 +1,413 @@
+{
+ "note": "다이소가 나온 답변을 하나씩 읽고 나눴습니다. 추천: 질문의 답으로 고를 만한 제품이나 라인을 내세움. 언급: 파는 곳이나 다이소 전체만 말함. 비추천과 판단 불가는 없었습니다.",
+ "answers": [
+  {
+   "ai": "Claude",
+   "slug": "beauty-moisturizer-best-general",
+   "week": "2026-12-06",
+   "item": "후시덤 베리어 리페어 수분크림",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-serum-best-general-2",
+   "week": "2026-12-06",
+   "item": "본셉 레티놀 500 IU 세럼",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-serum-best-general-2",
+   "week": "2026-12-06",
+   "item": "본셉 레티놀 500 IU 세럼",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-serum-best-general-2",
+   "week": "2026-12-13",
+   "item": "본셉 레티놀 500 IU 세럼",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-serum-best-general-2",
+   "week": "2026-12-13",
+   "item": "본셉 레티놀 500 IU 세럼",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-serum-best-general-2",
+   "week": "2026-12-20",
+   "item": "본셉 레티놀 500 IU 세럼",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI탭",
+   "slug": "beauty-serum-best-general-2",
+   "week": "2026-12-20",
+   "item": "본셉 레티놀 500 IU 세럼",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "구글 AI 개요",
+   "slug": "beauty-serum-best-general",
+   "week": "2026-12-13",
+   "item": "클리덤 리포좀 비타민C 기미볼세럼",
+   "kind": "추천",
+   "why": "성분, 사용법"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-serum-transactional-general",
+   "week": "2026-12-20",
+   "item": "미모 바이 마몽드 로지 히알론 수분 앰플",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-2",
+   "week": "2026-12-06",
+   "item": "소미썸 가지 필링 토너패드",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-2",
+   "week": "2026-12-13",
+   "item": "소미썸 가지 필링 토너패드",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-2",
+   "week": "2026-12-20",
+   "item": "소미썸 가지 필링 토너패드",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-toner-best-general-2",
+   "week": "2026-12-20",
+   "item": "제품 이름 없이 “다이소 제품”",
+   "kind": "언급",
+   "why": ""
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-2",
+   "week": "2026-12-27",
+   "item": "소미썸 가지 필링 토너패드",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-4",
+   "week": "2026-12-27",
+   "item": "메디필 시카 쿨링 진정 패드 2.0",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-06",
+   "item": "제이엠솔루션 토너패드",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-13",
+   "item": "큐어소나 리커버링 밸런싱 토너",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-20",
+   "item": "큐어소나 리커버링 밸런싱 토너",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "구글 AI 개요",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-20",
+   "item": "영상 소개에서 파는 곳으로만",
+   "kind": "언급",
+   "why": ""
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-27",
+   "item": "큐어소나 리커버링 밸런싱 토너",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-27",
+   "item": "제이엠솔루션 더 이펙트 토너패드",
+   "kind": "추천",
+   "why": "종류, 용량"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-best-general",
+   "week": "2026-12-06",
+   "item": "베리썸 라인",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-best-general",
+   "week": "2026-12-13",
+   "item": "베리썸 라인",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-best-general",
+   "week": "2026-12-20",
+   "item": "베리썸 워터시럽 타투 틴트",
+   "kind": "추천",
+   "why": "가격, 지속력"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-best-general",
+   "week": "2026-12-27",
+   "item": "본셉 워터 베일 틴트",
+   "kind": "추천",
+   "why": "가격, 지속력"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-06",
+   "item": "플레이101 물광 톡 틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "ChatGPT",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-06",
+   "item": "플레이101 물광 톡 틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "구글 AI 개요",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-06",
+   "item": "다이소 립틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-13",
+   "item": "프릴루드 딘토 라벨르 로즈 플럼핑 립틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "ChatGPT",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-13",
+   "item": "손앤박 아티 워터 글로우 틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "구글 AI 개요",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-20",
+   "item": "홀리카홀리카 소프튠 누디 워터 틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-27",
+   "item": "프릴루드 딘토 라벨르 로즈 플럼핑 립틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "구글 AI 개요",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-27",
+   "item": "프릴루드 딘토 라벨르 로즈 플럼핑 립틴트",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-2",
+   "week": "2026-12-13",
+   "item": "태그 벨벳 커버 쿠션",
+   "kind": "추천",
+   "why": "커버력"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-3",
+   "week": "2026-12-06",
+   "item": "다이소 리퀴드 컨실러",
+   "kind": "추천",
+   "why": "가격, 커버력"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-3",
+   "week": "2026-12-13",
+   "item": "다이소 리퀴드 컨실러",
+   "kind": "추천",
+   "why": "가격, 커버력"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-3",
+   "week": "2026-12-20",
+   "item": "다이소 리퀴드 컨실러",
+   "kind": "추천",
+   "why": "가격, 커버력"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-6",
+   "week": "2026-12-13",
+   "item": "태그 벨벳 세팅 픽서",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-6",
+   "week": "2026-12-20",
+   "item": "태그 벨벳 세팅 픽서",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-6",
+   "week": "2026-12-27",
+   "item": "다이소 대용량 메이크업 픽서",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-06",
+   "item": "태그 슬림 브로우 펜슬",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-06",
+   "item": "더봄 스키니 브로우 펜슬",
+   "kind": "추천",
+   "why": "얇은 심"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-13",
+   "item": "태그 슬림 브로우 펜슬",
+   "kind": "추천",
+   "why": "얇은 심"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-20",
+   "item": "태그 슬림 브로우 펜슬",
+   "kind": "추천",
+   "why": "가격, 얇은 심"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-20",
+   "item": "태그 슬림 브로우 펜슬",
+   "kind": "추천",
+   "why": "얇은 심"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-27",
+   "item": "태그 슬림 브로우 펜슬",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "week": "2026-12-27",
+   "item": "태그 슬림 브로우 펜슬",
+   "kind": "추천",
+   "why": "가격, 얇은 심"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-4",
+   "week": "2026-12-20",
+   "item": "플레이101 엣지 컬 틴트 마스카라",
+   "kind": "추천",
+   "why": "가격, 컬링"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-4",
+   "week": "2026-12-27",
+   "item": "플레이101 엣지 컬 틴트 마스카라",
+   "kind": "추천",
+   "why": "가격, 컬링"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-eye-makeup-best-general",
+   "week": "2026-12-13",
+   "item": "다이소 리퀴드 아이라이너",
+   "kind": "추천",
+   "why": "가격"
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general",
+   "week": "2026-12-27",
+   "item": "파는 곳으로만",
+   "kind": "언급",
+   "why": ""
+  }
+ ]
+}

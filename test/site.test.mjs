@@ -61,11 +61,11 @@ test("짝을 못 찾은 제품은 접어 두고, 화면에 충족이나 퍼센�
 });
 test("짝을 찾은 다이소 제품은 모두 다이소몰로 이어진다", async () => { const { buy } = await import("../src/buy.mjs"); for (const c of every) if (c.d) assert.match(buy(c.d)?.url || "", /^https:\/\/www\.daisomall\.co\.kr\//, c.d.name); });
 test("화면마다 GenRank 순위와 질문으로 가는 링크가 있다", async () => {
-  const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, h = home(kinds, ins, U, J("voices"), J("latest"));
+  const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, F = J("findings"), DA = J("daiso-answers"), h = home(kinds, ins, U, J("voices"), J("latest"), F), ai = insights(kinds, ins, U, J("voices"), F, DA);
   for (const k of kinds) { assert.ok(h.includes(`/c/${k.category}"`), k.key); assert.ok(category(k, kinds, ins, U).includes(`/c/${k.category}"`), k.key); for (const t of k.top) assert.ok(detail(t, k, ins, U).includes(`/c/${k.category}"`), t.id); }
-  assert.ok((h.match(/genrank\.com\/ko-kr\/q\//g) || []).length >= 6); assert.ok(ins.questions.every((q) => insights(kinds, ins, U).includes(`/q/${q.slug}"`)));
+  assert.ok((h.match(/genrank\.com\/ko-kr\/q\//g) || []).length >= 2); assert.ok(ins.questions.every((q) => ai.includes(`/q/${q.slug}"`)));
 });
-test("첫 화면의 질문 비교는 집계와 맞고, 다이소를 말한 AI에만 인용이 있다", () => {
+test("AI 분석의 질문 비교는 집계와 맞고, 다이소를 말한 AI에만 인용이 있다", () => {
   const v = J("voices"), D = ins.daiso, add = (a) => D.questions.reduce((n, q) => n + (q.ais[a] || 0), 0);
   for (const a of ins.ais) assert.equal(add(a), D.byAi[a], a);
   for (const x of v.questions) { const q = D.questions.find((y) => y.slug === x.slug); assert.ok(q, x.slug); assert.deepEqual(Object.keys(x.said).sort(), ins.ais.filter((a) => q.ais[a]).sort(), x.slug); for (const a of ins.ais) if (!q.ais[a]) assert.ok(q.other[a].length, `${x.slug} ${a}`); for (const s of Object.values(x.said)) { assert.ok(ins.weeks.includes(s.week)); assert.ok(s.text.length <= 60, s.text); } }
@@ -76,3 +76,17 @@ test("새 순위는 온전할 때만 받아들인다", () => {
   const bad = make("2027-01-03"); bad.lip.week_start = "2026-12-27"; assert.throws(() => pick(bad, tops, ins)); const few = make("2027-01-03"); few.eye.rankings = []; assert.throws(() => pick(few, tops, ins));
 });
 test("지금 순위 파일은 온전하다", () => { const now = J("latest"); assert.match(now.week, /^\d{4}-\d\d-\d\d$/); assert.ok(now.week >= ins.weeks.at(-1) && now.prev < now.week); const ids = new Set(every.map((c) => c.t.id)); for (const [id, r] of Object.entries(now.ranks)) { assert.ok(ids.has(id), id); assert.ok(Number.isInteger(r.rank) && r.rank > 0, id); } });
+test("AI가 말한 성분을 빠짐없이 세고, 없는 성분마다 근거가 있다", async () => {
+  const { verify, WHO } = await import("../src/found.mjs"), v = verify(kinds); assert.deepEqual([v.rows.length, v.all, v.ok, v.no, v.unknown], [29, 74, 70, 4, 2]); assert.equal(v.ok + v.no, v.all);
+  const need = v.rows.flatMap((r) => r.no.map((x) => `${r.t.id} ${x}`)).sort(); assert.deepEqual(Object.keys(WHO).sort(), need); for (const [ai, q, w] of Object.values(WHO)) assert.ok(ins.ais.includes(ai) && ins.weeks.includes(w) && kinds.some((k) => k.questions[q]) , q);
+});
+test("AI가 말하지 않은 제품은 성분이 확인됐고 답변에 0번 나왔다", async () => {
+  const { missed } = await import("../src/found.mjs"), F = J("findings"), m = missed(kinds, F); assert.equal(m.length, 7); assert.equal(F.answers, ins.answers);
+  for (const x of m) for (const c of x) { assert.equal(c.grp, "ingredient"); assert.equal(F.said[c.d.name], 0); } assert.deepEqual(new Set(every.filter((c) => c.grp === "ingredient").map((c) => c.d.name)), new Set(Object.keys(F.said)));
+  for (const t of Object.values(F.talk)) assert.ok(t.ing <= t.n && t.price <= t.n);
+});
+test("추천과 언급 분류가 AI별, 질문별 집계와 같다", () => {
+  const A = J("daiso-answers").answers; assert.equal(A.length, Object.values(ins.daiso.byAi).reduce((a, b) => a + b, 0));
+  for (const q of ins.daiso.questions) for (const [ai, n] of Object.entries(q.ais)) assert.equal(A.filter((x) => x.ai === ai && x.slug === q.slug).length, n, `${ai} ${q.slug}`);
+  assert.equal(new Set(A.map((x) => x.ai + x.slug + x.week)).size, A.length); for (const x of A) assert.ok(["추천", "언급"].includes(x.kind) && (x.kind === "언급" || x.why), x.item);
+});

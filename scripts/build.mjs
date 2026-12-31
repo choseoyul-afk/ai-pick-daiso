@@ -1,10 +1,11 @@
 // data/*.json 으로 dist/ (배포용)와 preview/index.html (한 파일 미리보기)을 만듭니다. 외부 패키지가 필요 없습니다.
 import fs from "node:fs";
-import { category, detail, everything, home, insights, josa, LEAD, page, reason, saved, searchIndex, tally, useRanks, TITLE } from "../src/render.mjs";
+import { category, checkPage, detail, everything, home, insights, josa, LEAD, missedPage, page, reason, saved, searchIndex, tally, useRanks, TITLE } from "../src/render.mjs";
 import { compare } from "../src/compare.mjs";
+import { missed, verify } from "../src/found.mjs";
 
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
-const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), ins = JSON.parse(read("data/insights.json")), voices = JSON.parse(read("data/voices.json")), now = JSON.parse(read("data/latest.json")), css = read("src/style.css"), js = read("src/client.js");
+const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), ins = JSON.parse(read("data/insights.json")), voices = JSON.parse(read("data/voices.json")), now = JSON.parse(read("data/latest.json")), F = JSON.parse(read("data/findings.json")), DA = JSON.parse(read("data/daiso-answers.json")), css = read("src/style.css"), js = read("src/client.js");
 const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, ""), week = kinds[0].week, checked = kinds.map((k) => k.checked).sort().at(-1);
 const write = (f, s) => { const u = new URL(f, root); fs.mkdirSync(new URL(".", u), { recursive: true }); fs.writeFileSync(u, s); };
 const won = (n) => n.toLocaleString("ko-KR") + "원", ldj = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
@@ -15,10 +16,13 @@ const total = kinds.reduce((n, k) => n + k.top.length, 0);
 
 const describe = (t, k) => { const c = compare(t, k); return `AI 추천 ${t.rankLabel || t.rank}위 ${t.name}${c.d ? `, 다이소 ${josa(c.d.name, "과", "와")} 비교했어요.` : "의 다이소 비교 결과예요."} ${reason(c)}.${c.gap ? ` 가격은 ${won(c.gap)} 차이예요.` : ""}`; };
 // 모든 화면을 한 목록으로 만들어 배포용과 미리보기에 같이 씁니다.
+const V = verify(kinds), M = missed(kinds, F).length;
 const pages = [
-  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u, voices, now), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
+  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u, voices, now, F), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
   { p: "all", title: `비교한 화장품 ${total}개 전체 | ${TITLE}`, desc: `AI가 추천한 화장품 ${total}개를 성분표와 AI 답변으로 다이소 제품과 비교했어요. 가격 차이순으로 볼 수 있어요.`, body: (u) => everything(kinds, ins, u), ld: [crumb([["처음", ""], ["전체", "all"]])] },
-  { p: "ai", title: `AI ${ins.ais.length}곳의 화장품 추천 분석 | ${TITLE}`, desc: `AI 답변 ${ins.answers}개를 읽고 어느 AI가 다이소를 많이 말하는지, 같은 질문에 얼마나 같은 제품을 추천하는지 세었어요. 출처 GenRank.com.`, body: (u) => insights(kinds, ins, u), ld: [crumb([["처음", ""], ["AI 추천 분석", "ai"]])] },
+  { p: "ai", title: `AI는 다이소를 추천할 때 성분보다 가격을 말해요 | ${TITLE}`, desc: `AI 답변 ${ins.answers}개를 읽고 AI가 다이소를 어떤 이유로 추천하는지, AI마다 얼마나 말하는지 세었어요. 출처 GenRank.com.`, body: (u) => insights(kinds, ins, u, voices, F, DA), ld: [crumb([["처음", ""], ["AI 추천 분석", "ai"]])] },
+  { p: "check", title: `AI가 말한 성분, 진짜 들어 있을까? | ${TITLE}`, desc: `AI가 화장품을 추천하며 말한 성분 ${V.all}개 중 ${V.ok}개는 성분표에 있고 ${V.no}개는 없었어요. 제품마다 확인해 보세요.`, body: (u) => checkPage(kinds, ins, u), ld: [crumb([["처음", ""], ["성분 확인", "check"]])] },
+  { p: "missed", title: `AI가 말하지 않은 다이소 제품 ${M}개 | ${TITLE}`, desc: `AI 추천템과 성분은 맞는데 AI 답변 ${ins.answers}개에 한 번도 나오지 않은 다이소 제품 ${M}개예요. 가격 차이와 성분을 비교해 보세요.`, body: (u) => missedPage(kinds, ins, u, F), ld: [crumb([["처음", ""], ["AI가 말하지 않은 제품", "missed"]])] },
   { p: "saved", title: `찜한 제품 | ${TITLE}`, desc: "찜한 화장품과 다이소 비교 결과, 찜했을 때와 지금 순위를 모아 봐요.", body: (u) => saved(u), ld: [crumb([["처음", ""], ["찜", "saved"]])] },
   ...kinds.map((k) => { const n = tally(k.top.map((t) => compare(t, k))); return { p: k.key, title: `AI가 추천한 ${josa(k.noun, "과", "와")} 다이소 제품 비교 | ${TITLE}`, desc: `AI가 추천한 ${k.noun} ${n.total}개 중 ${n.found}개를 비교할 다이소 제품과 이어 봤어요. 추천 이유와 가격 차이를 확인해 보세요.`, body: (u) => category(k, kinds, ins, u), ld: [crumb([["처음", ""], [k.tab, k.key]]), { "@type": "ItemList", itemListElement: k.top.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: base + U(t.id) })) }] }; }),
   ...kinds.flatMap((k) => k.top.map((t) => ({ p: t.id, title: `${t.name}, 다이소에도 있을까? | 성분과 가격 비교`, desc: describe(t, k), body: (u) => detail(t, k, ins, u), ld: [crumb([["처음", ""], [k.tab, k.key], [t.name, t.id]]), { "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `${josa(t.name, "을", "를")} 다이소 제품으로 바꿔 볼 수 있나요?`, acceptedAnswer: { "@type": "Answer", text: `${describe(t, k)} 효과가 같다는 뜻은 아니에요.` } }] }] }))),
