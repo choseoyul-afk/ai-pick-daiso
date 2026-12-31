@@ -6,6 +6,7 @@ import { judge, statusOf } from "../src/compare.mjs";
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
 const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), css = read("src/style.css");
 const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, ""), week = kinds[0].week;
+const sub = `AI가 추천한 화장품 ${kinds.reduce((n, k) => n + k.top.length, 0)}개를 다이소 제품과 비교했어요`;
 const write = (f, s) => { const u = new URL(f, root); fs.mkdirSync(new URL(".", u), { recursive: true }); fs.writeFileSync(u, s); };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const at = (k) => (k.key === "cream" ? "/" : `/${k.key}/`);
@@ -23,18 +24,18 @@ const describe = (t, k) => {
 
 fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
 for (const k of kinds) {
-  write(`dist${at(k)}index.html`, page({ title: k.key === "cream" ? TITLE : `${TITLE}: ${k.tab}`, desc: homeDesc(k), body: home(k, kinds, (s) => `/${s}/`, at), week, homeLink: "/", css, base, path: at(k) }));
+  write(`dist${at(k)}index.html`, page({ title: k.key === "cream" ? TITLE : `${TITLE}: ${k.tab}`, desc: homeDesc(k), body: home(k, kinds, (s) => `/${s}/`, at), week, homeLink: "/", sub, css, base, path: at(k) }));
   for (const t of k.top) {
     const desc = describe(t, k), q = k.mode === "company" ? `${josa(t.name, "과", "와")} 같은 종류의 다이소 제품이 있나요?` : `${josa(t.name, "과", "와")} 같은 성분이 든 다이소 제품이 있나요?`;
-    write(`dist/${t.id}/index.html`, page({ title: `${t.name}, 다이소로 바꿔도 될까?`, desc, body: detail(t, k, at(k)), week, homeLink: "/", css, base, path: `/${t.id}/`, ld: ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: desc } }] }) }));
+    write(`dist/${t.id}/index.html`, page({ title: `${t.name}, 다이소로 바꿔도 될까?`, desc, body: detail(t, k, at(k)), week, homeLink: "/", sub, css, base, path: `/${t.id}/`, ld: ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: desc } }] }) }));
   }
 }
-write("dist/404.html", page({ title: "페이지를 찾지 못했어요", desc: "주소를 다시 확인해 주세요.", body: '<section class="first"><h1>페이지를 찾지 못했어요</h1><p class="lead"><a href="/">처음으로 돌아가기</a></p></section>', week, homeLink: "/", css, base, path: "/404.html" }));
+write("dist/404.html", page({ title: "페이지를 찾지 못했어요", desc: "주소를 다시 확인해 주세요.", body: '<section class="first"><h1>페이지를 찾지 못했어요</h1><p class="lead"><a href="/">처음으로 돌아가기</a></p></section>', week, homeLink: "/", sub, css, base, path: "/404.html" }));
 write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${kinds.flatMap((k) => [at(k), ...k.top.map((t) => `/${t.id}/`)].map((p) => `<url><loc>${base}${p}</loc><lastmod>${k.checked}</lastmod></url>`)).join("")}</urlset>\n`);
 if (fs.existsSync(new URL("src/og.png", root))) fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
 
 const views = kinds.map((k) => `<div data-v="${k.key}"${k.key === "cream" ? "" : " hidden"}>${home(k, kinds, (s) => `#${s}`, (x) => `#${x.key}`)}</div>` + k.top.map((t) => `<div data-v="${t.id}" hidden>${detail(t, k, `#${k.key}`)}</div>`).join("")).join("");
-write("preview/index.html", page({ title: "AI 추천템, 다이소로", desc: homeDesc(kinds[0]), body: views, week, homeLink: "#cream", css,
+write("preview/index.html", page({ title: TITLE, desc: homeDesc(kinds[0]), body: views, week, homeLink: "#cream", sub, css,
   script: `<script>{const go=()=>{const v=[...document.querySelectorAll("[data-v]")],k=location.hash.slice(1),t=v.find(e=>e.dataset.v==k)||v[0];v.forEach(e=>e.hidden=e!=t);scrollTo(0,0)};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.hash=a.getAttribute("href");go()}});addEventListener("hashchange",go);go()}</script>` }));
 console.log(`${base}, 기준 주 ${week}: ${kinds.map((k) => `${k.tab} ${k.top.length}개 중 ${yesCount(k)}개`).join(", ")}`);

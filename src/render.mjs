@@ -3,7 +3,7 @@ import { judge, names, statusOf } from "./compare.mjs";
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const won = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
 const date = (d) => { const [y, m, dd] = d.split("-").map(Number); return `${y}년 ${m}월 ${dd}일`; };
-export const TITLE = "AI 추천템, 다이소로";
+export const TITLE = "AI 추천템, 다이소에도 있을까?";
 // 받침에 맞춰 조사를 붙입니다. 예: josa("토너", "을", "를") → 토너를
 export const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
 const unit = (p) => p.unit || "ml";
@@ -99,7 +99,7 @@ ${t.partial ? "" : `<details><summary>전성분 나란히 보기</summary><p><b>
 
 const foot = (week) => `<footer><b>출처: <a href="${GR}">GenRank.com</a></b><p>AI 답변 기준 주: ${date(week)}. 가격과 전성분은 따로 확인했어요.</p></footer>`;
 
-export function page({ title, desc, body, week, homeLink, css, base = "", path = "/", ld = "", script = "" }) {
+export function page({ title, desc, body, week, homeLink, css, base = "", path = "/", ld = "", script = "", sub = "" }) {
   return `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -107,6 +107,6 @@ export function page({ title, desc, body, week, homeLink, css, base = "", path =
 <link rel="canonical" href="${base}${path}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base}${path}"><meta property="og:image" content="${base}/og.png"><meta name="twitter:card" content="summary_large_image">` : `
 <meta name="claude:search" content="${esc(desc)} 흰 바탕에 상품 카드를 놓은 뷰티 쇼핑앱 느낌의 성분 비교 페이지.">`}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>${css}</style>${ld}</head><body><div class="top"><a href="${homeLink}">${TITLE}</a></div>
+<style>${css}</style>${ld}</head><body><div class="top"><a href="${homeLink}"><b>${TITLE}</b><span>${esc(sub)}</span></a></div>
 <main>${body}</main>${foot(week)}${script}</body></html>`;
 }
