@@ -7,12 +7,1957 @@
   "2026-12-27"
  ],
  "ais": [
-  "Claude",
-  "Gemini",
   "ChatGPT",
+  "Gemini",
+  "Claude",
+  "네이버 AI 브리핑",
   "구글 AI 개요",
-  "네이버 AI탭",
-  "네이버 AI 브리핑"
+  "네이버 AI탭"
+ ],
+ "questions": [
+  {
+   "kind": "cream",
+   "slug": "beauty-moisturizer-best-general-2",
+   "text": "30대가 쓰기 좋은 주름 개선 아이크림 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 28,
+   "top": [
+    {
+     "id": null,
+     "name": "유세린 하이알루론 3X 아이크림",
+     "ais": [
+      "Gemini",
+      "ChatGPT"
+     ]
+    },
+    {
+     "id": null,
+     "name": "썬플랜 타임슬립 대용량 눈밑 지방 꺼짐 탄력 펩타이드 아이크림",
+     "ais": [
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "썸바이미 레티놀 인텐스",
+     "ais": [
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {}
+  },
+  {
+   "kind": "cream",
+   "slug": "beauty-moisturizer-best-general-3",
+   "text": "지성 피부에 좋은 수분 젤 크림 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 16,
+   "top": [
+    {
+     "id": "oasis",
+     "name": "에스네이처 아쿠아 오아시스 수분 젤크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "torriden",
+     "name": "토리든 다이브인 저분자 히알루론산 수딩 크림",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "아벤느 클리낭스 아쿠아 크림 인 젤",
+     "ais": [
+      "Claude",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "oasis": [
+     "Claude",
+     "Gemini",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "torriden": [
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "drg": [
+     "Gemini",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "cream",
+   "slug": "beauty-moisturizer-best-general-4",
+   "text": "겨울에 쓰기 좋은 고보습 크림 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 20,
+   "top": [
+    {
+     "id": "aestura",
+     "name": "에스트라 아토베리어365 크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "illiyoon",
+     "name": "일리윤 세라마이드 아토 집중 크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "피지오겔 데일리 모이스쳐 테라피 페이셜 크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "aestura": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "illiyoon": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요"
+    ],
+    "laroche": [
+     "Gemini",
+     "ChatGPT"
+    ],
+    "squalane": [
+     "Gemini",
+     "네이버 AI 브리핑"
+    ],
+    "drg": [
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "cream",
+   "slug": "beauty-moisturizer-best-general-5",
+   "text": "탄력 크림 인기 있는 거 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 27,
+   "top": [
+    {
+     "id": "sulwhasoo",
+     "name": "설화수 탄력크림 EX",
+     "ais": [
+      "Claude",
+      "ChatGPT",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "bioheal",
+     "name": "바이오힐 보 프로바이오덤 3D 리프팅 크림",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "토리든 셀메이징 저분자 콜라겐 탄력 크림 60ml",
+     "ais": [
+      "Claude",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "sulwhasoo": [
+     "Claude",
+     "ChatGPT",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "bioheal": [
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "cream",
+   "slug": "beauty-moisturizer-best-general",
+   "text": "건성 피부에 좋은 수분크림 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 18,
+   "top": [
+    {
+     "id": "aestura",
+     "name": "에스트라 아토베리어365 크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "illiyoon",
+     "name": "일리윤 세라마이드 아토 집중 크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "squalane",
+     "name": "에스네이처 아쿠아 스쿠알란 수분크림",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "aestura": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "illiyoon": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요"
+    ],
+    "squalane": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "physiogel": [
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "torriden": [
+     "Claude"
+    ],
+    "laroche": [
+     "Claude"
+    ],
+    "drg": [
+     "구글 AI 개요"
+    ]
+   }
+  },
+  {
+   "kind": "cream",
+   "slug": "beauty-moisturizer-transactional-general",
+   "text": "대용량 가성비 수분크림 뭐 있어?",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 33,
+   "top": [
+    {
+     "id": "illiyoon",
+     "name": "일리윤 세라마이드 아토 집중 크림",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "토니모리 원더 아쿠아 수분크림",
+     "ais": [
+      "Claude",
+      "ChatGPT",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": "torriden",
+     "name": "토리든 다이브인 저분자 히알루론산 수딩 크림",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "illiyoon": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "torriden": [
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "squalane": [
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "drg": [
+     "Gemini"
+    ],
+    "physiogel": [
+     "Gemini"
+    ]
+   }
+  },
+  {
+   "kind": "serum",
+   "slug": "beauty-serum-best-general-2",
+   "text": "레티놀 입문용으로 좋은 세럼 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 16,
+   "top": [
+    {
+     "id": "iope",
+     "name": "아이오페 레티놀 슈퍼 바운스 세럼",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "innisfree-retinol",
+     "name": "이니스프리 레티놀 시카 모공 흔적 앰플",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "아누아 나노 레티놀 0.3 나이아신 리뉴잉 세럼",
+     "ais": [
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "iope": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "innisfree-retinol": [
+     "Gemini",
+     "구글 AI 개요"
+    ]
+   }
+  },
+  {
+   "kind": "serum",
+   "slug": "beauty-serum-best-general-3",
+   "text": "미백 기능성 앰플 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 32,
+   "top": [
+    {
+     "id": null,
+     "name": "마일드랩 딥 멜라케어 기미 잡티 미백 색소침착 앰플",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": "numbuzin",
+     "name": "넘버즈인 5번 글루타치온C 흔적 앰플",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    },
+    {
+     "id": null,
+     "name": "코스알엑스 더 비타민C 13 미백 잡티 세럼",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    }
+   ],
+   "ours": {
+    "numbuzin": [
+     "Claude",
+     "Gemini"
+    ],
+    "cosrx23": [
+     "Gemini"
+    ]
+   }
+  },
+  {
+   "kind": "serum",
+   "slug": "beauty-serum-best-general-4",
+   "text": "피부 탄력에 좋은 앰플 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 27,
+   "top": [
+    {
+     "id": "iope",
+     "name": "아이오페 레티놀 슈퍼 바운스 세럼",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT"
+     ]
+    },
+    {
+     "id": null,
+     "name": "메디큐브 이지에프 엔에이디 탄력 앰플",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    },
+    {
+     "id": null,
+     "name": "앰플엔 펩타이드샷 앰플",
+     "ais": [
+      "Claude",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "iope": [
+     "Claude",
+     "Gemini",
+     "ChatGPT"
+    ],
+    "innisfree-retinol": [
+     "구글 AI 개요"
+    ]
+   }
+  },
+  {
+   "kind": "serum",
+   "slug": "beauty-serum-best-general-5",
+   "text": "피부 장벽 강화에 좋은 세럼 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 24,
+   "top": [
+    {
+     "id": null,
+     "name": "레이어랩 니오좀 판테놀 5% 세럼",
+     "ais": [
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": null,
+     "name": "에스트라 아토베리어 365 앰플",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "The Ordinary 수딩 & 배리어 서포트 세럼",
+     "ais": [
+      "Claude"
+     ]
+    }
+   ],
+   "ours": {}
+  },
+  {
+   "kind": "serum",
+   "slug": "beauty-serum-best-general",
+   "text": "잡티에 효과 좋은 비타민C 세럼 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 22,
+   "top": [
+    {
+     "id": "cosrx23",
+     "name": "코스알엑스 어드밴스드 더 비타민C 23 세럼",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "innisfree-c",
+     "name": "이니스프리 비타민C 캡슐 세럼",
+     "ais": [
+      "Gemini",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "goodal",
+     "name": "구달 청귤 비타C 잡티 케어 세럼",
+     "ais": [
+      "Claude",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "cosrx23": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "innisfree-c": [
+     "Gemini",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "goodal": [
+     "Claude",
+     "네이버 AI 브리핑"
+    ],
+    "cosrx13": [
+     "Gemini",
+     "네이버 AI탭"
+    ],
+    "numbuzin": [
+     "Gemini"
+    ]
+   }
+  },
+  {
+   "kind": "serum",
+   "slug": "beauty-serum-transactional-general",
+   "text": "3만원 이하 가성비 수분 세럼 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 23,
+   "top": [
+    {
+     "id": "torriden-serum",
+     "name": "토리든 다이브인 저분자 히알루론산 세럼",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": "birch",
+     "name": "라운드랩 자작나무 수분 드롭 세럼",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "웰라쥬 리얼 히알루로닉 블루 100 앰플",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "torriden-serum": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI탭"
+    ],
+    "birch": [
+     "Claude",
+     "Gemini",
+     "네이버 AI 브리핑"
+    ],
+    "cosrx23": [
+     "네이버 AI탭"
+    ]
+   }
+  },
+  {
+   "kind": "toner",
+   "slug": "beauty-toner-best-general-2",
+   "text": "각질 관리에 좋은 토너 패드 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 21,
+   "top": [
+    {
+     "id": null,
+     "name": "스트라이덱스 센시티브 패드",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "라운드랩 1025 독도 패드",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "anua-pad",
+     "name": "아누아 어성초 77 클리어 패드",
+     "ais": [
+      "Claude",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "anua-pad": [
+     "Claude",
+     "네이버 AI탭"
+    ],
+    "celimax-pad": [
+     "Gemini",
+     "ChatGPT"
+    ],
+    "abib-pad": [
+     "Gemini"
+    ]
+   }
+  },
+  {
+   "kind": "toner",
+   "slug": "beauty-toner-best-general-3",
+   "text": "건성 피부에 좋은 보습 토너 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 23,
+   "top": [
+    {
+     "id": "mochi-toner",
+     "name": "토니모리 세라마이드 모찌 토너",
+     "ais": [
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "마녀공장 판테토인 에센스 토너",
+     "ais": [
+      "Claude",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "에스네이처 아쿠아 오아시스 토너",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "mochi-toner": [
+     "ChatGPT",
+     "구글 AI 개요"
+    ],
+    "torriden-toner": [
+     "Claude"
+    ]
+   }
+  },
+  {
+   "kind": "toner",
+   "slug": "beauty-toner-best-general-4",
+   "text": "피부 진정에 좋은 토너 패드 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 22,
+   "top": [
+    {
+     "id": "abib-pad",
+     "name": "아비브 어성초 흔적 에센스 패드 클리어 터치",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "carrot-pad",
+     "name": "스킨푸드 캐롯 카로틴 카밍 워터 패드",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "mediheal-pad",
+     "name": "메디힐 마데카소사이드 흔적 패드",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "abib-pad": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "carrot-pad": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "mediheal-pad": [
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "anua-pad": [
+     "ChatGPT",
+     "네이버 AI탭"
+    ]
+   }
+  },
+  {
+   "kind": "toner",
+   "slug": "beauty-toner-best-general",
+   "text": "모공 관리에 좋은 토너 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 14,
+   "top": [
+    {
+     "id": "beplain-toner",
+     "name": "비플레인 녹두 모공 클리어링 라하 토너",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "drdifferent-toner",
+     "name": "닥터디퍼런트 바하 퓨리파잉 모공 토너",
+     "ais": [
+      "ChatGPT",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "토니모리 원더 티트리 모공 산뜻 토너",
+     "ais": [
+      "Claude",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "beplain-toner": [
+     "Claude",
+     "Gemini",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "drdifferent-toner": [
+     "ChatGPT",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "toner",
+   "slug": "beauty-toner-transactional-general",
+   "text": "대용량 가성비 토너 뭐 있어?",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 24,
+   "top": [
+    {
+     "id": "dokdo-toner",
+     "name": "라운드랩 1025 독도 토너",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "torriden-toner",
+     "name": "토리든 다이브인 저분자 히알루론산 토너",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "mochi-toner",
+     "name": "토니모리 세라마이드 모찌 토너",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    }
+   ],
+   "ours": {
+    "dokdo-toner": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "torriden-toner": [
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "mochi-toner": [
+     "Claude",
+     "Gemini"
+    ]
+   }
+  },
+  {
+   "kind": "lip",
+   "slug": "beauty-lip-best-general-2",
+   "text": "매트 립스틱 인기 있는 브랜드 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 19,
+   "top": [
+    {
+     "id": "mac",
+     "name": "맥 (브랜드)",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "romand",
+     "name": "롬앤 (브랜드)",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "3ce",
+     "name": "3CE (브랜드)",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "mac": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "romand": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "3ce": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "hera": [
+     "ChatGPT",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "lip",
+   "slug": "beauty-lip-best-general-3",
+   "text": "각질 안 뜨는 촉촉한 립밤 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 24,
+   "top": [
+    {
+     "id": "laneige",
+     "name": "라네즈 립 슬리핑 마스크 EX",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "이니스프리 유채꿀 립밤",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": null,
+     "name": "바이오더마 아토덤 립스틱 립밤",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "laneige": [
+     "Claude",
+     "Gemini",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "lip",
+   "slug": "beauty-lip-best-general-4",
+   "text": "쿨톤에 어울리는 립 제품 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 53,
+   "top": [
+    {
+     "id": null,
+     "name": "케이트 립몬스터 립스틱 12 루비 보우",
+     "ais": [
+      "Claude",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "롬앤 블러 퍼지 틴트 07 쿨 로즈 업",
+     "ais": [
+      "Claude",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "tonymoly",
+     "name": "토니모리 퍼펙트립스 쇼킹립",
+     "ais": [
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "tonymoly": [
+     "네이버 AI탭"
+    ]
+   }
+  },
+  {
+   "kind": "lip",
+   "slug": "beauty-lip-best-general",
+   "text": "지속력 좋은 립틴트 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 31,
+   "top": [
+    {
+     "id": "tonymoly",
+     "name": "토니모리 퍼펙트립스 쇼킹립",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": "etude",
+     "name": "에뛰드 픽싱 틴트",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": null,
+     "name": "포렌코즈 타투 끌레르 벨벳 틴트",
+     "ais": [
+      "Claude",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "tonymoly": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI탭"
+    ],
+    "etude": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭"
+    ],
+    "juicy": [
+     "ChatGPT"
+    ]
+   }
+  },
+  {
+   "kind": "lip",
+   "slug": "beauty-lip-transactional-general",
+   "text": "만원 이하 가성비 립틴트 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 26,
+   "top": [
+    {
+     "id": "juicy",
+     "name": "롬앤 더 쥬시 래스팅 틴트",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "peripera",
+     "name": "페리페라 잉크 무드 글로이 틴트",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "etude",
+     "name": "에뛰드 픽싱 틴트",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "juicy": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "peripera": [
+     "Gemini",
+     "ChatGPT",
+     "네이버 AI 브리핑"
+    ],
+    "etude": [
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI탭"
+    ],
+    "colorgram": [
+     "Gemini",
+     "ChatGPT",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "base",
+   "slug": "beauty-base-makeup-best-general-2",
+   "text": "커버력 좋은 쿠션 팩트 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 25,
+   "top": [
+    {
+     "id": "blackcushion",
+     "name": "헤라 블랙 쿠션",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "killcover",
+     "name": "클리오 킬커버 파운웨어 쿠션",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "nuder",
+     "name": "정샘물 에센셜 스킨 누더 쿠션",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "blackcushion": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요"
+    ],
+    "killcover": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요"
+    ],
+    "nuder": [
+     "Gemini",
+     "구글 AI 개요"
+    ]
+   }
+  },
+  {
+   "kind": "base",
+   "slug": "beauty-base-makeup-best-general-3",
+   "text": "다크서클 잘 가려주는 컨실러 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 22,
+   "top": [
+    {
+     "id": "salmon",
+     "name": "스킨푸드 연어 다크서클 컨실러",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": null,
+     "name": "더샘 커버 퍼펙션 트리플 팟 컨실러",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "루나 컨실 팟",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "salmon": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "네이버 AI탭"
+    ]
+   }
+  },
+  {
+   "kind": "base",
+   "slug": "beauty-base-makeup-best-general-4",
+   "text": "건성 피부에 촉촉한 쿠션 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 20,
+   "top": [
+    {
+     "id": "nuder",
+     "name": "정샘물 에센셜 스킨 누더 쿠션",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": "beglow",
+     "name": "에스쁘아 비글로우 볼륨 쿠션",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    },
+    {
+     "id": null,
+     "name": "헤라 리플렉션 스킨 글로우 쿠션",
+     "ais": [
+      "Claude",
+      "ChatGPT"
+     ]
+    }
+   ],
+   "ours": {
+    "nuder": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭"
+    ],
+    "beglow": [
+     "Claude",
+     "Gemini"
+    ]
+   }
+  },
+  {
+   "kind": "base",
+   "slug": "beauty-base-makeup-best-general-5",
+   "text": "모공 커버되는 프라이머 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 25,
+   "top": [
+    {
+     "id": "porefessional",
+     "name": "베네피트 더 포어페셔널",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "더샘 커버 퍼펙션 포어 제로 에어 프라이머",
+     "ais": [
+      "Claude",
+      "ChatGPT",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "코드글로컬러 픽스온 프라이머",
+     "ais": [
+      "Gemini",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "porefessional": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "base",
+   "slug": "beauty-base-makeup-best-general-6",
+   "text": "화장 오래가게 해주는 메이크업 픽서 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 16,
+   "top": [
+    {
+     "id": "alldaytight",
+     "name": "쏘내추럴 올 데이 타이트 픽서",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "allnighter",
+     "name": "어반디케이 올 나이터 픽서",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "waterglow",
+     "name": "쏘내추럴 워터 글로우 픽서",
+     "ais": [
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "alldaytight": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "allnighter": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "waterglow": [
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "base",
+   "slug": "beauty-base-makeup-best-general",
+   "text": "지성 피부가 쓰기 제일 좋은 파운데이션 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 22,
+   "top": [
+    {
+     "id": "doublewear",
+     "name": "에스티 로더 더블웨어 파운데이션",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "헤라 실키 스테이 24H 롱웨어 파운데이션",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "에스쁘아 프로 테일러 파운데이션 비벨벳",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    }
+   ],
+   "ours": {
+    "doublewear": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "killcover": [
+     "Claude"
+    ],
+    "blackcushion": [
+     "Claude"
+    ]
+   }
+  },
+  {
+   "kind": "eye",
+   "slug": "beauty-eye-makeup-best-general-2",
+   "text": "데일리로 쓰기 좋은 아이섀도우 팔레트 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 30,
+   "top": [
+    {
+     "id": "clio-palette",
+     "name": "클리오 프로 아이 팔레트 에어",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": "wakemake-palette",
+     "name": "웨이크메이크 소프트 블러링 아이 팔레트",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "클리오 뮤즈 마스터 팔레트",
+     "ais": [
+      "Claude",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "clio-palette": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "wakemake-palette": [
+     "Claude",
+     "Gemini",
+     "구글 AI 개요"
+    ]
+   }
+  },
+  {
+   "kind": "eye",
+   "slug": "beauty-eye-makeup-best-general-3",
+   "text": "눈썹 그리기 쉬운 아이브로우 펜슬 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 20,
+   "top": [
+    {
+     "id": "innisfree-brow",
+     "name": "이니스프리 납작 아이브로우 펜슬",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": null,
+     "name": "에스쁘아 더 브로우 밸런스 펜슬",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": "killbrow",
+     "name": "클리오 킬 브로우 오토 하드 브로우 펜슬",
+     "ais": [
+      "Claude",
+      "Gemini"
+     ]
+    }
+   ],
+   "ours": {
+    "innisfree-brow": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭"
+    ],
+    "killbrow": [
+     "Claude",
+     "Gemini"
+    ],
+    "wakemake-brow": [
+     "Claude",
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "eye",
+   "slug": "beauty-eye-makeup-best-general-4",
+   "text": "컬링 오래가는 마스카라 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 20,
+   "top": [
+    {
+     "id": "curlfix",
+     "name": "에뛰드 컬 픽스 마스카라",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "killlash",
+     "name": "클리오 킬래쉬 슈퍼프루프 마스카라",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "hanall",
+     "name": "롬앤 한올 픽스 마스카라",
+     "ais": [
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요"
+     ]
+    }
+   ],
+   "ours": {
+    "curlfix": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "네이버 AI 브리핑"
+    ],
+    "killlash": [
+     "Gemini",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "hanall": [
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요"
+    ]
+   }
+  },
+  {
+   "kind": "eye",
+   "slug": "beauty-eye-makeup-best-general",
+   "text": "번짐 없는 아이라이너 추천해 줘",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 25,
+   "top": [
+    {
+     "id": "simpliner",
+     "name": "클리오 샤프 쏘 심플 워터프루프 펜슬 라이너",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": null,
+     "name": "키스미 히로인메이크 스무스 리퀴드 아이라이너",
+     "ais": [
+      "Claude",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    },
+    {
+     "id": null,
+     "name": "클리오 수퍼프루프 브러쉬 라이너",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    }
+   ],
+   "ours": {
+    "simpliner": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI탭",
+     "네이버 AI 브리핑"
+    ],
+    "dejavu": [
+     "네이버 AI 브리핑"
+    ]
+   }
+  },
+  {
+   "kind": "eye",
+   "slug": "beauty-eye-makeup-transactional-general",
+   "text": "안 번지는 워터프루프 마스카라 가성비 좋은 거 뭐야?",
+   "asked": [
+    "Claude",
+    "Gemini",
+    "ChatGPT",
+    "구글 AI 개요",
+    "네이버 AI탭",
+    "네이버 AI 브리핑"
+   ],
+   "products": 25,
+   "top": [
+    {
+     "id": "curlfix",
+     "name": "에뛰드 컬 픽스 마스카라",
+     "ais": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "구글 AI 개요",
+      "네이버 AI 브리핑"
+     ]
+    },
+    {
+     "id": "killlash",
+     "name": "클리오 킬래쉬 슈퍼프루프 마스카라",
+     "ais": [
+      "Gemini",
+      "구글 AI 개요"
+     ]
+    },
+    {
+     "id": null,
+     "name": "누디크 파워롱래쉬 워터프루프 마스카라",
+     "ais": [
+      "구글 AI 개요",
+      "네이버 AI탭"
+     ]
+    }
+   ],
+   "ours": {
+    "curlfix": [
+     "Claude",
+     "Gemini",
+     "ChatGPT",
+     "구글 AI 개요",
+     "네이버 AI 브리핑"
+    ],
+    "killlash": [
+     "Gemini",
+     "구글 AI 개요"
+    ],
+    "hanall": [
+     "네이버 AI 브리핑"
+    ]
+   }
+  }
  ],
  "kinds": {
   "cream": {

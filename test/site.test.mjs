@@ -31,4 +31,9 @@ test("AI별 개수와 주별 개수의 합이 같다", () => {
   const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
   for (const k of kinds) { assert.equal(ins.kinds[k.key].answers, k.answers, k.key); for (const t of k.top) { const p = ins.kinds[k.key].products[t.id]; assert.ok(p.total > 0, t.id); assert.equal(sum(p.ais), p.total, t.id); assert.equal(sum(p.weeks), p.total, t.id); } }
 });
-test("첫 화면의 키워드는 모두 결과가 있다", async () => { const { card, KEYWORDS } = await import("../src/render.mjs"); const q = every.map((c) => card(c, (p) => p).match(/data-q="([^"]*)"/)[1]); for (const w of KEYWORDS) assert.ok(q.some((x) => x.includes(w)), w); });
+test("첫 화면의 키워드는 모두 결과가 있다", async () => { const { card, KEYWORDS } = await import("../src/render.mjs"); const q = every.map((c) => card(c, (p) => p, false, ins).match(/data-q="([^"]*)"/)[1]); for (const w of KEYWORDS) assert.ok(q.some((x) => x.includes(w)), w); });
+test("추천 일치도는 같은 질문 안에서만 세고, 판정에 영향을 주지 않는다", async () => {
+  const { agree } = await import("../src/render.mjs"); assert.equal(ins.questions.length, 33);
+  for (const q of ins.questions) { assert.equal(new Set(q.asked).size, q.asked.length, q.slug); for (const x of [...q.top.map((t) => t.ais), ...Object.values(q.ours)]) { assert.equal(new Set(x).size, x.length); assert.ok(x.length <= q.asked.length && x.every((a) => q.asked.includes(a)), q.slug); } for (const v of Object.values(q.ours)) assert.ok(v.length <= q.top[0].ais.length, q.slug); }
+  const n = (id) => agree(id, ins)[0]?.n; assert.deepEqual([n("aestura"), n("iope"), n("blackcushion")], [6, 5, 4]);
+});

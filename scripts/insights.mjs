@@ -8,7 +8,7 @@ const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 // 답변에 이 낱말이 나온 수를 셉니다. 뜻이 좋은지 나쁜지는 가리지 않습니다.
 const ING = { 히알루론산: /히알루론/, 세라마이드: /세라마이드/, 판테놀: /판테놀/, 병풀: /병풀|시카|마데카|센텔라/, 나이아신아마이드: /나이아신/, 비타민C: /비타민 ?C|비타C/i, 레티놀: /레티놀|레티날/, 어성초: /어성초/, 펩타이드: /펩타이드/, 스쿠알란: /스쿠알란/, "산 성분(AHA·BHA·PHA)": /AHA|BHA|PHA|LHA|바하|살리실/i, 글루타치온: /글루타치온/ };
 const WHY = { 지속력: /지속력|오래 ?가|롱래스팅/, 커버력: /커버력|커버가/, 가성비: /가성비|저렴|부담 없는 가격/, "촉촉함·보습": /촉촉|보습|수분/, "진정·순함": /진정|저자극|순한|민감/, "번짐 적음": /번짐|워터프루프/, "발색·색상": /발색|컬러|색상/, "밀착력": /밀착/, "산뜻함": /산뜻|끈적/, "후기·순위": /후기|리뷰|랭킹|1위|어워즈/ };
-const out = { answers: 0, weeks: [], ais: [], kinds: {} };
+const out = { answers: 0, weeks: [], ais: [], questions: [], kinds: {} };
 for (const k of KINDS) {
   const dir = path.join(root, k), names = fs.readdirSync(dir), rf = names.find((f) => /^ranking/.test(f)), rj = J(path.join(dir, rf));
   const ranks = rj.rankings ?? rj.items, data = J(`data/${k}.json`), byId = {};
@@ -29,7 +29,20 @@ for (const k of KINDS) {
     }
   }
   K.questions = qs.size;
+  // 추천 일치도: 가장 최근 주에, 같은 질문을 받은 AI 가운데 몇 곳이 같은 제품을 말했는지 셉니다.
+  const last = names.map((n) => (n.match(/_(\d{4}-\d\d-\d\d)\.json$/) || [])[1]).filter(Boolean).sort().at(-1);
+  for (const f of names.filter((n) => n.endsWith(`_${last}.json`)).sort()) {
+    const j = J(path.join(dir, f)), nm = Object.fromEntries(j.models.map((m) => [m.model_id, AI[m.name] || m.name])), by = {}, asked = [];
+    for (const r of j.responses) {
+      if (r.status !== "ok" || !r.response_text) continue;
+      asked.push(nm[r.model_id]);
+      for (const e of r.entities || []) { const id = byId[e.id], key = id || e.id, x = (by[key] ??= { id: id || null, name: id ? data.top.find((t) => t.id === id).name : e.name, ais: [] }); if (!x.ais.includes(nm[r.model_id])) x.ais.push(nm[r.model_id]); }
+    }
+    const list = Object.values(by).sort((a, b) => b.ais.length - a.ais.length || Number(!!b.id) - Number(!!a.id));
+    out.questions.push({ kind: k, slug: j.question.slug, text: j.question.text, asked, products: list.length, top: list.slice(0, 3), ours: Object.fromEntries(list.filter((x) => x.id).map((x) => [x.id, x.ais])) });
+  }
 }
 out.weeks.sort();
+out.ais.sort((a, b) => Object.values(AI).indexOf(a) - Object.values(AI).indexOf(b));
 fs.writeFileSync("data/insights.json", JSON.stringify(out, null, 1));
 console.log(out.answers, out.weeks, out.ais);

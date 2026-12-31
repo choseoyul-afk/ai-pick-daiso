@@ -4,7 +4,7 @@
     const ul = root.querySelector(".cards"), cards = $$(".card", ul), sel = root.querySelector("select"), input = root.querySelector("input[type=search]"), chips = $$("[data-f]", root), cnt = root.querySelector(".cnt"), empty = root.querySelector(".empty");
     let f = "all";
     const num = (c, k, none) => (c.dataset[k] === "" ? none : +c.dataset[k]);
-    const by = { rank: (a, b) => a.dataset.rank - b.dataset.rank, price: (a, b) => num(a, "price", Infinity) - num(b, "price", Infinity) || 0, gap: (a, b) => num(b, "gap", -1) - num(a, "gap", -1) };
+    const by = { rank: (a, b) => a.dataset.rank - b.dataset.rank, price: (a, b) => num(a, "price", Infinity) - num(b, "price", Infinity) || 0, gap: (a, b) => num(b, "gap", -1) - num(a, "gap", -1), agree: (a, b) => b.dataset.agree - a.dataset.agree };
     const apply = () => {
       const words = input ? input.value.toLowerCase().split(/\s+/).filter(Boolean) : [];
       let n = 0;
