@@ -77,7 +77,7 @@ test("새 순위는 온전할 때만 받아들인다", () => {
 });
 test("지금 순위 파일은 온전하다", () => { const now = J("latest"); assert.match(now.week, /^\d{4}-\d\d-\d\d$/); assert.ok(now.week >= ins.weeks.at(-1) && now.prev < now.week); const ids = new Set(every.map((c) => c.t.id)); for (const [id, r] of Object.entries(now.ranks)) { assert.ok(ids.has(id), id); assert.ok(Number.isInteger(r.rank) && r.rank > 0, id); } });
 test("AI가 말한 성분을 빠짐없이 세고, 없는 성분마다 근거가 있다", async () => {
-  const { verify, WHO } = await import("../src/found.mjs"), v = verify(kinds); assert.deepEqual([v.rows.length, v.all, v.ok, v.no, v.unknown], [29, 74, 70, 4, 2]); assert.equal(v.ok + v.no, v.all);
+  const { verify, WHO } = await import("../src/found.mjs"), v = verify(kinds); assert.deepEqual([v.rows.length, v.all, v.ok, v.no, v.unknown], [29, 74, 70, 4, 2]); assert.equal(v.ok + v.no, v.all); for (const r of v.rows) if (r.dose) assert.ok(r.ok.some((x) => /비타민C/.test(x)), `${r.t.id}: 함량을 모르는 성분도 있음에 든다`);
   const need = v.rows.flatMap((r) => r.no.map((x) => `${r.t.id} ${x}`)).sort(); assert.deepEqual(Object.keys(WHO).sort(), need); for (const [ai, q, w] of Object.values(WHO)) assert.ok(ins.ais.includes(ai) && ins.weeks.includes(w) && kinds.some((k) => k.questions[q]) , q);
 });
 test("AI가 말하지 않은 제품은 성분이 확인됐고 답변에 0번 나왔다", async () => {
