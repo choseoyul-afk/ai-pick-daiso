@@ -77,10 +77,10 @@ function tags(c, ins) {
   return `<ul class="tg">${c.type === "brand" ? T(0, "같은 회사") : c.f.ok.map((x) => T(0, x.name)).join("")}</ul>`;
 }
 const attrs = (c, ins) => { const { t, k, d } = c, ag = agree(t.id, ins)[0], q = [t.name, t.genrankName, t.brand, t.company, d && d.name, t.type, k.noun, ...(t.reasons || []), ...(t.features || []).map((x) => x.name)].filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, ""); return `data-q="${esc(q)}" data-rank="${t.rank}" data-price="${t.price || ""}" data-gap="${c.gap ?? ""}" data-agree="${ag ? ag.n : 0}" data-type="${c.grp}" data-kind="${k.key}"`; };
-export function card(c, U, cat, ins, tag) {
+export function card(c, U, cat, ins) {
   const { t, k, d } = c, ag = agree(t.id, ins)[0], kind = cat ? `${esc(k.tab)} ` : "";
   if (!d) return `<li class="card miss" ${attrs(c, ins)}><a href="${U(t.id)}"><small>${kind}AI 추천 ${rank(t)}</small><b>${esc(t.name)}</b><span>${esc(reason(c))}</span></a></li>`;
-  return `<li class="card${tag ? " tag" : ""}" ${attrs(c, ins)}>
+  return `<li class="card" ${attrs(c, ins)}>
 <div class="hd"><span class="rk">${swatch(k.key)}<span>${kind}AI 추천 <b>${rank(t)}</b></span></span>${badge(c)}</div>
 ${ag ? `<p class="ag">${dots(ag.n, ag.of)}<span>AI ${ag.of}곳 중 <b>${ag.n}곳</b>이 추천</span></p>` : `<p class="ag">이번 주 답변에는 나오지 않았어요</p>`}
 <dl class="two"><div><dt>AI 추천템</dt><dd><span class="nm">${esc(t.name)}</span><span class="pr">${price(t)}</span></dd></div>
@@ -147,7 +147,7 @@ export function home(kinds, ins, U, voices, now, F) {
   return `<section class="hero"><h1>${HERO.replace(", ", ",<br>")}</h1><p>${SUB}</p>${searchBox(U, "q-home", true)}<div class="sug" aria-live="polite" hidden></div><a class="mine" href="${U("saved")}" hidden></a></section>
 <section class="fd"><h2>AI가 말한 성분 ${v.all}개 중<br>${v.ok}개를 성분표에서 확인했어요</h2><div class="lw">${label(v, U)}<a class="btn lt" href="${U("check")}">찾지 못한 성분 ${v.no}개 보기</a></div>
 <h2>다이소 제품을 설명할 때는<br>성분보다 가격을 더 자주 말했어요</h2><div class="box">${talk(F)}<p class="lim">다이소 제품 설명이 ${F.talk.daiso.n}개뿐이라, 모든 AI가 그렇다고 볼 수는 없어요.</p><a class="btn" href="${U("ai")}">추천 이유 자세히 보기</a></div>${skinSrc(kinds, ins)}</section>
-<section><h2>성분은 확인됐는데<br>AI가 말하지 않은 다이소 제품 ${ms.length}개</h2><p class="sub">AI가 추천 이유로 든 성분이 들어 있지만, 답변 ${F.answers}개에는 나오지 않았어요. 성분이 있는지만 비교했고, 함량이나 효과가 같다는 뜻은 아니에요.</p><ul class="cards">${ms.slice(0, 2).map((x, i) => card(x[0], U, true, ins, !i)).join("")}</ul><a class="btn wide" href="${U("missed")}">${ms.length}개 모두 보기</a></section>
+<section><h2>성분은 확인됐는데<br>AI가 말하지 않은 다이소 제품 ${ms.length}개</h2><p class="sub">AI가 추천 이유로 든 성분이 들어 있지만, 답변 ${F.answers}개에는 나오지 않았어요. 성분이 있는지만 비교했고, 함량이나 효과가 같다는 뜻은 아니에요.</p><ul class="cards">${ms.slice(0, 2).map((x) => card(x[0], U, true, ins)).join("")}</ul><a class="btn wide" href="${U("missed")}">${ms.length}개 모두 보기</a></section>
 <section class="pick"><h2>스킨케어 <small>같은 성분 찾기</small></h2><ul class="big3">${kinds.filter((k) => k.mode !== "company").map((k) => { const m = tally(k.top.map((t) => compare(t, k))); return `<li><a href="${U(k.key)}">${swatch(k.key)}<span><b>${esc(k.tab)}</b><small>${m.total}개 중 <em>${m.ingredient}개</em>는 다이소에도 같은 성분</small></span>${GO}</a></li>`; }).join("")}</ul>
 <h2>메이크업 <small>AI가 추천한 다이소 제품</small></h2><ul class="sm3">${kinds.filter((k) => k.mode === "company").map((k) => `<li><a href="${U(k.key)}">${swatch(k.key)}<b>${esc(k.tab)}</b><small>${k.top.length}개</small></a></li>`).join("")}</ul><p class="src">GenRank 순위: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(kinds[0].week)} 주)</span></p></section>
 ${mv.length ? `<section><h2>지난주와 달라진 순위</h2><p class="sub">AI 추천 순위가 계속 오르는지, 잠깐 오른 건지 사기 전에 참고해 보세요.</p><ul class="mvs">${mv.slice(0, 3).map((x) => move(x, U)).join("")}</ul><p class="src">GenRank 출처: ${[...new Set(mv.slice(0, 3).map((x) => x.c.k))].map((k) => grCat(k)).join(", ")} <span>(${md(now.prev)} 주, ${md(now.week)} 주)</span></p></section>` : ""}
