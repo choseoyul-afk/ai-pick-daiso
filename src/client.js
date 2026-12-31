@@ -24,8 +24,44 @@
   const main = lists.find((l) => l.input), q = new URLSearchParams(location.search).get("q");
   if (main && q) main.set(q);
 
-  // 미리보기에서는 주소에 검색어를 붙일 수 없어 직접 넣어 줍니다.
-  $$("[data-k]").forEach((a) => a.addEventListener("click", () => { if (window.__go) main.set(a.dataset.k); }));
+  $$("[data-k]").forEach((b) => b.addEventListener("click", () => main.set(b.dataset.k)));
+
+  // 첫 화면: 질문을 고르면 그 질문에 AI마다 뭐라고 답했는지 바꿔 보여줍니다.
+  $$("[data-qt]").forEach((b) => b.addEventListener("click", () => { $$("[data-qt]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("[data-pn]").forEach((p) => { p.hidden = p.dataset.pn !== b.dataset.qt; }); }));
+
+  // 찜: 로그인 없이 이 브라우저에만 저장합니다. 저장이 막혀 있으면 지금 화면에서만 기억합니다.
+  const KEY = "daiso-saved"; let kept = {}, canKeep = true;
+  try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { canKeep = false; }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); canKeep = true; } catch { canKeep = false; } };
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const toast = document.querySelector(".toast"); let hide;
+  const tell = (t) => { toast.textContent = t; toast.hidden = false; clearTimeout(hide); hide = setTimeout(() => { toast.hidden = true; }, 2600); };
+  const paint = () => {
+    const n = Object.keys(kept).length; $$("[data-save]").forEach((b) => { const on = b.dataset.save in kept; b.setAttribute("aria-pressed", on); const s = b.querySelector("span"); if (s) s.textContent = on ? "찜했어요" : "찜하기"; });
+    $$(".svn").forEach((s) => { s.textContent = n ? " " + n : ""; });
+    $$(".mine").forEach((a) => { a.hidden = !n; a.textContent = "찜한 제품 " + n + "개, 지금 순위 보기"; });
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-save]"); if (!b) return; const id = b.dataset.save;
+    if (id in kept) { delete kept[id]; keep(); tell("찜을 풀었어요."); } else { kept[id] = { r: +b.dataset.r, w: b.dataset.w }; keep(); tell(canKeep ? "찜했어요. 위쪽 ‘찜’에서 모아 볼 수 있어요." : "이 브라우저는 저장이 막혀 있어, 화면을 닫으면 찜이 사라져요."); }
+    paint(); list();
+  });
+  const sv = document.querySelector("[data-sv]"), svMsg = document.querySelector("[data-sv-msg]"); let all = window.__idx || null;
+  const list = async () => {
+    if (!sv) return; sv.textContent = ""; const ids = Object.keys(kept);
+    if (!ids.length) { svMsg.textContent = "아직 찜한 제품이 없어요. 제품 카드의 하트를 눌러 보세요."; return; }
+    if (!all) { svMsg.textContent = "찜한 제품을 불러오는 중이에요…"; try { const r = await fetch("/search.json", { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; all = await r.json(); } catch { svMsg.textContent = "찜한 제품을 불러오지 못했어요. 찜은 그대로 있어요. "; const b = el("button", "retry", "다시 시도"); b.type = "button"; b.addEventListener("click", list); svMsg.append(b); return; } }
+    const have = ids.map((id) => all.find((x) => x.id === id)).filter(Boolean), gone = ids.length - have.length;
+    svMsg.textContent = have.length + "개" + (gone ? ". 찜한 제품 " + gone + "개는 이번 순위에 없어요." : ""); sv.textContent = "";
+    have.reverse().forEach((x) => {
+      const li = el("li"), a = el("a", "ttl", x.n), was = kept[x.id], act = el("div", "act"), off = el("button", "hrt", "빼기"); a.href = x.u;
+      li.append(a, el("p", "", x.d ? "다이소: " + x.d + " " + won(x.dp) + (x.g > 0 ? " (" + won(x.g) + " 차이)" : "") : "맞는 다이소 제품을 아직 못 찾았어요"));
+      li.append(el("p", "chg", was.w === x.w ? x.k + " AI 추천 " + x.r + "위" : was.r === x.r ? "찜했을 때와 같은 " + x.r + "위" : "찜했을 때 " + was.r + "위 → 지금 " + x.r + "위"));
+      if (x.b) { const g = el("a", "buy", x.b.text); g.href = x.b.url; g.target = "_blank"; g.rel = "noopener"; act.append(g); }
+      off.type = "button"; off.dataset.save = x.id; off.setAttribute("aria-label", x.n + " 찜 빼기"); act.append(off); li.append(act); sv.append(li);
+    });
+  };
+  paint(); list(); addEventListener("storage", (e) => { if (e.key === KEY) { try { kept = JSON.parse(e.newValue) || {}; } catch { return; } paint(); list(); } });
 
   $$("form.find").forEach((form) => {
     const input = form.querySelector("input"), live = form.hasAttribute("data-live");

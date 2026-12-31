@@ -25,8 +25,10 @@ for (const k of KINDS) {
       const ai = nm[r.model_id]; if (!out.ais.includes(ai)) out.ais.push(ai);
       out.answers++; K.answers++;
       // 답변 글이나 GenRank가 뽑은 제품 이름에 "다이소"가 있는 답변만 셉니다. 추천인지 언급인지는 가리지 않습니다.
-      const say = r.response_text.includes("다이소") || (r.entities || []).some((e) => e.name.includes("다이소")), q = (byText[j.question.slug] ??= { text: j.question.text, n: 0, of: 0 });
-      out.daiso.byAi[ai] = (out.daiso.byAi[ai] || 0) + say; q.of++; q.n += say;
+      const say = r.response_text.includes("다이소") || (r.entities || []).some((e) => e.name.includes("다이소")), q = (byText[j.question.slug] ??= { slug: j.question.slug, kind: k, text: j.question.text, n: 0, of: 0, ais: {}, other: {}, week: "" });
+      out.daiso.byAi[ai] = (out.daiso.byAi[ai] || 0) + say; q.of++; q.n += say; q.ais[ai] = (q.ais[ai] || 0) + say;
+      // 가장 최근 주에 AI가 말한 제품 이름 2개. 다이소를 말하지 않은 AI가 대신 무엇을 말했는지 보여줄 때 씁니다.
+      if (j.week_start >= q.week) { q.week = j.week_start; q.other[ai] = (r.entities || []).slice(0, 2).map((e) => e.name.split(",")[0]); }
       for (const [n, re] of Object.entries(ING)) if (re.test(r.response_text)) K.ingredients[n] = (K.ingredients[n] || 0) + 1;
       for (const [n, re] of Object.entries(WHY)) if (re.test(r.response_text)) K.reasons[n] = (K.reasons[n] || 0) + 1;
       for (const id of new Set((r.entities || []).map((e) => byId[e.id]).filter(Boolean))) { const p = K.products[id]; p.total++; p.ais[ai] = (p.ais[ai] || 0) + 1; p.weeks[j.week_start] = (p.weeks[j.week_start] || 0) + 1; }
