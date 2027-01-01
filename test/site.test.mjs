@@ -65,7 +65,7 @@ test("짝을 찾은 다이소 제품은 모두 품번이 있고, 자료의 다�
 test("화면마다 GenRank 순위와 질문으로 가는 링크가 있다", async () => {
   const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, F = J("findings"), DA = J("daiso-answers"), h = home(kinds, ins, U, J("voices"), J("latest"), F, J("daiso-answers"), J("taste")), ai = insights(kinds, ins, U, J("voices"), F, DA, J("taste"));
   for (const k of kinds) { assert.ok(category(k, kinds, ins, U).includes(`/c/${k.category}"`), k.key); for (const t of k.top) assert.ok(detail(t, k, ins, U).includes(`/c/${k.category}"`), t.id); }
-  assert.match(h, /genrank\.com\/ko-kr\/q\//); assert.match(h, /genrank\.com\/ko-kr\/c\//); assert.ok((h.match(/<h2/g) || []).length <= 2, "첫 화면은 짧게"); assert.ok(ins.questions.every((q) => ai.includes(`/q/${q.slug}"`)));
+  assert.match(h, /genrank\.com\/ko-kr\/q\//); assert.match(h, /genrank\.com\/ko-kr\/c\//); assert.ok((h.match(/<h2/g) || []).length <= 3, "첫 화면은 짧게"); for (const k of kinds) assert.ok(h.includes(`/c/${k.category}"`), k.key); for (const t of ["74개 중 70개", "4.2배", "7개예요", "16개 중 10개"]) assert.ok(h.includes(t), t); assert.ok(ins.questions.every((q) => ai.includes(`/q/${q.slug}"`)));
 });
 test("AI 분석의 질문 비교는 집계와 맞고, 다이소를 말한 AI에만 인용이 있다", () => {
   const v = J("voices"), D = ins.daiso, add = (a) => D.questions.reduce((n, q) => n + (q.ais[a] || 0), 0);

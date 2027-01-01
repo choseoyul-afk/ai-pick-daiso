@@ -159,17 +159,21 @@ export function labFacts(kinds, ins, F, T) {
     ["taste", "AI 추천 취향 지도", `후기나 순위를 말한 답변이 ${hi.ai}는 ${pc(hi.review, hi.answers)}%, ${lo.ai}은 ${pc(lo.review, lo.answers)}%였어요`],
     ["survive", "다이소 생존율", `스킨케어 ${S.skin.n}개 중 ${S.skin.ok}개는 성분 기준을, 색조 ${S.make.n}개 중 ${S.make.ok}개는 AI 추천 기준을 넘었어요`],
     ["illusion", "가격 착시", `${gap.k.tab} 메이크업은 ${x1(gap.tag)}배 차이로 보이지만, 같은 양으로는 ${x1(gap.real)}배예요`],
-    ["miss", "AI가 놓친 다이소 제품", `성분 기준은 넘었는데 답변 ${F.answers}개에 없던 제품이 ${ms}개예요`],
+    ["miss", "AI가 놓친 다이소 제품", `성분 기준은 넘었는데 답변 ${F.answers}개에 없던 다이소 제품이 ${ms}개예요`],
   ] };
 }
-// 첫 화면에서는 분석실로 가는 줄 하나만 둡니다.
-const labLink = (ins, U, F, DA) => { const R = reach(ins, F, DA), top = R.ais[0].ai, solo = R.only.filter((x) => R.by[x].has(top)).length; return `<section><ul class="labs"><li><a href="${U("ai")}"><span><small>AI 추천 분석실</small><b>다이소 제품이 나온 질문 ${R.of}개 중 ${solo}개는 ${esc(top)}만 말했어요</b></span>${GO}</a></li></ul></section>`; };
+// 첫 화면 맨 아래: 데이터에서 찾은 사실 네 줄. 누르면 근거가 있는 곳으로 갑니다.
+const labLink = (kinds, ins, U, F, DA, T) => {
+  const R = reach(ins, F, DA), top = R.ais[0].ai, solo = R.only.filter((x) => R.by[x].has(top)).length, v = verify(kinds), f = labFacts(kinds, ins, F, T), x = (id) => f.rows.find((y) => y[0] === id)[2];
+  const n = tally(all(kinds)), rows = [["all", "", `제품 ${n.total}개를 비교해 ${GROUP.ingredient} ${n.ingredient}개, ${GROUP.ask} ${n.ask}개를 찾았어요`], ["check", "", `AI가 말한 성분 ${v.all}개 중 ${v.ok}개는 진짜 들어 있었어요`], ["ai", "illusion", x("illusion")], ["ai", "miss", x("miss")], ["ai", "only", `다이소 제품이 나온 질문 ${R.of}개 중 ${solo}개는 ${top}만 말했어요`]];
+  return `<section><h2>답변 ${F.answers}개에서 찾은 사실</h2><ul class="labs">${rows.map(([p, id, t]) => `<li><a href="${U(p)}"${id ? ` data-at="${id}"` : ""}><span><b>${esc(t)}</b></span>${GO}</a></li>`).join("")}</ul><p class="src">GenRank ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} 답변 <span>(${md(ins.weeks[0])}~${md(ins.weeks.at(-1))} 주)</span></p></section>`;
+};
 function aiHome(kinds, ins, U, F, DA) {
   const R = reach(ins, F, DA), top = R.ais[0], gpt = R.ais.find((x) => x.ai === "ChatGPT"), solo = R.only.filter((x) => R.by[x].has(top.ai)).length;
   // 실제 사례: 다이소 제품이 나온 질문 중 말한 AI가 가장 많은 질문. 가장 최근 주에 AI마다 먼저 말한 제품을 나란히 놓습니다.
   const own = new Set(kinds.flatMap((k) => [...(k.daiso || []), ...k.top.flatMap((t) => [t.ask, t.same, t.feat].filter(Boolean))].map((x) => x.name))), q = ins.daiso.questions.find((x) => x.slug === "beauty-lip-transactional-general");
   const rows = R.ais.map(({ ai }) => ({ ai, name: q.other[ai][0] })).sort((a, b) => own.has(b.name) - own.has(a.name));
-  return `<section class="aih"><h2>AI 한 곳에만 물으면<br>다이소 제품을 놓치기 쉬워요</h2><p class="sub">다이소 제품이 나온 질문 ${R.of}개 중 ${solo}개는 ${esc(top.ai)}만 말했어요. ChatGPT가 말한 질문은 ${gpt.n}개예요.</p><div class="box"><h3>“${esc(q.text)}”</h3><p class="lim lt0">같은 질문에 AI마다 먼저 말한 제품 (${md(q.week)} 주)</p><ul class="eachai">${rows.map((x) => `<li${own.has(x.name) ? ' class="ds"' : ""}><span>${esc(x.ai)}</span><b>${esc(x.name)}${own.has(x.name) ? "<small>다이소</small>" : ""}</b></li>`).join("")}</ul><p class="src">GenRank ${grQ(q.slug, "이 질문의 답변 원문")}</p></div></section>`;
+  return `<section class="aih" id="only"><h2>AI 한 곳에만 물으면<br>다이소 제품을 놓치기 쉬워요</h2><p class="sub">다이소 제품이 나온 질문 ${R.of}개 중 ${solo}개는 ${esc(top.ai)}만 말했어요. ChatGPT가 말한 질문은 ${gpt.n}개예요.</p><div class="box"><h3>“${esc(q.text)}”</h3><p class="lim lt0">같은 질문에 AI마다 먼저 말한 제품 (${md(q.week)} 주)</p><ul class="eachai">${rows.map((x) => `<li${own.has(x.name) ? ' class="ds"' : ""}><span>${esc(x.ai)}</span><b>${esc(x.name)}${own.has(x.name) ? "<small>다이소</small>" : ""}</b></li>`).join("")}</ul><p class="src">GenRank ${grQ(q.slug, "이 질문의 답변 원문")}</p></div></section>`;
 }
 // 이번 주 달라진 것: 순위는 매주 자동으로 받고, 답변 수는 답변까지 받은 주에만 보여줍니다.
 function weekly(kinds, ins, now, U, F) {
@@ -189,7 +193,7 @@ export function home(kinds, ins, U, voices, now, F, DA, T) {
   const eg = lead(all(kinds));
   return `<section class="hero"><h1>${HERO.replace(", ", ",<br>")}</h1><p>${SUB}</p>${searchBox(U, "q-home", true)}<div class="sug" aria-live="polite" hidden></div>${cats(kinds, U)}<a class="mine" href="${U("saved")}" hidden></a>${example(eg, U)}<p class="lim">성분이 같아도 효과까지 같다는 뜻은 아니에요.</p>${source(eg)}</section>
 ${weekly(kinds, ins, now, U, F)}
-${labLink(ins, U, F, DA)}`;
+${labLink(kinds, ins, U, F, DA, T)}`;
 }
 
 // 성분 확인: AI가 말한 성분이 실제 성분표에 있는지 제품마다 보여줍니다.
