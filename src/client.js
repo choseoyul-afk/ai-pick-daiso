@@ -12,7 +12,7 @@
         const ok = (f === "all" || c.dataset.type === f) && words.every((w) => c.dataset.q.includes(norm(w)));
         c.hidden = !ok; if (c.dataset.type === "none") m += ok; else n += ok; c.parentNode.append(c);
       });
-      root.dataset.sort = sel.value; cnt.textContent = n + "개" + (sel.value === "price" ? " (가격 미확인은 맨 뒤)" : sel.value === "gap" ? " (차이를 계산할 수 없는 제품은 맨 뒤)" : "");
+      $$("[data-mean]", root).forEach((m) => { m.hidden = m.dataset.mean !== f; }); const kw = root.querySelector(".kw"); if (kw) kw.hidden = f !== "all"; root.dataset.sort = sel.value; cnt.textContent = n + "개" + (sel.value === "price" ? " (가격 미확인은 맨 뒤)" : sel.value === "gap" ? " (차이를 계산할 수 없는 제품은 맨 뒤)" : "");
       if (fold) { fold.hidden = !m; fold.querySelector("summary span").textContent = m; if (words.length && m && !n) fold.open = true; } empty.hidden = n + m > 0; cnt.hidden = !n && m > 0; chips.forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
     };
     chips.forEach((b) => b.addEventListener("click", () => { f = b.dataset.f; apply(); }));
