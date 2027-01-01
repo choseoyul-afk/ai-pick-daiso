@@ -1,7 +1,7 @@
 import { compare, names } from "./compare.mjs";
 import { swatch } from "./swatch.mjs";
 import { buy, STOCK } from "./buy.mjs";
-import { missed, verify, WHO } from "./found.mjs";
+import { daisoBy, missed, verify, WHO } from "./found.mjs";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const won = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
@@ -85,7 +85,7 @@ export function card(c, U, cat, ins) {
 ${ag ? `<p class="ag">${dots(ag.n, ag.of)}<span>AI ${ag.of}곳 중 <b>${ag.n}곳</b>이 추천</span></p>` : `<p class="ag">이번 주 답변에는 나오지 않았어요</p>`}
 <dl class="two"><div><dt>AI 추천템</dt><dd><span class="nm">${esc(t.name)}</span><span class="pr">${price(t)}</span></dd></div>
 <div class="ds"><dt>다이소</dt><dd><span class="nm">${esc(d.name)}</span><span class="pr">${price(d)}</span></dd></div></dl>
-<div class="ft"><span class="gp">${gapText(c)}${c.per && c.per[0] < c.per[1] ? `<small>1${unit(t)}로 따지면 더 싸지 않아요</small>` : ""}</span><span class="sc">${score(c)}</span></div>
+<div class="ft"><span class="gp">${gapText(c)}${c.per && c.per[0] < c.per[1] ? `<small>${c.pu}로 따지면 더 싸지 않아요</small>` : ""}</span><span class="sc">${score(c)}</span></div>
 ${tags(c, ins)}
 ${act(c)}
 <div class="lk"><a class="more" href="${U(t.id)}">비교 근거 보기<span class="sr"> ${esc(t.name)}</span></a>${memo(c)}</div>
@@ -95,7 +95,7 @@ ${source(c)}</li>`;
 const crumbs = (U, list) => `<nav class="crumb" aria-label="현재 위치">${list.map(([n, p]) => (p === undefined ? `<span>${esc(n)}</span>` : `<a href="${U(p)}">${esc(n)}</a>`)).join('<i aria-hidden="true">›</i>')}</nav>`;
 const cats = (kinds, U, now) => `<nav class="cats" aria-label="화장품 종류">${kinds.map((k) => `<a href="${U(k.key)}"${k.key === now ? ' aria-current="page"' : ""}>${swatch(k.key)}<span>${esc(k.tab)}</span></a>`).join("")}</nav>`;
 const all = (kinds) => kinds.flatMap((k) => k.top.map((t) => compare(t, k)));
-export const tally = (list) => { const n = (g) => list.filter((c) => c.grp === g).length; return { total: list.length, ingredient: n("ingredient"), ask: n("ask"), ref: n("ref"), none: n("none"), found: list.length - n("none") }; };
+export const tally = (list) => { const n = (g) => list.filter((c) => c.grp === g).length; return { total: list.length, ingredient: n("ingredient"), ask: n("ask"), ref: n("ref"), none: n("none"), brand: list.filter((c) => c.type === "brand").length, feature: list.filter((c) => c.type === "feature").length, dose: list.filter((c) => c.st === "dose").length, found: list.length - n("none") }; };
 const period = (ins) => `${date(ins.weeks[0])} 주부터 ${md(ins.weeks.at(-1))} 주까지 ${ins.weeks.length}주`;
 const bars = (o, of) => { const mx = Math.max(...Object.values(o)); return `<ul class="bars">${Object.entries(o).sort((x, y) => y[1] - x[1]).map(([w, v]) => `<li><span>${esc(w)}</span><i><b style="width:${(v / mx) * 100}%"></b></i><em>${v}개</em></li>`).join("")}</ul>`; };
 
@@ -108,23 +108,25 @@ export const KEYWORDS = ["레티놀", "세라마이드", "히알루론산", "쿠
 const GO = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 // 첫 화면 검색 목록은 따로 받아 옵니다(search.json). 늦거나 실패하면 화면에서 알려 줍니다.
 export const searchIndex = (kinds, U, now) => all(kinds).map((c) => ({ n: c.t.name, d: c.d ? c.d.name : "", u: U(c.t.id), t: GROUP[c.grp], g: c.gap, id: c.t.id, k: c.k.tab, r: now.ranks[c.t.id]?.rank ?? null, w: now.week, p: c.t.price || 0, dp: c.d ? c.d.price : 0, b: c.d ? buy(c.d) : null }));
+// AI마다 다이소가 나온 답변 수를 막대로 보여줍니다.
+const aiBars = (ins, F) => { const L = daisoBy(ins, F), mx = L[0].n; return `<ul class="abr">${L.map((x) => `<li><span>${esc(x.ai)}</span><i><b class="r" style="width:${(x.word / mx) * 100}%"></b><b style="width:${(x.silent / mx) * 100}%"></b></i><em>${x.n}개</em></li>`).join("")}</ul><p class="lg"><i class="r"></i>“다이소”라고 말함 <i></i>다이소 제품 이름만 말함</p>`; };
+const sumBy = (ins, F) => { const L = daisoBy(ins, F); return { L, n: L.reduce((a, x) => a + x.n, 0) }; };
 // AI 분석 화면: 똑같은 질문에 AI마다 다이소를 말했는지 나란히 보여줍니다.
 const four = (n, of) => `<span class="dots" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
-function same(kinds, ins, voices, U) {
-  const first = ins.daiso.questions.find((x) => x.slug === voices.questions[0].slug), none = ins.ais.filter((a) => !first.ais[a]).length;
+function same(kinds, ins, voices, U, F) {
+  const cnt = (slug) => Object.fromEntries(daisoBy(ins, F, slug).map((x) => [x.ai, x.n])), first = cnt(voices.questions[0].slug), none = ins.ais.filter((a) => !first[a]).length;
   const panel = (v, i) => {
-    const q = ins.daiso.questions.find((x) => x.slug === v.slug), k = kinds.find((x) => x.key === q.kind), W = ins.weeks.length, zero = ins.ais.filter((a) => !q.ais[a]);
-    const order = ins.ais.slice().sort((a, b) => (q.ais[b] || 0) - (q.ais[a] || 0));
-    const row = (a) => { const n = q.ais[a] || 0; return `<li class="${n ? "" : "off"}"><b>${esc(a)}</b>${four(n, W)}<span>${n}번</span></li>`; };
+    const q = ins.daiso.questions.find((x) => x.slug === v.slug), k = kinds.find((x) => x.key === q.kind), W = ins.weeks.length, N = cnt(v.slug), zero = ins.ais.filter((a) => !N[a]);
+    const order = ins.ais.slice().sort((a, b) => N[b] - N[a]);
+    const row = (a) => { const n = N[a]; return `<li class="${n ? "" : "off"}"><b>${esc(a)}</b>${four(n, W)}<span>${n}번</span></li>`; };
     const talk = (a) => { const s = v.said[a]; return `<li><b>${esc(a)}</b><p>${s ? `“${esc(s.text)}” <small>${md(s.week)} 주</small>` : `대신 말한 제품: ${q.other[a].map(esc).join(", ")}`}</p></li>`; };
-    return `<div class="pn" data-pn="${i}"${i ? " hidden" : ""}><p class="qq">“${esc(q.text)}”</p><p class="sub">이 질문을 ${W}주 동안 ${W}번 물었을 때, 다이소가 나온 횟수예요.${i && zero.length ? ` ${zero.length}곳은 한 번도 말하지 않았어요.` : ""}</p><ul class="say">${order.map(row).join("")}</ul><details><summary>AI가 한 말 보기</summary><ul class="talk">${order.map(talk).join("")}</ul></details><p class="src">GenRank 출처: ${grQ(q.slug, "이 질문의 답변 원문")} <span>(${ins.weeks.map(md)[0]} 주~${md(q.week)} 주)</span></p><a class="btn" href="${U(k.key)}">다이소 ${esc(k.tab)} 제품 비교 보기</a></div>`;
+    return `<div class="pn" data-pn="${i}"${i ? " hidden" : ""}><p class="qq">“${esc(q.text)}”</p><p class="sub">이 질문을 ${W}주 동안 ${W}번 물었을 때, 다이소 제품이 나온 답변 수예요.${i && zero.length ? ` ${zero.length}곳은 한 번도 말하지 않았어요.` : ""}</p><ul class="say">${order.map(row).join("")}</ul><details><summary>AI가 한 말 보기</summary><ul class="talk">${order.map(talk).join("")}</ul></details><p class="src">GenRank 출처: ${grQ(q.slug, "이 질문의 답변 원문")} <span>(${ins.weeks.map(md)[0]} 주~${md(q.week)} 주)</span></p><a class="btn" href="${U(k.key)}">다이소 ${esc(k.tab)} 제품 비교 보기</a></div>`;
   };
-  return `<section class="same"><h2>${esc(voices.questions[0].tab)}를 물어도, AI ${none}곳은 다이소를 말하지 않았어요</h2><p class="sub">질문을 고르면 AI ${ins.ais.length}곳의 답을 나란히 볼 수 있어요.</p><div class="qt" role="group" aria-label="질문 고르기">${voices.questions.map((v, i) => `<button type="button" data-qt="${i}" aria-pressed="${!i}">${esc(v.tab)}</button>`).join("")}</div><div class="box">${voices.questions.map(panel).join("")}</div></section>`;
+  return `<section class="same"><h2>${esc(voices.questions[0].tab)}를 물어도, AI ${none}곳은 다이소 제품을 말하지 않았어요</h2><p class="sub">질문을 고르면 AI ${ins.ais.length}곳의 답을 나란히 볼 수 있어요.</p><div class="qt" role="group" aria-label="질문 고르기">${voices.questions.map((v, i) => `<button type="button" data-qt="${i}" aria-pressed="${!i}">${esc(v.tab)}</button>`).join("")}</div><div class="box">${voices.questions.map(panel).join("")}</div></section>`;
 }
 // 지난주와 순위가 달라진 제품. 다이소 짝이 있는 것만, 순위 두 개를 합친 제품은 빼고 보여줍니다.
 // 순위는 매주 자동으로 받는 data/latest.json 에서 읽습니다.
 export const movers = (kinds, now) => all(kinds).filter((c) => !c.t.rankLabel && now.ranks[c.t.id]?.prev).map((c) => { const { rank, prev } = now.ranks[c.t.id]; return { c, rank, prev, up: prev - rank }; }).filter((x) => x.up && x.c.d).sort((a, b) => Math.abs(b.up) - Math.abs(a.up) || a.rank - b.rank);
-const move = (x, U) => `<li><a href="${U(x.c.t.id)}"><span><b>${esc(x.c.t.name)}</b><small>${esc(x.c.k.tab)}</small></span><em class="${x.up > 0 ? "up" : "dn"}">${x.prev}위 → ${x.rank}위<span class="sr"> ${x.up > 0 ? "오름" : "내림"}</span></em></a></li>`;
 
 // 화장품 뒷면 성분표 모양. AI가 말한 성분이 있으면 형광펜, 없으면 줄을 긋습니다. 있는 것과 없는 것이 함께 나오는 제품을 예로 씁니다.
 function label(v, U) {
@@ -142,24 +144,38 @@ const talk = (F) => duo("가격을 말한 설명", "price", F) + duo("성분을 
 const tri = (v) => `<div class="tri"><div class="bar" aria-hidden="true"><i style="flex:${v.ok}"></i><i class="n" style="flex:${v.no}"></i></div><dl><div><dt>성분표에 있음</dt><dd class="g">${v.ok}개</dd></div><div class="in"><dt>이 중 함량은 확인할 수 없음</dt><dd>${v.unknown}개</dd></div><div><dt>성분표에서 찾지 못함</dt><dd>${v.no}개</dd></div></dl></div>`;
 const skinSrc = (kinds, ins) => `<p class="src">GenRank 출처: ${kinds.filter((k) => k.mode !== "company").map((k) => grCat(k, esc(k.tab))).join(", ")} 답변 <span>(${md(ins.weeks[0])} 주~${md(ins.weeks.at(-1))} 주)</span></p>`;
 
+// AI 6곳이 모두 말한 것이 제품인지 브랜드 이름뿐인지 나눕니다. 브랜드만 같은 것은 같은 제품으로 세지 않습니다.
+export const agreeAll = (ins) => { const l = ins.questions.filter((q) => q.top[0].ais.length === q.asked.length), brand = l.filter((q) => q.top.filter((x) => x.ais.length === q.asked.length).every((x) => /\(브랜드\)/.test(x.name))); return { product: l.length - brand.length, brand: brand.length }; };
+// 첫 화면의 AI 비교: 이 서비스의 중심인 "같은 질문, AI마다 다른 추천"을 숫자 두 개로 보여줍니다.
+function aiHome(kinds, ins, U, F) {
+  const { L, n } = sumBy(ins, F), six = agreeAll(ins).product;
+  return `<section class="aih"><h2>다이소 제품이 나온 답변 ${n}개 중<br>${L[0].n}개가 ${esc(L[0].ai)}였어요</h2><p class="sub">AI 6곳에 같은 질문 ${ins.questions.length}개를 ${ins.weeks.length}주 동안 물은 결과예요.</p><div class="box">${aiBars(ins, F)}<p class="lim">AI마다 답변 ${ins.daiso.each}개에서 셌어요. 많이 말했다고 더 좋은 AI는 아니에요.</p><p class="six">이번 주 질문 <b>${ins.questions.length}개 중 ${six}개</b>에서만 AI 6곳이 모두 같은 제품을 말했어요.</p><a class="btn" href="${U("ai")}">AI별 비교와 답변 원문 보기</a></div><p class="src">GenRank 답변: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(ins.weeks[0])} 주~${md(ins.weeks.at(-1))} 주)</span></p></section>`;
+}
+// 이번 주 달라진 것: 순위는 매주 자동으로 받고, 답변 수는 답변까지 받은 주에만 보여줍니다.
+function weekly(kinds, ins, now, U, F) {
+  const mv = movers(kinds, now), R = all(kinds).filter((c) => !c.t.rankLabel && now.ranks[c.t.id]?.prev).map((c) => ({ c, ...now.ranks[c.t.id] })), up = R.filter((x) => x.rank < x.prev).length, dn = R.filter((x) => x.rank > x.prev).length;
+  const rest = R.filter((x) => x.rank !== x.prev && !mv.slice(0, 3).some((y) => y.c === x.c)).map((x) => ({ ...x, up: x.prev - x.rank })).sort((a, b) => Math.abs(b.up) - Math.abs(a.up)), cur = now.week === ins.weeks.at(-1) ? ins.weeks.slice(-2) : null;
+  const row = (x) => { const w = cur && ins.kinds[x.c.k.key].products[x.c.t.id].weeks, fresh = x.prev > 10 && x.rank <= 10; return `<li><a href="${U(x.c.t.id)}"><span><b>${esc(x.c.t.name)}</b><small>${esc(x.c.k.tab)}${fresh ? ", <strong>새로 10위 안</strong>" : ""}${w ? `, 나온 답변 ${w[cur[0]] || 0}개 → ${w[cur[1]] || 0}개` : ""}</small></span><em class="${x.up > 0 ? "up" : "dn"}">${x.prev}위 → ${x.rank}위<span class="sr"> ${x.up > 0 ? "오름" : "내림"}</span></em></a></li>`; };
+  return `<section><h2>이번 주 달라진 AI 추천</h2><p class="sub">${md(now.week)} 주까지 반영했어요. 새 순위가 나오면 매주 바뀌어요.</p><p class="tot"><span>오름 <b>${up}</b></span><span>내림 <b>${dn}</b></span><span>그대로 <b>${R.length - up - dn}</b></span></p>${mv.length ? `<ul class="mvs">${mv.slice(0, 3).map(row).join("")}</ul>` : `<p>지난주와 순위가 같아요.</p>`}${rest.length ? `<details class="how"><summary>나머지 ${rest.length}개 보기</summary><ul class="mvs">${rest.map(row).join("")}</ul></details>` : ""}${now.fresh ? `<p class="lim">새로 10위 안에 들어왔지만 아직 다이소와 비교하지 않은 제품이 ${now.fresh}개 있어요.</p>` : ""}<p class="src">GenRank 순위: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(now.prev)} 주, ${md(now.week)} 주)</span></p></section>`;
+}
 // 첫 화면 맨 위의 대표 비교: 성분이 모두 맞는 제품 중 AI 추천 순위가 가장 높고, 겹친 성분이 가장 많은 것을 고릅니다.
 export const lead = (list) => list.filter((c) => c.grp === "ingredient" && c.j.best.same.length === c.j.real.length && c.gap > 0 && c.per?.[0] > c.per?.[1]).sort((a, b) => a.t.rank - b.t.rank || b.j.real.length - a.j.real.length)[0];
 const example = (c, U) => `<a class="eg" href="${U(c.t.id)}"><span class="eh"><b>이렇게 비교해요</b>${badge(c)}</span><span class="ev"><span><small>AI 추천 ${esc(c.k.tab)} ${rank(c.t)}</small><b>${esc(c.t.name)}</b><em>${won(c.t.price)}</em></span><span class="ds"><small>다이소</small><b>${esc(c.d.name)}</b><em>${won(c.d.price)}</em></span></span><span class="er"><strong>${won(c.gap)} 차이</strong><span>AI가 말한 성분 ${count(c.j.real.length, c.j.best.same.length)} 있음</span></span><span class="tg">${c.j.best.same.map((x) => `<i class="y">${esc(x)}</i>`).join("")}</span></a>`;
 // 비교 유형 세 가지. 누르면 그 유형만 모아 봅니다.
-const types = (n, U) => `<section class="tys"><h2>비교 결과는 세 가지예요</h2><ul>${[["ingredient", "AI가 말한 성분이 다이소 제품에도 있음"], ["ask", "같은 질문에 AI가 다이소 제품도 추천함"], ["ref", "회사나 특징만 같거나, 함량을 모름"]].map(([g, x]) => `<li><a href="${U("all")}" data-tf="${g}"><span class="ty ty-${g}">${GROUP[g]}</span><span>${x}</span><b>${n[g]}개</b></a></li>`).join("")}</ul><p class="lim">${n.total}개 중 나머지 ${n.none}개는 맞는 다이소 제품을 못 찾았어요. 성분이 같아도 효과까지 같다는 뜻은 아니에요.</p></section>`;
+const types = (n, U) => `<section class="tys"><h2>비교 결과는 세 가지예요</h2><ul>${[["ingredient", "AI가 말한 성분이 다이소 제품에도 있음"], ["ask", "같은 질문에 AI가 다이소 제품도 추천함"], ["ref", `같은 회사 ${n.brand}개, 특징이 비슷함 ${n.feature}개, 함량을 모름 ${n.dose}개`]].map(([g, x]) => `<li><a href="${U("all")}" data-tf="${g}"><span class="ty ty-${g}">${GROUP[g]}</span><span>${x}</span><b>${n[g]}개</b></a></li>`).join("")}</ul><p class="lim">${n.total}개 중 나머지 ${n.none}개는 맞는 다이소 제품을 못 찾았어요. 성분이 같아도 효과까지 같다는 뜻은 아니에요.</p></section>`;
 const mini = (c, U) => `<li><a href="${U(c.t.id)}"><span><b>${esc(c.d.name)}</b><small>${esc(c.t.name)} 대신, 성분 ${count(c.j.real.length, c.j.best.same.length)} 있음</small></span><em>${won(c.d.price)}</em></a></li>`;
 
 export function home(kinds, ins, U, voices, now, F) {
-  const list = all(kinds), n = tally(list), v = verify(kinds), ms = missed(kinds, F), mv = movers(kinds, now), eg = lead(list);
+  const list = all(kinds), n = tally(list), v = verify(kinds), ms = missed(kinds, F), eg = lead(list);
   return `<section class="hero"><h1>${HERO.replace(", ", ",<br>")}</h1><p>${SUB}</p>${searchBox(U, "q-home", true)}<div class="sug" aria-live="polite" hidden></div><a class="mine" href="${U("saved")}" hidden></a>${example(eg, U)}${source(eg)}</section>
 ${types(n, U)}
+${aiHome(kinds, ins, U, F)}
+${weekly(kinds, ins, now, U, F)}
 <section class="fd"><h2>AI가 말한 성분 ${v.all}개 중<br>${v.ok}개를 성분표에서 확인했어요</h2><div class="lw">${label(v, U)}<a class="btn lt" href="${U("check")}">찾지 못한 성분 ${v.no}개 보기</a></div>
-<h2>다이소 제품을 설명할 때는<br>성분보다 가격을 더 자주 말했어요</h2><div class="box">${talk(F)}<p class="lim">다이소 쪽은 ${F.talk.daiso.n}개로 적어서, 모든 AI가 그렇다고 볼 수는 없어요.</p><a class="btn" href="${U("ai")}">추천 이유 자세히 보기</a></div>${skinSrc(kinds, ins)}</section>
+${skinSrc(kinds, ins)}</section>
 <section><h2>성분은 확인됐는데<br>AI가 말하지 않은 다이소 제품 ${ms.length}개</h2><p class="sub">AI 답변 ${F.answers}개에 한 번도 나오지 않았어요.</p><ul class="mvs">${ms.map((x) => x[0]).filter((c) => c.t.id !== eg.t.id).slice(0, 3).map((c) => mini(c, U)).join("")}</ul><p class="src">GenRank 답변: ${[...new Map(ms.map((x) => x[0]).filter((c) => c.t.id !== eg.t.id).slice(0, 3).map((c) => [quoteOf(c).question, c]))].map(([q, c]) => `${grQ(q, esc(c.k.tab))} <span>(${md(quoteOf(c).week)} 주)</span>`).join(", ")}</p><a class="btn wide" href="${U("missed")}">${ms.length}개 모두 보기</a></section>
 <section class="pick"><h2>스킨케어 <small>같은 성분 찾기</small></h2><ul class="big3">${kinds.filter((k) => k.mode !== "company").map((k) => { const m = tally(k.top.map((t) => compare(t, k))); return `<li><a href="${U(k.key)}">${swatch(k.key)}<span><b>${esc(k.tab)}</b><small>${m.total}개 중 <em>${m.ingredient}개</em>는 다이소에도 같은 성분</small></span>${GO}</a></li>`; }).join("")}</ul>
-<h2>메이크업 <small>AI가 추천한 다이소 제품</small></h2><ul class="sm3">${kinds.filter((k) => k.mode === "company").map((k) => `<li><a href="${U(k.key)}">${swatch(k.key)}<b>${esc(k.tab)}</b><small>${k.top.length}개</small></a></li>`).join("")}</ul><p class="src">GenRank 순위: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(kinds[0].week)} 주)</span></p></section>
-${mv.length ? `<section><h2>지난주와 달라진 순위</h2><ul class="mvs">${mv.slice(0, 3).map((x) => move(x, U)).join("")}</ul><p class="src">GenRank 출처: ${[...new Set(mv.slice(0, 3).map((x) => x.c.k))].map((k) => grCat(k)).join(", ")} <span>(${md(now.prev)} 주, ${md(now.week)} 주)</span></p></section>` : ""}
-<section><a class="btn lt" href="${U("ai")}">AI 편식 리포트와 AI별 비교 보기</a></section>`;
+<h2>메이크업 <small>AI가 추천한 다이소 제품</small></h2><ul class="sm3">${kinds.filter((k) => k.mode === "company").map((k) => `<li><a href="${U(k.key)}">${swatch(k.key)}<b>${esc(k.tab)}</b><small>${k.top.length}개</small></a></li>`).join("")}</ul><p class="src">GenRank 순위: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(kinds[0].week)} 주)</span></p></section>`;
 }
 
 // 성분 확인: AI가 말한 성분이 실제 성분표에 있는지 제품마다 보여줍니다.
@@ -176,7 +192,7 @@ export function checkPage(kinds, ins, U) {
 export function missedPage(kinds, ins, U, F) {
   const ms = missed(kinds, F), said = Object.entries(F.said).filter((x) => x[1]);
   return `<section class="page">${crumbs(U, [["처음", ""], ["AI가 말하지 않은 제품"]])}<h1>성분은 맞는데 AI가 말하지 않은 다이소 제품</h1><p class="sub">성분을 확인한 다이소 제품 ${Object.keys(F.said).length}개를 AI 답변 ${F.answers}개에서 찾아봤어요. ${ms.length}개는 한 번도 나오지 않았어요. AI가 추천 이유로 든 성분이 2개 이상, 절반 이상 들어 있는 제품이에요.</p><p class="lim">성분이 있는지만 비교했어요. 함량, 배합, 효과가 같다는 뜻은 아니에요.</p><ul class="cards">${ms.map((x) => card(x[0], U, true, ins)).join("")}</ul></section>
-<section><h2>AI 답변에 나온 제품 ${said.length}개</h2><ul class="rank">${said.sort((a, b) => b[1] - a[1]).map(([n, c]) => `<li><span>${esc(n)}</span><small>${c}번</small></li>`).join("")}</ul><p class="src">이름이 거의 같은 제품이 나온 경우도 나온 것으로 셌어요. ${kinds.filter((k) => k.mode !== "company").map((k) => grCat(k, `${esc(k.tab)} 순위`)).join(", ")} <span>(${md(kinds[0].week)} 주)</span></p></section>`;
+<section><h2>AI 답변에 나온 제품 ${said.length}개</h2><ul class="rank">${said.sort((a, b) => b[1] - a[1]).map(([n, c]) => `<li><span>${esc(n)}</span><small>${c}번</small></li>`).join("")}</ul><p class="lim">성분에디터 머루포도는 답변에 나온 이름이 “비타C 미백 앰플”이라 다이소의 “비타씨 세럼”과 같은 제품인지 확인하지 못했어요. 그래서 “나오지 않은 제품”에서 뺐어요.</p><p class="src">${kinds.filter((k) => k.mode !== "company").map((k) => grCat(k, `${esc(k.tab)} 순위`)).join(", ")} <span>(${md(kinds[0].week)} 주)</span></p></section>`;
 }
 // 찜한 제품: 이 휴대폰에만 저장하고, 화면은 client.js가 채웁니다.
 export const saved = (U) => `<section class="page">${crumbs(U, [["처음", ""], ["찜"]])}<h1>찜한 제품</h1><p class="sub">로그인 없이 지금 쓰는 브라우저에만 저장돼요. 방문 기록을 지우면 함께 사라질 수 있어요.</p><p class="cnt" data-sv-msg role="status">찜한 제품을 불러오는 중이에요…</p><ul class="svs" data-sv></ul><a class="btn wide" href="${U("all")}">다른 제품 둘러보기</a></section>`;
@@ -217,8 +233,8 @@ export function detail(t, k, ins, U) {
   const head = type === "ingredient" ? { yes: real === same ? `AI가 말한 성분 ${real}개가 다이소 제품에도 모두 있어요` : `AI가 말한 성분 ${real}개 중 ${same}개가 다이소 제품에도 있어요`, dose: `같은 성분은 있지만 ${t.dose}% 함량은 확인할 수 없어요`, no: `성분이 충분히 겹치는 다이소 ${josa(N, "을", "를")} 못 찾았어요`, few: "비교할 성분이 부족해 비교하지 않았어요", none: "성분표를 못 찾아 비교하지 않았어요" }[st]
     : { ask: "같은 질문에 AI가 다이소 제품도 추천했어요", brand: `같은 회사가 다이소에도 ${josa(t.type || "", "을", "를")} 냈어요`, feature: `AI가 말한 특징 ${c.f.all.length}개 중 ${c.f.ok.length}개가 다이소 제품 설명에 있어요`, none: `비교할 다이소 ${josa(t.type || "", "을", "를")} 못 찾았어요` }[type];
   const mean = { ingredient: "같은 성분이 들어 있다는 뜻이지, 효과가 같다는 뜻은 아니에요.", ask: "AI가 추천했다는 뜻이지, 품질이 비슷하다고 확인한 것은 아니에요.", brand: "회사가 같다는 뜻이지, 비슷한 제품이라는 뜻은 아니에요.", feature: "제품 설명은 파는 쪽이 쓴 글이라, 써 본 결과와 다를 수 있어요." }[type];
-  const box = (who, x, note, per) => `<div class="${who === "다이소" ? "ds" : ""}"><span class="who">${who}</span><b class="nm">${esc(x.name)}</b><span class="pr">${price(x)}</span><small>${[size(x), note].filter(Boolean).map(esc).join(", ")}${per ? `${size(x) || note ? "<br>" : ""}1${unit(t)}에 ${won(per)}` : ""}</small>${x.url ? ext(x.url, "제품 정보") : ""}</div>`;
-  const s1 = d ? `<div class="ty-row">${badge(c)}</div><div class="vs">${box(`AI 추천 ${rank(t)}`, t, t.price ? t.priceNote : "", c.per && c.per[0])}${box("다이소", d, "", c.per && c.per[1])}</div>${c.gap === null ? `<p>${esc(t.name)} 가격을 확인하지 못해 차이를 계산하지 않았어요.</p>` : `<p class="big">${c.gap > 0 ? `${won(c.gap)} 차이` : "가격 차이 없음"}</p>`}${c.per && c.per[0] < c.per[1] ? `<p>1${unit(t)}로 따지면 다이소 제품이 더 싸지 않아요.</p>` : !c.per && c.gap !== null ? (size(t) && size(d) ? `<p>용량이 달라요 (${esc(size(t))}, ${esc(size(d))}).</p>` : "<p>다이소 제품의 용량은 확인하지 못했어요.</p>") : ""}${act(c)}<div class="lk">${memo(c)}</div><p class="sub">${mean}</p>${source(c)}`
+  const box = (who, x, note, per) => `<div class="${who === "다이소" ? "ds" : ""}"><span class="who">${who}</span><b class="nm">${esc(x.name)}</b><span class="pr">${price(x)}</span><small>${[size(x), note].filter(Boolean).map(esc).join(", ")}${per ? `${size(x) || note ? "<br>" : ""}${c.pu}에 ${won(per)}` : ""}</small>${x.url ? ext(x.url, "제품 정보") : ""}</div>`;
+  const s1 = d ? `<div class="ty-row">${badge(c)}</div><div class="vs">${box(`AI 추천 ${rank(t)}`, t, t.price ? t.priceNote : "", c.per && c.per[0])}${box("다이소", d, "", c.per && c.per[1])}</div>${c.gap === null ? `<p>${esc(t.name)} 가격을 확인하지 못해 차이를 계산하지 않았어요.</p>` : `<p class="big">${c.gap > 0 ? `${won(c.gap)} 차이` : "가격 차이 없음"}</p>`}${c.per && c.per[0] < c.per[1] ? `<p>${c.pu}로 따지면 다이소 제품이 더 싸지 않아요.</p>` : !c.per && c.gap !== null ? (size(t) && size(d) ? `<p>용량이 달라요 (${esc(size(t))}, ${esc(size(d))}).</p>` : "<p>다이소 제품의 용량은 확인하지 못했어요.</p>") : ""}${act(c)}<div class="lk">${memo(c)}</div><p class="sub">${mean}</p>${source(c)}`
     : `<p>${esc(reason(c))}.</p><p class="sub">AI 추천 ${rank(t)}, ${t.price ? `${won(t.price)}${size(t) ? ` (${esc(size(t))})` : ""}` : "가격 미확인"}.${t.url ? ` ${ext(t.url, "제품 정보")}` : ""}</p>${source(c)}${t.near ? `<p>${esc(t.near)}</p>` : ""}`;
   const quote = (x) => `<blockquote><p>“${esc(x.text)}”</p><footer>${esc(x.ai)}, ${date(x.week)} 주<br>질문: ${esc(k.questions[x.question])}<br>${ext(`${GR}/q/${x.question}`, "GenRank에서 원문 보기")}</footer></blockquote>`;
   const aiList = (f, txt) => `<ul class="ais">${ins.ais.map((x) => { const y = f(x); return `<li class="${y ? "" : "off"}">${esc(x)}<b>${txt(y)}</b></li>`; }).join("")}</ul>`;
@@ -254,28 +270,33 @@ ${steps.map(([x, y], i) => step(i + 1, x, y, x === "확인하지 못한 것" ? "
 
 // 다이소가 나온 답변을 추천과 언급으로 나눈 결과
 function split(ins, DA) {
-  const A = DA.answers, rec = A.filter((x) => x.kind === "추천"), price = rec.filter((x) => x.why.includes("가격")), text = (s) => ins.questions.find((q) => q.slug === s).text;
-  return `<section><h2>다이소가 나온 답변 ${A.length}개 중 ${rec.length}개는 추천이었어요</h2><p class="sub">낱말만 세지 않고 Claude로 앞뒤 문맥을 읽어 나눴어요. 아래에서 하나씩 확인할 수 있어요. 추천 ${rec.length}개 중 ${price.length}개가 가격을 이유로 들었어요.</p><div class="box"><dl class="trio"><div><dt>추천</dt><dd>${rec.length}개</dd></div><div><dt>언급만</dt><dd>${A.length - rec.length}개</dd></div><div><dt>비추천</dt><dd>0개</dd></div><div><dt>판단 불가</dt><dd>0개</dd></div></dl></div><details><summary>나눈 기준</summary><ul class="un"><li><b>추천:</b> 질문의 답으로 고를 만한 다이소 제품이나 라인을 내세운 답변</li><li><b>언급만:</b> 파는 곳으로만 말했거나, 제품 없이 다이소 전체를 말한 답변</li><li><b>비추천:</b> 사지 말라고 하거나 피하라고 한 답변. 추천하면서 아쉬운 점을 함께 말한 것은 추천으로 셌어요.</li><li>전체 답변 ${ins.answers}개 중 다이소가 나온 ${A.length}개만 나눴어요. 나머지 ${ins.answers - A.length}개에는 다이소가 나오지 않았어요.</li></ul></details>
-<details><summary>${A.length}개 모두 보기</summary><ul class="ans">${A.map((x) => `<li><b>${esc(x.item)}</b><small>${esc(x.ai)}, ${x.kind}${x.why ? ` (${esc(x.why)})` : ""}. ${grQ(x.slug, esc(text(x.slug)))} <span>(${md(x.week)} 주)</span></small></li>`).join("")}</ul></details></section>`;
+  const A = DA.answers, rec = A.filter((x) => x.kind === "추천"), sc = (v) => A.filter((x) => x.scope === v).length, price = rec.filter((x) => x.why.includes("가격")), text = (s) => ins.questions.find((q) => q.slug === s).text;
+  return `<section><h2>“다이소”라고 말한 답변 ${A.length}개 중 ${rec.length}개는 추천이었어요</h2><p class="sub">추천 ${rec.length}개 중 ${price.length}개가 가격을 이유로 들었어요.</p><div class="box"><dl class="trio"><div><dt>추천</dt><dd>${rec.length}개</dd></div><div><dt>언급만</dt><dd>${A.length - rec.length}개</dd></div><div><dt>비추천</dt><dd>0개</dd></div><div><dt>판단 불가</dt><dd>0개</dd></div></dl></div><p>${A.length}개 중 <b>제품 이름까지 말한 답변은 ${sc("제품")}개</b>예요. ${sc("브랜드나 라인")}개는 브랜드나 라인만, ${sc("제품 이름 없음")}개는 제품 이름 없이 말했어요.</p><details><summary>나눈 기준</summary><ul class="un"><li>낱말만 세지 않고 Claude로 앞뒤 문맥을 읽어 나눴어요. 비교 대상에 Claude도 있으니, 아래 원문으로 직접 확인해 보세요.</li><li><b>추천:</b> 질문의 답으로 고를 만한 다이소 제품이나 라인을 내세운 답변</li><li><b>언급만:</b> 파는 곳으로만 말했거나, 제품 없이 다이소 전체를 말한 답변</li><li><b>비추천:</b> 사지 말라고 하거나 피하라고 한 답변. 추천하면서 아쉬운 점을 함께 말한 것은 추천으로 셌어요.</li><li>전체 답변 ${ins.answers}개 중 다이소가 나온 ${A.length}개만 나눴어요. 나머지 ${ins.answers - A.length}개에는 다이소가 나오지 않았어요.</li></ul></details>
+<details><summary>${A.length}개 모두 보기</summary><ul class="ans">${A.map((x) => `<li><b>${esc(x.item)}</b><small>${esc(x.ai)}, ${x.kind}, ${x.scope === "제품" ? "제품 이름 있음" : esc(x.scope)}${x.why ? ` (${esc(x.why)})` : ""}. ${grQ(x.slug, esc(text(x.slug)))} <span>(${md(x.week)} 주)</span></small></li>`).join("")}</ul></details></section>`;
 }
-// AI마다, 종류마다 다이소가 나온 답변 수
-function diet(kinds, ins, DA) {
-  const n = (a, k) => DA.answers.filter((x) => x.ai === a && ins.questions.find((q) => q.slug === x.slug).kind === k.key).length, order = ins.ais.slice().sort((a, b) => ins.daiso.byAi[b] - ins.daiso.byAi[a]);
-  return `<section><h2>AI 편식 리포트</h2><p class="sub">AI마다 답변 ${ins.daiso.each}개에서 다이소가 나온 횟수예요. 많이 말했다고 더 좋은 AI는 아니에요.</p><div class="box scr"><table class="dt"><thead><tr><th>AI</th>${kinds.map((k) => `<th>${esc(k.tab)}</th>`).join("")}<th>합계</th></tr></thead><tbody>${order.map((a) => `<tr><th>${esc(a)}</th>${kinds.map((k) => { const x = n(a, k); return `<td${x ? "" : ' class="z"'}>${x}</td>`; }).join("")}<td><b>${ins.daiso.byAi[a]}</b></td></tr>`).join("")}</tbody></table></div><p class="src">GenRank 출처: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${period(ins)})</span></p></section>`;
+// AI마다, 종류마다 다이소가 나온 답변 수. 집계 단위는 답변입니다.
+function diet(kinds, ins, DA, F) {
+  const kindOf = (slug) => ins.questions.find((q) => q.slug === slug).kind, hit = [...DA.answers, ...F.silent], n = (a, k) => hit.filter((x) => x.ai === a && kindOf(x.slug) === k.key).length, { L, n: T } = sumBy(ins, F), text = (x) => ins.questions.find((q) => q.slug === x).text;
+  return `<h2>AI 편식 리포트</h2><p class="sub">다이소 제품이 나온 답변 ${T}개 중 ${L[0].n}개가 ${esc(L[0].ai)}의 답변이에요.</p><div class="box">${aiBars(ins, F)}</div>
+<details><summary>이렇게 셌어요</summary><ul class="un"><li><b>세는 단위는 답변이에요.</b> 한 답변에 다이소가 여러 번 나와도 1개로 세요. AI마다 답변은 ${ins.daiso.each}개예요(질문 ${ins.questions.length}개 × ${ins.weeks.length}주).</li><li>“다이소”라는 말이 나온 답변이 ${DA.answers.length}개, 그 말 없이 다이소에서 파는 제품 이름만 나온 답변이 ${F.silent.length}개예요. 둘은 겹치지 않아요.</li><li>이름만 나온 답변은 제품 이름 전체가 맞을 때만 셌어요. 브랜드만 같은 다른 제품은 세지 않았어요. 우리가 모은 다이소 제품 이름으로만 찾아서, 빠진 것이 있을 수 있어요.</li></ul></details>
+<details><summary>종류마다 보기</summary><div class="box scr"><table class="dt"><thead><tr><th>AI</th>${kinds.map((k) => `<th>${esc(k.tab)}</th>`).join("")}<th>합계</th></tr></thead><tbody>${L.map(({ ai: a, n: t }) => `<tr><th>${esc(a)}</th>${kinds.map((k) => { const x = n(a, k); return `<td${x ? "" : ' class="z"'}>${x}</td>`; }).join("")}<td><b>${t}</b></td></tr>`).join("")}</tbody></table></div></details>
+<details><summary>이름만 나온 답변 ${F.silent.length}개 원문 보기</summary><ul class="ans">${F.silent.map((x) => `<li><b>${x.items.map(esc).join(", ")}</b><small>${esc(x.ai)}. ${grQ(x.slug, esc(text(x.slug)))} <span>(${md(x.week)} 주)</span></small></li>`).join("")}</ul></details>
+<p class="src">GenRank 출처: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${period(ins)})</span></p>`;
 }
 export function insights(kinds, ins, U, voices, F, DA) {
   const list = all(kinds), P = (c) => ins.kinds[c.k.key].products[c.t.id];
   const Q = ins.questions.slice().sort((x, y) => y.top[0].ais.length - x.top[0].ais.length || x.products - y.products);
-  const qrow = (q) => { const n = q.top[0].ais.length, tie = q.top.filter((x) => x.ais.length === n), x = tie.find((y) => y.id) || tie[0], c = x.id && list.find((y) => y.t.id === x.id); return `<li><p>${grQ(q.slug, esc(q.text))}</p><div>${dots(n, q.asked.length)}<b>${q.asked.length}곳 중 ${n}곳</b></div>${c ? `<a href="${U(x.id)}">${esc(x.name)}<small>${c.d ? `다이소 ${won(c.d.price)} 제품과 비교` : "비교 결과 보기"}</small></a>` : `<span>${esc(x.name)}<small>비교 목록에 없는 제품</small></span>`}${tie.length > 1 ? `<small>같은 수로 말한 제품이 더 있어요</small>` : ""}</li>`; };
+  const qrow = (q) => { const n = q.top[0].ais.length, tie = q.top.filter((x) => x.ais.length === n), x = tie.find((y) => y.id) || tie[0], c = x.id && list.find((y) => y.t.id === x.id); return `<li><p>${grQ(q.slug, esc(q.text))}</p><div>${dots(n, q.asked.length)}<b>${q.asked.length}곳 중 ${n}곳</b></div>${c ? `<a href="${U(x.id)}">${esc(x.name)}<small>${/\(브랜드\)/.test(x.name) ? "제품이 아니라 브랜드 이름" : c.d ? `다이소 ${won(c.d.price)} 제품과 비교` : "비교 결과 보기"}</small></a>` : `<span>${esc(x.name)}<small>비교 목록에 없는 제품</small></span>`}${tie.length > 1 ? `<small>같은 수로 말한 제품이 더 있어요</small>` : ""}</li>`; };
   const d = F.talk.daiso, w = F.talk.sameQuestion;
-  return `<section class="page">${crumbs(U, [["처음", ""], ["AI 추천 분석"]])}<h1>AI는 다이소 제품을 어떻게 설명했을까?</h1><p class="sub">다이소 제품은 가격을, 다른 제품은 성분을 상대적으로 더 자주 말하는 경향이 있었어요.</p><div class="box">${talk(F)}</div><h2>어떻게 세었나요</h2><ul class="un"><li>스킨케어 답변에서 AI가 제품 하나를 설명한 부분만 셌어요. 한 줄에 제품이 여러 개인 곳은 뺐어요.</li><li>가격, 가성비, 저렴 같은 말이 있으면 가격, 세라마이드 같은 성분 이름이 있으면 성분으로 셌어요. 제품 이름에 든 성분은 빼고 셌어요.</li><li>같은 AI가 같은 질문에서 말한 다른 제품만 견줘도 ${w.n}개 중 가격 ${w.price}개(${pct(w.price, w.n)}%), 성분 ${w.ing}개(${pct(w.ing, w.n)}%)예요. 다이소 쪽이 가격은 더 자주, 성분은 덜 말한 것은 같아요.</li><li>답변에 나온 표현을 센 것이에요. 제품의 품질이나 성능을 평가한 것이 아니에요.</li><li>다이소 제품 설명은 ${d.n}개로 적어요. 이번 답변에서 보인 경향이지, 모든 AI의 특성은 아니에요.</li></ul>${skinSrc(kinds, ins)}</section>
-${split(ins, DA)}
-${diet(kinds, ins, DA)}
-${same(kinds, ins, voices, U)}
-<section><h2>같은 질문, 얼마나 같은 답을 했을까</h2><p class="sub">${md(ins.weeks.at(-1))} 주에 같은 질문 ${Q.length}개를 했더니, ${Q.filter((q) => q.top[0].ais.length === q.asked.length).length}개 질문에서만 AI ${ins.ais.length}곳이 모두 같은 제품을 말했어요. 순위와 상관없이 답변에 그 제품이 있으면 셌어요.</p>
+  const AGREE = `<section><h2>같은 질문, 얼마나 같은 답을 했을까</h2><p class="sub">${md(ins.weeks.at(-1))} 주에 물은 질문 ${Q.length}개 중 AI ${ins.ais.length}곳이 모두 같은 제품을 말한 질문은 ${agreeAll(ins).product}개예요. ${agreeAll(ins).brand}개는 같은 브랜드만 말했어요.</p>
 <h3>의견이 모인 질문</h3><ul class="qs">${Q.slice(0, 3).map(qrow).join("")}</ul><h3>의견이 갈린 질문</h3><ul class="qs">${Q.slice(-3).reverse().map(qrow).join("")}</ul>
 <details><summary>나머지 질문 ${Q.length - 6}개 보기</summary><ul class="qs">${Q.slice(3, -3).map(qrow).join("")}</ul></details>
-<small>많이 겹쳤다고 더 좋은 제품이라는 뜻은 아니에요. 구글이 2곳(Gemini, 구글 AI 개요), 네이버가 2곳이라 회사로는 4곳이에요. 이름만 조금 다른 코스알엑스 비타민C 23 세럼은 하나로 합쳐 셌어요.</small></section>
+<small>많이 겹쳤다고 더 좋은 제품이라는 뜻은 아니에요. 구글이 2곳(Gemini, 구글 AI 개요), 네이버가 2곳이라 회사로는 4곳이에요. 이름만 조금 다른 코스알엑스 비타민C 23 세럼은 하나로 합쳐 셌어요.</small></section>`;
+  return `<section class="page">${crumbs(U, [["처음", ""], ["AI 추천 분석"]])}<h1>같은 질문, AI 6곳은 얼마나 다르게 추천할까?</h1><p class="sub">질문 ${ins.questions.length}개를 ${ins.weeks.length}주 동안 똑같이 물은 답변 ${ins.answers}개를 비교했어요.</p>${diet(kinds, ins, DA, F)}</section>
+${same(kinds, ins, voices, U, F)}
+${AGREE}
+<section><h2>다이소 제품을 설명할 때는 성분보다 가격을 더 자주 말했어요</h2><div class="box">${talk(F)}</div><p class="lim"><b>조건이 다른 비교예요.</b> 다이소 쪽은 ${d.n}개뿐이고 그중 ${d.claude}개가 Claude의 설명이에요. 이번 답변에서 보인 경향이지, 모든 AI의 특성은 아니에요.</p><details><summary>이렇게 셌어요</summary><ul class="un"><li>스킨케어 답변에서 AI가 제품 하나를 설명한 부분만 셌어요. 한 줄에 제품이 여러 개인 곳은 뺐어요.</li><li>가격, 가성비, 저렴 같은 말이 있으면 가격, 세라마이드 같은 성분 이름이 있으면 성분으로 셌어요. 제품 이름에 든 성분은 빼고 셌어요.</li><li>조건을 맞춰, 같은 AI가 같은 질문에서 말한 다른 제품만 견줘도 ${w.n}개 중 가격 ${w.price}개(${pct(w.price, w.n)}%), 성분 ${w.ing}개(${pct(w.ing, w.n)}%)예요. 다이소 쪽이 가격은 더 자주, 성분은 덜 말한 것은 같아요.</li><li>답변에 나온 표현을 센 것이에요. 제품의 품질이나 성능을 평가한 것이 아니에요.</li></ul></details>${skinSrc(kinds, ins)}</section>
+${split(ins, DA)}
 <section><h2>AI마다 자주 말한 제품</h2><p class="src">GenRank 출처: ${kinds.map((k) => grCat(k)).join(", ")}</p><div class="aig">${ins.ais.map((ai) => `<div><h3>${esc(ai)}</h3><ol>${list.filter((c) => P(c).ais[ai]).sort((x, y) => P(y).ais[ai] - P(x).ais[ai] || P(y).total - P(x).total).slice(0, 3).map((c) => `<li><a href="${U(c.t.id)}">${esc(c.t.name)}</a><small>${P(c).ais[ai]}번</small></li>`).join("")}</ol></div>`).join("")}</div><small>크림, 세럼, 베이스는 질문이 6개, 나머지는 5개라 앞의 세 종류가 조금 더 많이 나올 수 있어요.</small></section>`;
 }
 

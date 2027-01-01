@@ -11,6 +11,8 @@ export function verify(kinds) {
   const sum = (f) => rows.reduce((n, r) => n + f(r), 0);
   return { rows, ok: sum((r) => r.ok.length), no: sum((r) => r.no.length), unknown: sum((r) => (r.dose ? 1 : 0)), all: sum((r) => r.ok.length + r.no.length) };
 }
+// AI마다 다이소가 나온 답변 수. word: "다이소"라고 말한 답변, silent: 그 말 없이 다이소에서 파는 제품 이름만 말한 답변. 서로 겹치지 않습니다.
+export const daisoBy = (ins, F, slug) => ins.ais.map((ai) => { const word = slug ? ins.daiso.questions.find((q) => q.slug === slug)?.ais[ai] || 0 : ins.daiso.byAi[ai], silent = F.silent.filter((x) => x.ai === ai && (!slug || x.slug === slug)).length; return { ai, word, silent, n: word + silent }; }).sort((a, b) => b.n - a.n);
 // 성분은 확인됐는데 AI 답변에 한 번도 나오지 않은 다이소 제품. 짝이 여러 개면 성분이 가장 많이 맞는 것을 대표로 씁니다.
 export function missed(kinds, found) {
   const by = {};

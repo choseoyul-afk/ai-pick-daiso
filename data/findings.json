@@ -2,31 +2,141 @@
  "answers": 792,
  "talk": {
   "daiso": {
-   "n": 20,
+   "n": 23,
+   "claude": 16,
    "ing": 2,
-   "price": 16
+   "price": 18
   },
   "other": {
-   "n": 1432,
+   "n": 1429,
+   "claude": 343,
    "ing": 452,
-   "price": 342
+   "price": 340
   },
   "sameQuestion": {
-   "n": 177,
-   "ing": 43,
-   "price": 64
+   "n": 193,
+   "claude": 133,
+   "ing": 52,
+   "price": 65
   }
  },
  "said": {
   "VT 피디알엔 광채 크림": 0,
   "후시덤 베리어 리페어 수분크림": 1,
   "후시덤 베리어 리페어 SOS 크림": 0,
-  "본셉 레티놀 500 IU 세럼": 7,
+  "본셉 레티놀 500 IU 세럼": 6,
   "성분에디터 머루포도 비타씨 세럼": 2,
   "드롭비 잡티 말끔 앰플": 0,
   "VT 리들샷 글루타치온 에센스": 0,
   "제이엠솔루션 B5 히아 토너 500ml": 0,
   "제이엠솔루션 B5 히아 토너 패드": 0,
   "어퓨 더퓨어 칼라민 트러블 패드": 0
- }
+ },
+ "silent": [
+  {
+   "ai": "Claude",
+   "slug": "beauty-serum-best-general",
+   "week": "2026-12-06",
+   "items": [
+    "클리덤 리포좀 비타민C 잡티광앰플"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-4",
+   "week": "2026-12-06",
+   "items": [
+    "메디필 시카 쿨링 진정 패드 2.0"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-toner-best-general-4",
+   "week": "2026-12-20",
+   "items": [
+    "메디필 시카 쿨링 진정 패드 2.0"
+   ]
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "slug": "beauty-toner-transactional-general",
+   "week": "2026-12-20",
+   "items": [
+    "제이엠솔루션 토너 패드 100매"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-lip-transactional-general",
+   "week": "2026-12-20",
+   "items": [
+    "본셉 워터 베일 틴트",
+    "홀리카홀리카 소프튠 누디 워터 틴트"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-base-makeup-best-general-3",
+   "week": "2026-12-27",
+   "items": [
+    "드롭비 컬러즈 커버 픽 컨실러"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-2",
+   "week": "2026-12-13",
+   "items": [
+    "홀리카홀리카 소프튠 무드 팔레트"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-2",
+   "week": "2026-12-20",
+   "items": [
+    "홀리카홀리카 소프튠 무드 팔레트"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general-2",
+   "week": "2026-12-27",
+   "items": [
+    "홀리카홀리카 소프튠 무드 팔레트"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general",
+   "week": "2026-12-06",
+   "items": [
+    "머지 렛츠 픽싱 슬림 젤 아이라이너"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general",
+   "week": "2026-12-13",
+   "items": [
+    "머지 렛츠 픽싱 슬림 젤 아이라이너"
+   ]
+  },
+  {
+   "ai": "Gemini",
+   "slug": "beauty-eye-makeup-best-general",
+   "week": "2026-12-13",
+   "items": [
+    "머지 렛츠 픽싱 슬림 젤 아이라이너"
+   ]
+  },
+  {
+   "ai": "Claude",
+   "slug": "beauty-eye-makeup-best-general",
+   "week": "2026-12-20",
+   "items": [
+    "머지 렛츠 픽싱 슬림 젤 아이라이너"
+   ]
+  }
+ ]
 }

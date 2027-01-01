@@ -25,6 +25,9 @@ export const traits = (t) => { const all = t.features || [], ok = all.filter((f)
 export const MIN_ANSWERS = 2;
 export const statusOf = (t, data) => (data.mode === "company" ? (t.ask && t.ask.answers >= MIN_ANSWERS ? "ask" : t.same ? "yes" : t.feat && traits(t).met ? "feat" : "no") : judge(t, data.daiso, data.match).status);
 
+// 용량: 기초는 ml(패드는 매), 색조는 "15g 2개"처럼 적힌 글에서 읽습니다. 1g이 안 되는 제품은 0.1g 값으로 견줍니다.
+export const amount = (p) => { if (p.ml) return { n: p.ml, u: p.unit || "ml" }; const m = /^([\d.]+)(g|ml)(?: (\d+)개)?$/.exec(p.size || ""); return m ? { n: m[1] * (m[3] || 1), u: m[2] } : null; };
+
 // 화면에 쓰는 비교 결과를 한 곳에서 만듭니다.
 // type: ingredient(성분 비교) | ask(같은 질문 추천) | brand(동일 브랜드) | feature(특징 참고) | none(못 찾음)
 export function compare(t, k) {
@@ -36,6 +39,7 @@ export function compare(t, k) {
   const grp = !d ? "none" : !co && st === "yes" ? "ingredient" : type === "ask" ? "ask" : "ref";
   const gap = d && t.price && d.price ? t.price - d.price : null;
   // 용량 단위가 같을 때만 1ml(1매) 값을 비교합니다.
-  const per = d && t.price && t.ml && d.ml ? [t.price / t.ml, d.price / d.ml] : null;
-  return { t, k, st, type, d, j, f, gap, per, grp, met: grp === "ingredient" };
+  const A = d && amount(t), B = d && amount(d), small = A && B && Math.min(A.n, B.n) < 1 ? 0.1 : 1;
+  const per = A && B && A.u === B.u && t.price && d.price ? [(t.price / A.n) * small, (d.price / B.n) * small] : null, pu = per ? `${small}${A.u}` : "";
+  return { t, k, st, type, d, j, f, gap, per, pu, grp, met: grp === "ingredient" };
 }

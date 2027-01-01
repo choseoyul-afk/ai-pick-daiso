@@ -86,6 +86,16 @@ test("AI가 말하지 않은 제품은 성분이 확인됐고 답변에 0번 나
   for (const x of m) for (const c of x) { assert.equal(c.grp, "ingredient"); assert.equal(F.said[c.d.name], 0); } assert.deepEqual(new Set(every.filter((c) => c.grp === "ingredient").map((c) => c.d.name)), new Set(Object.keys(F.said)));
   for (const t of Object.values(F.talk)) assert.ok(t.ing <= t.n && t.price <= t.n);
 });
+test("59개 제품은 네 묶음에 한 번씩만 들어간다", async () => {
+  const { tally } = await import("../src/render.mjs"), n = tally(every); assert.equal(new Set(every.map((c) => c.t.id)).size, 59);
+  assert.deepEqual([n.ingredient, n.ask, n.ref, n.none], [15, 17, 8, 19]); assert.equal(n.ingredient + n.ask + n.ref + n.none, 59); assert.deepEqual([n.brand, n.feature, n.dose], [3, 3, 2]);
+});
+test("다이소가 나온 답변은 겹치지 않게 세고, 브랜드만 같은 것은 제품으로 세지 않는다", async () => {
+  const { daisoBy } = await import("../src/found.mjs"), { agreeAll } = await import("../src/render.mjs"), F = J("findings"), A = J("daiso-answers").answers, id = (x) => x.ai + x.slug + x.week, L = daisoBy(ins, F);
+  assert.equal(new Set([...A, ...F.silent].map(id)).size, A.length + F.silent.length); assert.equal(L.reduce((n, x) => n + x.n, 0), A.length + F.silent.length);
+  assert.ok(A.every((x) => ["제품", "브랜드나 라인", "제품 이름 없음"].includes(x.scope))); assert.deepEqual(agreeAll(ins), { product: 5, brand: 1 });
+});
+test("색조도 단위가 같을 때만 같은 양의 값을 견준다", () => { const g = (id) => every.find((c) => c.t.id === id); assert.deepEqual(g("innisfree-brow").per.map(Math.round), [1833, 5000]); assert.equal(g("innisfree-brow").pu, "0.1g"); assert.deepEqual(g("blackcushion").per.map(Math.round), [2467, 333]); assert.equal(g("colorgram").per, null); });
 test("추천과 언급 분류가 AI별, 질문별 집계와 같다", () => {
   const A = J("daiso-answers").answers; assert.equal(A.length, Object.values(ins.daiso.byAi).reduce((a, b) => a + b, 0));
   for (const q of ins.daiso.questions) for (const [ai, n] of Object.entries(q.ais)) assert.equal(A.filter((x) => x.ai === ai && x.slug === q.slug).length, n, `${ai} ${q.slug}`);
