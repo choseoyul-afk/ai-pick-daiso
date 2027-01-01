@@ -19,10 +19,11 @@
     sel.addEventListener("change", apply); if (input) input.addEventListener("input", apply);
     root.querySelector("[data-reset]").addEventListener("click", () => { f = "all"; sel.value = "rank"; if (input) input.value = ""; apply(); });
     apply();
-    return { root, input, set: (q) => { if (input) { input.value = q; f = "all"; apply(); } } };
+    return { root, input, pick: (g) => { f = g; if (input) input.value = ""; apply(); }, set: (q) => { if (input) { input.value = q; f = "all"; apply(); } } };
   });
   const main = lists.find((l) => l.input), q = new URLSearchParams(location.search).get("q");
-  if (main && q) main.set(q);
+  if (main && q) main.set(q); const tf = new URLSearchParams(location.search).get("f"); if (main && /^(ingredient|ask|ref)$/.test(tf)) main.pick(tf);
+  $$("[data-tf]").forEach((a) => { if (window.__go) a.addEventListener("click", () => main.pick(a.dataset.tf)); else a.href += "?f=" + a.dataset.tf; });
 
   $$("[data-k]").forEach((b) => b.addEventListener("click", () => main.set(b.dataset.k)));
 

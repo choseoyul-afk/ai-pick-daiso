@@ -59,6 +59,7 @@ test("짝을 못 찾은 제품은 접어 두고, 화면에 충족이나 퍼센�
   const { category, detail } = await import("../src/render.mjs"); const U = (p) => `/${p}`;
   for (const k of kinds) { const h = category(k, kinds, ins, U), miss = h.split('class="nofind"')[1] || ""; assert.equal((miss.match(/card miss/g) || []).length, every.filter((c) => c.k === k && !c.d).length); for (const t of k.top) assert.doesNotMatch(detail(t, k, ins, U) + h, /기준 충족|\d%<|undefined|NaN/, t.id); }
 });
+test("첫 화면의 대표 비교는 성분이 모두 맞고 1ml 값도 다이소가 싸다", async () => { const { lead } = await import("../src/render.mjs"), c = lead(every); assert.equal(c.grp, "ingredient"); assert.equal(c.j.best.same.length, c.j.real.length); assert.ok(c.gap > 0 && c.per[0] > c.per[1]); });
 test("짝을 찾은 다이소 제품은 모두 다이소몰로 이어진다", async () => { const { buy } = await import("../src/buy.mjs"); for (const c of every) if (c.d) assert.match(buy(c.d)?.url || "", /^https:\/\/www\.daisomall\.co\.kr\//, c.d.name); });
 test("화면마다 GenRank 순위와 질문으로 가는 링크가 있다", async () => {
   const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, F = J("findings"), DA = J("daiso-answers"), h = home(kinds, ins, U, J("voices"), J("latest"), F), ai = insights(kinds, ins, U, J("voices"), F, DA);
