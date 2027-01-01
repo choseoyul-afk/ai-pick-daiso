@@ -128,5 +128,5 @@ header{position:sticky;top:0;z-index:6;background:var(--page);box-shadow:0 0 0 1
 /* 제목은 두 크기만 씁니다: 큰 구역 제목과 그 아래 한 문장. */
 section>h2,.fd h2,.fd+section h2,.aih h2,.same h2,#taste h2,#survive h2,#illusion h2,#miss h2,.raw h2,.pick h2{font-size:clamp(21px,5.6vw,24px);line-height:1.35;letter-spacing:-.03em}.step>h2{font-size:20px}.rawd>section h2,.rawd .same h2{font-size:19px}.fdg{font-size:17px}
 .tmap{max-width:430px}
-.mean{margin-top:16px;padding:17px 16px 16px;border-radius:16px;background:var(--bg)}.mean .ty{display:inline-block}.mean h2{margin-top:10px;font-size:20px}.mean p{margin-top:6px}.mean .lim{margin-top:8px;font-size:15px}
-.mean h2{margin-top:0}@media(min-width:720px){.find{max-width:none}}
+.mean{flex:0 0 100%;padding:14px 16px;border-radius:14px;background:var(--bg)}.mean p{line-height:1.55}.mean .lim{margin-top:5px}@media(min-width:720px){.mean{order:3}}
+@media(min-width:720px){.find{max-width:none}}

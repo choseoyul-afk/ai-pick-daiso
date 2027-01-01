@@ -217,17 +217,17 @@ export function missedPage(kinds, ins, U, F) {
 export const saved = (U) => `<section class="page">${crumbs(U, [["처음", ""], ["찜"]])}<h1>찜한 제품</h1><p class="sub">로그인 없이 지금 쓰는 브라우저에만 저장돼요. 방문 기록을 지우면 함께 사라질 수 있어요.</p><p class="cnt" data-sv-msg role="status">찜한 제품을 불러오는 중이에요…</p><ul class="svs" data-sv></ul><a class="btn wide" href="${U("all")}">다른 제품 둘러보기</a></section>`;
 
 const SORT = `<label class="sort">정렬<select><option value="rank">AI 추천 순위순</option><option value="price">AI 추천템 가격 낮은 순</option><option value="gap">가격 차이 큰 순</option><option value="agree">AI 의견이 모인 순</option></select></label>`;
-// 비교 유형을 고르면 목록 맨 위에서 그 뜻을 먼저 알려 줍니다.
+// 비교 유형을 고르면 버튼 바로 아래에서 그 뜻을 알려 줍니다.
 const MEANING = {
-  ingredient: ["성분 확인이 뭐예요?", "AI가 추천하면서 말한 성분이 <b>다이소 제품 성분표에도 있는</b> 제품이에요. 2개 이상, 절반 이상 겹친 것만 모았어요.", "성분의 양과 효과까지 같다는 뜻은 아니에요."],
-  ask: ["AI 답변에서 발견이 뭐예요?", "AI에게 같은 질문을 했을 때 <b>다이소 제품도 함께 추천받은</b> 경우예요. 답변에 2번 이상 나온 것만 모았어요. 색과 사용감이 중요한 메이크업에 써요.", "두 제품이 비슷한지는 확인하지 못했어요."],
-  ref: ["참고만이 뭐예요?", "딱 맞다고 하기에는 <b>근거가 약한</b> 제품이에요. 같은 회사가 만들었거나, AI가 말한 특징이 비슷하거나, 성분은 같지만 양을 알 수 없는 경우예요.", "이 제품으로 바꿔도 된다는 뜻은 아니에요."],
+  ingredient: ["AI가 추천하면서 말한 성분이 <b>다이소 제품 성분표에도 있는</b> 제품이에요. 2개 이상, 절반 이상 겹친 것만 모았어요.", "성분의 양과 효과까지 같다는 뜻은 아니에요."],
+  ask: ["AI에게 같은 질문을 했을 때 <b>다이소 제품도 함께 추천받은</b> 경우예요. 답변에 2번 이상 나온 것만 모았어요. 색과 사용감이 중요한 메이크업에 써요.", "두 제품이 비슷한지는 확인하지 못했어요."],
+  ref: ["딱 맞다고 하기에는 <b>근거가 약한</b> 제품이에요. 같은 회사가 만들었거나, AI가 말한 특징이 비슷하거나, 성분은 같지만 양을 알 수 없는 경우예요.", "이 제품으로 바꿔도 된다는 뜻은 아니에요."],
 };
-const meaning = (gs) => gs.map((g) => `<div class="mean" data-mean="${g}" role="status" hidden><h2>${MEANING[g][0]}</h2><p>${MEANING[g][1]}</p><p class="lim">${MEANING[g][2]}</p></div>`).join("");
+const meaning = (gs) => gs.map((g) => `<div class="mean" data-mean="${g}" role="status" hidden><p>${MEANING[g][0]}</p><p class="lim">${MEANING[g][1]}</p></div>`).join("");
 // 짝을 찾은 제품만 카드로 보여주고, 못 찾은 제품은 접어 둡니다. 해당 제품이 없는 필터는 만들지 않습니다.
 function listing(list, U, withCat, ins, tools = "") {
   const yes = list.filter((c) => c.d), miss = list.filter((c) => !c.d), n = tally(list), gs = ["ingredient", "ask", "ref"].filter((g) => n[g]), chip = (v, name, x) => `<button type="button" data-f="${v}" aria-pressed="${v === "all"}">${name} <span>${x}</span></button>`;
-  return `<div data-list>${meaning(gs)}${tools}<div class="tools">${gs.length > 1 ? `<div class="chips" role="group" aria-label="이어 준 근거로 거르기">${chip("all", "전체", yes.length)}${gs.map((g) => chip(g, GROUP[g], n[g])).join("")}</div>` : ""}${SORT}</div>
+  return `<div data-list>${tools}<div class="tools">${gs.length > 1 ? `<div class="chips" role="group" aria-label="이어 준 근거로 거르기">${chip("all", "전체", yes.length)}${gs.map((g) => chip(g, GROUP[g], n[g])).join("")}</div>${meaning(gs)}` : ""}${SORT}</div>
 <p class="cnt" aria-live="polite">${yes.length}개</p><ul class="cards">${yes.map((c) => card(c, U, withCat, ins)).join("")}</ul>
 ${miss.length ? `<details class="nofind"><summary>짝을 못 찾은 제품 <span>${miss.length}</span>개</summary><ul class="cards">${miss.map((c) => card(c, U, withCat, ins)).join("")}</ul></details>` : ""}
 <div class="empty" hidden><b>맞는 제품이 없어요</b><p>지금은 GenRank 순위에 오른 제품만 비교하고 있어요. 다른 이름으로 찾거나 조건을 풀어 보세요.</p><button type="button" class="btn" data-reset>조건 지우기</button></div></div>`;
