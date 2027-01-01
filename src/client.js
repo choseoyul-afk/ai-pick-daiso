@@ -29,6 +29,8 @@
 
   // 첫 화면: 질문을 고르면 그 질문에 AI마다 뭐라고 답했는지 바꿔 보여줍니다.
   $$("[data-qt]").forEach((b) => b.addEventListener("click", () => { const box = b.closest("section"); $$("[data-qt]", box).forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("[data-pn]", box).forEach((p) => { p.hidden = p.dataset.pn !== b.dataset.qt; }); }));
+  // 분석실: 지금 보고 있는 부분의 탭을 칠합니다.
+  const jump = $$(".jump a"); if (jump.length) { const mark = () => { const on = jump.filter((a) => document.getElementById(a.dataset.at).getBoundingClientRect().top < 180).at(-1); jump.forEach((a) => { if (a === on) { if (!a.hasAttribute("aria-current")) { a.setAttribute("aria-current", "true"); const n = a.parentNode; n.scrollLeft = a.offsetLeft - n.offsetLeft - 18; } } else a.removeAttribute("aria-current"); }); }; addEventListener("scroll", mark, { passive: true }); mark(); }
   // 분석실의 네 부분으로 바로 가기
   $$("[data-at]").forEach((a) => { const go = () => document.getElementById(a.dataset.at)?.scrollIntoView(); if (window.__go) a.addEventListener("click", () => setTimeout(go, 80)); else a.href += "#" + a.dataset.at; });
 
