@@ -130,13 +130,16 @@ function same(kinds, ins, voices, U, F) {
 export const movers = (kinds, now) => all(kinds).filter((c) => !c.t.rankLabel && now.ranks[c.t.id]?.prev).map((c) => { const { rank, prev } = now.ranks[c.t.id]; return { c, rank, prev, up: prev - rank }; }).filter((x) => x.up && x.c.d).sort((a, b) => Math.abs(b.up) - Math.abs(a.up) || a.rank - b.rank);
 
 // 화장품 뒷면 성분표 모양. AI가 말한 성분이 있으면 형광펜, 없으면 줄을 긋습니다. 있는 것과 없는 것이 함께 나오는 제품을 예로 씁니다.
+const labelOf = (v) => v.rows.filter((y) => y.no.length && y.ok.length && !y.t.partial).sort((a, b) => b.ok.length + b.no.length - a.ok.length - a.no.length)[0];
 function label(v, U) {
-  const x = v.rows.filter((y) => y.no.length && y.ok.length && !y.t.partial).sort((a, b) => b.ok.length + b.no.length - a.ok.length - a.no.length)[0], { t, k } = x, hit = (i) => x.ok.some((y) => new RegExp(k.match[y]).test(i));
+  const x = labelOf(v), { t, k } = x, hit = (i) => x.ok.some((y) => new RegExp(k.match[y]).test(i));
   // 길어서 앞의 몇 개와 칠한 성분 둘레만 보여주고, 줄인 개수를 적습니다.
   const keep = t.ingredients.map((_, i) => i < 5 || [-1, 0, 1].some((n) => t.ingredients[i + n] && hit(t.ingredients[i + n]))), show = [];
   t.ingredients.forEach((y, i) => { if (keep[i]) show.push(y); else if (typeof show.at(-1) === "number") show[show.length - 1]++; else show.push(1); });
   return `<div class="lab"><div class="lh"><b>전성분</b><a href="${U(t.id)}">${esc(t.name)}</a></div><p class="ltx">${show.map((i) => (typeof i === "number" ? `<span>… ${i}개 줄임 …</span>` : hit(i) ? `<mark>${esc(i)}</mark>` : esc(i))).join(", ").replace(/, (<span>.*?<\/span>), /g, " $1 ").replace(/, (<span>[^<]*<\/span>)$/, " $1")}</p><p class="lx"><span>AI는 말했지만 여기 없는 성분</span> ${x.no.map((y) => `<s>${esc(y)}</s>`).join(" ")}</p><dl><div><dt>AI가 말한 성분</dt><dd>${v.all}</dd></div><div><dt>성분표에 있음</dt><dd class="g">${v.ok}</dd></div><div><dt>찾지 못함</dt><dd class="c">${v.no}</dd></div></dl><p class="lf"><mark>칠한 곳</mark>은 AI가 말한 성분이에요. 숫자는 제품 ${v.rows.length}개를 합한 거예요.</p></div>`;
 }
+// 위 성분표에서 줄을 그은 성분을 AI가 말한 답변
+const checkSrc = (kinds) => { const x = labelOf(verify(kinds)), [, q, w] = WHO[`${x.t.id} ${x.no[0]}`]; return `<p class="src">GenRank ${grQ(q, "답변 원문")} <span>(${md(w)} 주)</span></p>`; };
 // 비율 막대 두 줄: 다이소 제품과 다른 제품을 같은 기준으로 견줍니다.
 const pct = (a, n) => Math.round((a / n) * 100);
 const line = (name, a, n, cls) => `<div class="ln"><p><span>${name}</span><em><b>${pct(a, n)}%</b> ${n.toLocaleString("ko-KR")}개 중 ${a.toLocaleString("ko-KR")}개</em></p><i><b${cls} style="width:${pct(a, n)}%"></b></i></div>`;
@@ -173,7 +176,7 @@ function weekly(kinds, ins, now, U, F) {
   const mv = movers(kinds, now), R = all(kinds).filter((c) => !c.t.rankLabel && now.ranks[c.t.id]?.prev).map((c) => ({ c, ...now.ranks[c.t.id] })), up = R.filter((x) => x.rank < x.prev).length, dn = R.filter((x) => x.rank > x.prev).length;
   const rest = R.filter((x) => x.rank !== x.prev && !mv.slice(0, 3).some((y) => y.c === x.c)).map((x) => ({ ...x, up: x.prev - x.rank })).sort((a, b) => Math.abs(b.up) - Math.abs(a.up)), cur = now.week === ins.weeks.at(-1) ? ins.weeks.slice(-2) : null;
   const row = (x) => { const w = cur && ins.kinds[x.c.k.key].products[x.c.t.id].weeks, fresh = x.prev > 10 && x.rank <= 10; return `<li><a href="${U(x.c.t.id)}"><span><b>${esc(x.c.t.name)}</b><small>${esc(x.c.k.tab)}${fresh ? ", <strong>새로 10위 안</strong>" : ""}${w ? `, 나온 답변 ${w[cur[0]] || 0}개 → ${w[cur[1]] || 0}개` : ""}</small></span><em class="${x.up > 0 ? "up" : "dn"}">${x.prev}위 → ${x.rank}위<span class="sr"> ${x.up > 0 ? "오름" : "내림"}</span></em></a></li>`; };
-  return `<section><h2>이번 주 달라진 AI 추천</h2><p class="sub">${md(now.week)} 주까지 반영했어요. 새 순위가 나오면 매주 바뀌어요.</p><p class="tot"><span>오름 <b>${up}</b></span><span>내림 <b>${dn}</b></span><span>그대로 <b>${R.length - up - dn}</b></span></p>${mv.length ? `<ul class="mvs">${mv.slice(0, 3).map(row).join("")}</ul>` : `<p>지난주와 순위가 같아요.</p>`}${rest.length ? `<details class="how"><summary>나머지 ${rest.length}개 보기</summary><ul class="mvs">${rest.map(row).join("")}</ul></details>` : ""}${now.fresh ? `<p class="lim">새로 10위 안에 들어왔지만 아직 다이소와 비교하지 않은 제품이 ${now.fresh}개 있어요.</p>` : ""}<p class="src">GenRank 순위: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(now.prev)} 주, ${md(now.week)} 주)</span></p></section>`;
+  return `<section><h2>이번 주 달라진 AI 추천</h2><p class="sub">${md(now.week)} 주까지 반영했어요. 새 순위가 나오면 매주 바뀌어요.</p><p class="tot"><span>오름 <b>${up}</b></span><span>내림 <b>${dn}</b></span><span>그대로 <b>${R.length - up - dn}</b></span></p>${mv.length ? `<ul class="mvs">${mv.slice(0, 3).map(row).join("")}</ul>` : `<p>지난주와 순위가 같아요.</p>`}${rest.length ? `<details class="how"><summary>나머지 ${rest.length}개 보기</summary><ul class="mvs">${rest.map(row).join("")}</ul></details>` : ""}${now.fresh ? `<p class="lim">새로 10위 안에 들어왔지만 아직 다이소와 비교하지 않은 제품이 ${now.fresh}개 있어요.</p>` : ""}<p class="src">GenRank ${[...new Set(mv.slice(0, 3).map((x) => x.c.k))].map((k) => grCat(k, `${esc(k.tab)} 순위`)).join(", ") || ext(GR, "순위")} <span>(${md(now.week)} 주)</span></p></section>`;
 }
 // 첫 화면 맨 위의 대표 비교: 성분이 모두 맞는 제품 중 AI 추천 순위가 가장 높고, 겹친 성분이 가장 많은 것을 고릅니다.
 export const lead = (list) => list.filter((c) => c.grp === "ingredient" && c.j.best.same.length === c.j.real.length && c.gap > 0 && c.per?.[0] > c.per?.[1]).sort((a, b) => a.t.rank - b.t.rank || b.j.real.length - a.j.real.length)[0];
@@ -189,7 +192,7 @@ ${types(n, U)}
 ${aiHome(kinds, ins, U, F, DA, T)}
 ${weekly(kinds, ins, now, U, F)}
 <section class="fd"><h2>AI가 말한 성분 ${v.all}개 중<br>${v.ok}개는 진짜 들어 있었어요</h2><div class="lw">${label(v, U)}<a class="btn lt" href="${U("check")}">찾지 못한 성분 ${v.no}개 보기</a></div>
-${skinSrc(kinds, ins)}</section>
+${checkSrc(kinds)}</section>
 <section class="pick"><h2>스킨케어 <small>같은 성분 찾기</small></h2><ul class="big3">${kinds.filter((k) => k.mode !== "company").map((k) => { const m = tally(k.top.map((t) => compare(t, k))); return `<li><a href="${U(k.key)}">${swatch(k.key)}<span><b>${esc(k.tab)}</b><small>${m.total}개 중 <em>${m.ingredient}개</em>는 다이소에도 같은 성분</small></span>${GO}</a></li>`; }).join("")}</ul>
 <h2>메이크업 <small>AI가 추천한 다이소 제품</small></h2><ul class="sm3">${kinds.filter((k) => k.mode === "company").map((k) => `<li><a href="${U(k.key)}">${swatch(k.key)}<b>${esc(k.tab)}</b><small>${k.top.length}개</small></a></li>`).join("")}</ul><p class="src">GenRank 순위: ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} <span>(${md(kinds[0].week)} 주)</span></p></section>`;
 }
@@ -301,8 +304,8 @@ function diet(kinds, ins, DA, F) {
 }
 // 취향 지도: 가로는 가격을 말한 답변, 세로는 후기나 순위를 말한 답변의 비율입니다.
 function tasteMap(T) {
-  const X = (v) => 34 + v * 2.86, Y = (v) => 228 - v * 2.1, at = { "네이버 AI 브리핑": [0, 20, "middle"], ChatGPT: [0, -12, "middle"], Gemini: [11, 5, "start"], "네이버 AI탭": [6, 19, "start"], Claude: [-11, 5, "end"], "구글 AI 개요": [-11, 5, "end"] };
-  return `<svg class="tmap" viewBox="0 0 330 262" role="img" aria-label="AI 6곳이 가격과 후기를 말한 비율을 그린 지도. 숫자는 아래 막대에 있어요."><path d="M34 18V228H322" /><path class="gr" d="M34 123H322M177 18V228" />${T.map((t) => { const p = pc(t.price, t.answers), v = pc(t.review, t.answers), [dx, dy, an] = at[t.ai]; return `<g${p > 60 && v > 60 ? ' class="on"' : ""}><circle cx="${X(p)}" cy="${Y(v)}" r="6.5"/><text x="${X(p) + dx}" y="${Y(v) + dy}" text-anchor="${an}">${esc(t.ai)}</text></g>`; }).join("")}<text class="ax" x="322" y="247" text-anchor="end">가격을 많이 말함 →</text><text class="ax" x="34" y="11">↑ 후기나 순위를 많이 말함</text></svg>`;
+  const X = (v) => 34 + v * 2.86, Y = (v) => 168 - v * 1.48, at = { "네이버 AI 브리핑": [0, 20, "middle"], ChatGPT: [0, -12, "middle"], Gemini: [11, 5, "start"], "네이버 AI탭": [6, 19, "start"], Claude: [-11, 5, "end"], "구글 AI 개요": [-11, 5, "end"] };
+  return `<svg class="tmap" viewBox="0 0 330 212" role="img" aria-label="AI 6곳이 가격과 후기를 말한 비율을 그린 지도. 숫자는 아래 막대에 있어요."><path d="M34 18V190H322" /><path class="gr" d="M34 94H322M177 18V190" />${T.map((t) => { const p = pc(t.price, t.answers), v = pc(t.review, t.answers), [dx, dy, an] = at[t.ai]; return `<g${p > 60 && v > 60 ? ' class="on"' : ""}><circle cx="${X(p)}" cy="${Y(v)}" r="6.5"/><text x="${X(p) + dx}" y="${Y(v) + dy}" text-anchor="${an}">${esc(t.ai)}</text></g>`; }).join("")}<text class="ax" x="322" y="207" text-anchor="end">가격을 많이 말함 →</text><text class="ax" x="34" y="11">↑ 후기나 순위를 많이 말함</text></svg>`;
 }
 function taste(kinds, T, f) {
   const M = [["후기·순위", (t) => pc(t.review, t.answers), "%", "후기, 리뷰, 랭킹, 평점이라는 말이 나온 답변의 비율"], ["가격", (t) => pc(t.price, t.answers), "%", "가격이나 가성비를 말한 답변의 비율"], ["제품 수", (t) => t.named / t.answers, "개", "답변 하나에 말한 제품 수의 평균"], ["혼자만 말함", (t) => pc(t.only, t.products), "%", "말한 제품 중 다른 AI 5곳은 말하지 않은 제품의 비율. GenRank가 정리한 제품 이름으로 셌어요"]];
