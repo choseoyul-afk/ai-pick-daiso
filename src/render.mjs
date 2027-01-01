@@ -1,6 +1,6 @@
 import { compare, names } from "./compare.mjs";
 import { swatch } from "./swatch.mjs";
-import { buy, STOCK } from "./buy.mjs";
+import { buy, code, STOCK } from "./buy.mjs";
 import { illusion, survive } from "./lab.mjs";
 import { daisoBy, missed, reach, verify, WHO } from "./found.mjs";
 
@@ -30,7 +30,7 @@ const HEART = '<svg class="ht" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 let NOW = null;
 export const useRanks = (now) => { NOW = now; };
 const save = (t, k, text = "") => `<button type="button" class="hrt" data-save="${t.id}" data-r="${NOW?.ranks[t.id]?.rank ?? t.rank}" data-w="${NOW?.week ?? k.week}" data-n="${esc(t.name)}" aria-pressed="false" aria-label="${esc(t.name)} 찜하기">${HEART}${text}</button>`;
-const memo = (c) => `<button type="button" class="memo" data-n="${esc(c.d.name)}" data-p="${c.d.price ? won(c.d.price) : ""}" data-s="${esc(size(c.d))}" data-t="${esc(c.d.type || c.t.type || c.k.noun)}">매장 메모<span class="sr"> ${esc(c.d.name)}</span></button>`;
+const memo = (c, x = code(c.d)) => `<button type="button" class="memo" data-n="${esc(c.d.name)}" data-p="${c.d.price ? won(c.d.price) : ""}" data-s="${esc(size(c.d))}" data-t="${esc(c.d.type || c.t.type || c.k.noun)}"${x ? ` data-c="${x.no}"${x.color === undefined ? "" : ` data-w="${esc(x.color)}"`}` : ""}>매장 메모<span class="sr"> ${esc(c.d.name)}</span></button>`;
 // 결과를 본 뒤 바로 할 일: 다이소몰에서 보기, 찜하기
 function act(c) {
   const { d, t, k } = c, b = buy(d);
@@ -63,9 +63,7 @@ const dots = (n, of) => `<span class="dots" aria-hidden="true">${Array.from({ le
 const badge = (c) => `<span class="ty ty-${c.grp}">${c.grp === "ref" ? LABEL[c.type] : GROUP[c.grp]}</span>`;
 const byAi = (d, ins) => ins.ais.filter((a) => d.byAi[a]).sort((x, y) => d.byAi[y] - d.byAi[x]);
 function score(c) {
-  if (c.type === "ask") return `<b>답변 ${c.d.of}개 중 ${c.d.answers}개에 나옴</b>`;
-  if (c.type === "brand") return "<b>회사와 종류만 같음</b>";
-  if (c.type === "feature") return `<b>특징 ${count(c.f.all.length, c.f.ok.length)} 같음</b>`;
+  if (c.type !== "ingredient") return ""; // 성분 비교가 아니면 아래 한 문장으로 이유를 씁니다.
   return `<b${c.met ? ' class="good"' : ""}>AI가 말한 성분 ${count(c.j.real.length, c.j.best.same.length)} 있음</b>`;
 }
 const gapText = (c) => (c.gap === null ? '<span class="unk">가격 차이 계산 불가</span>' : c.gap > 0 ? `<b>${won(c.gap)}</b> 차이` : "가격 차이 없음");
@@ -73,9 +71,11 @@ const gapText = (c) => (c.gap === null ? '<span class="unk">가격 차이 계산
 // 목록에서는 문장 대신 짧은 태그로 보여줍니다. 초록은 성분표에서 확인한 성분입니다.
 function tags(c, ins) {
   const T = (ok, x) => `<li${ok ? ' class="y"' : ""}>${esc(x)}</li>`;
-  if (c.type === "ask") return `<p class="why">“${esc(qs(c))}” 질문에 추천</p>`;
+  // 성분으로 비교하지 않은 제품은 왜 나왔는지 쉬운 문장으로 알려 줍니다.
+  if (c.type === "ask") return `<p class="why">“${esc(qs(c))}” 질문에 <b>AI가 ${c.d.answers}번 추천</b>했어요</p>`;
+  if (c.type === "brand") return `<p class="why"><b>${esc(josa(c.t.company, "이", "가"))} 다이소에 낸</b> ${c.t.type === "립" ? "립 제품이에요" : josa(esc(c.t.type), "이에요", "예요")}</p>`;
+  if (c.type === "feature") return `<p class="why"><b>${esc(josa(c.f.ok.map((x) => x.name).join(", "), "을", "를"))}</b> 다이소 제품도 내세워요</p>`;
   if (c.type === "ingredient") return `<ul class="tg">${c.j.real.map((x) => T(c.j.best.same.includes(x), c.j.best.same.includes(x) ? x : `${x} 없음`)).join("")}</ul>`;
-  return `<ul class="tg">${c.type === "brand" ? T(0, "같은 회사") : c.f.ok.map((x) => T(0, x.name)).join("")}</ul>`;
 }
 const attrs = (c, ins) => { const { t, k, d } = c, ag = agree(t.id, ins)[0], q = [t.name, t.genrankName, t.brand, t.company, d && d.name, t.type, k.noun, ...(t.reasons || []), ...(t.features || []).map((x) => x.name)].filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, ""); return `data-q="${esc(q)}" data-rank="${t.rank}" data-price="${t.price || ""}" data-gap="${c.gap ?? ""}" data-agree="${ag ? ag.n : 0}" data-type="${c.grp}" data-kind="${k.key}"`; };
 export function card(c, U, cat, ins) {
@@ -86,7 +86,7 @@ export function card(c, U, cat, ins) {
 ${ag ? `<p class="ag">${dots(ag.n, ag.of)}<span>AI ${ag.of}곳 중 <b>${ag.n}곳</b>이 추천</span></p>` : `<p class="ag">이번 주 답변에는 나오지 않았어요</p>`}
 <dl class="two"><div><dt>AI 추천템</dt><dd><span class="nm">${esc(t.name)}</span><span class="pr">${price(t)}</span></dd></div>
 <div class="ds"><dt>다이소</dt><dd><span class="nm">${esc(d.name)}</span><span class="pr">${price(d)}</span></dd></div></dl>
-<div class="ft"><span class="gp">${gapText(c)}${c.per && c.per[0] < c.per[1] ? `<small>${c.pu}로 따지면 더 싸지 않아요</small>` : ""}</span><span class="sc">${score(c)}</span></div>
+<div class="ft"><span class="gp">${gapText(c)}${c.per && c.per[0] < c.per[1] ? `<small>${c.pu}로 따지면 더 싸지 않아요</small>` : ""}</span>${score(c) && `<span class="sc">${score(c)}</span>`}</div>
 ${tags(c, ins)}
 ${act(c)}
 <div class="lk"><a class="more" href="${U(t.id)}">비교 근거 보기<span class="sr"> ${esc(t.name)}</span></a>${memo(c)}</div>
@@ -368,5 +368,5 @@ export function page({ title, desc, body, week, latest = week, checked, now, U, 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>${css}</style>${ld}</head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header><a class="logo" href="${U("")}">${TITLE}</a><nav aria-label="주요 화면"><a href="${U("all")}"${now === "all" ? ' aria-current="page"' : ""}>전체 비교</a><a href="${U("ai")}"${now === "ai" ? ' aria-current="page"' : ""}>AI 분석</a><a href="${U("saved")}"${now === "saved" ? ' aria-current="page"' : ""}>찜<span class="svn"></span></a></nav></header>
 <main id="main">${body}</main><footer class="site"><b>출처: ${ext(GR, "GenRank.com")}</b><p class="old" data-week="${latest}" hidden></p><p>${latest === week ? `순위 기준 주: ${date(week)}.` : `비교에 쓴 순위: ${date(week)} 주. 지난주와 달라진 순위: ${date(latest)} 주.`} 가격 확인일: ${date(checked)}. 가격은 행사나 리뉴얼로 달라질 수 있어요. 가격과 전성분은 GenRank가 아닌 곳에서 따로 모았어요.</p></footer><p class="off-line" role="status" hidden>인터넷이 끊겼어요. 지금 화면은 볼 수 있지만, 다른 화면과 바깥 링크는 연결된 뒤에 열려요.</p><noscript><p class="off-line">검색, 거르기, 매장 메모는 자바스크립트를 켜야 쓸 수 있어요. 비교 결과는 그대로 볼 수 있어요.</p></noscript>
-<p class="toast" role="status" hidden></p><dialog class="note" aria-labelledby="note-t"><h2 id="note-t">매장 직원에게 보여주세요</h2><div class="paper"><p class="nt"></p><b class="nn"></b><p class="np"></p></div><div class="act"><button type="button" class="buy" data-copy>메모 복사</button><button type="button" class="memo-x" data-close>닫기</button></div><p class="msg" role="status"></p><p class="src">${ext(STOCK, "다이소몰에서 매장 재고 찾기")}</p></dialog><script>${js}</script></body></html>`;
+<p class="toast" role="status" hidden></p><dialog class="note" aria-labelledby="note-t"><h2 id="note-t">매장 직원에게 보여주세요</h2><div class="paper"><p class="nt"></p><b class="nn"></b><p class="np"></p><p class="nc"></p></div><p class="sub nw"></p><div class="act"><button type="button" class="buy" data-copy>메모 복사</button><button type="button" class="memo-x" data-close>닫기</button></div><p class="msg" role="status"></p><p class="src">${ext(STOCK, "다이소몰에서 매장 재고 찾기")}</p></dialog><script>${js}</script></body></html>`;
 }

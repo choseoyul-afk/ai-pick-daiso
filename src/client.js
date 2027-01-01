@@ -96,13 +96,14 @@
     input.addEventListener("focus", load); input.addEventListener("input", show);
   });
 
-  // 매장 메모: 제품 이름과 가격을 크게 보여주고 복사합니다.
+  // 매장 메모: 제품 이름과 가격, 품번을 크게 보여주고 복사합니다.
   const note = document.querySelector(".note"), $ = (s) => note.querySelector(s); let memo = "";
   document.addEventListener("click", (e) => {
     const m = e.target.closest(".memo"); if (!m) return;
-    const { n, p, s, t } = m.dataset, line = [p, s].filter(Boolean).join(", ");
+    const { n, p, s, t, c, w } = m.dataset, line = [p, s].filter(Boolean).join(", "), no = c ? "품번 " + c : "", hue = w === undefined ? "" : (w ? "이 품번은 ‘" + w + "’ 색이에요. " : "") + "다른 색은 품번이 달라요.";
+    $(".nc").textContent = no; $(".nc").hidden = !no; $(".nw").textContent = hue; $(".nw").hidden = !hue;
     $(".nt").textContent = "찾는 제품 (" + t + ")"; $(".nn").textContent = n; $(".np").textContent = line; $(".msg").textContent = "";
-    memo = "다이소에서 찾을 제품\n" + n + (line ? "\n" + line : "") + "\n재고와 가격은 매장마다 다를 수 있어요."; note.showModal();
+    memo = "다이소에서 찾을 제품\n" + n + (line ? "\n" + line : "") + (no ? "\n" + no + (w ? " (" + w + ")" : "") : "") + "\n재고와 가격은 매장마다 다를 수 있어요."; note.showModal();
   });
   $("[data-close]").addEventListener("click", () => note.close()); note.addEventListener("click", (e) => { if (e.target === note) note.close(); });
   $("[data-copy]").addEventListener("click", async () => { try { await navigator.clipboard.writeText(memo); $(".msg").textContent = "복사했어요."; } catch { $(".msg").textContent = "복사하지 못했어요. 이 화면을 캡처해 두세요."; } });
