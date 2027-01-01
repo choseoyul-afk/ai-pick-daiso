@@ -116,16 +116,5 @@ footer.site{padding-block:26px 48px;border-top:1px solid var(--line);font-size:1
 .abr .k{background:#8a919c}.abr .g{background:var(--g)}.abr em{white-space:nowrap}.bt td{font-weight:400}.sv1+.sv1{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.sv1 h3{margin:0;font-size:15px}.pcn{display:flex;align-items:baseline;gap:8px}.pcn b{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.2}.pcn span{color:var(--soft)}.sv1 .abr li{grid-template-columns:52px minmax(0,1fr) 86px}.sv1 .lim{margin-top:6px}
 .ill li+li{margin-top:13px}.ill p{display:flex;align-items:baseline;gap:6px}.ill div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}.ill i{display:block;height:12px}.ill div i b{display:block;height:100%;border-radius:4px}.ill em{text-align:right;color:var(--soft)}.ill em b{color:var(--ink)}.k2,.lg .k2{background:#c3c8d0!important}.ill .r{background:var(--c)}.warn2{color:var(--c)}#illusion h3,#miss h3{margin-top:24px}#miss .btn{margin-top:12px}
 .rawd>summary{padding:15px 0;font-size:17px}.rawd>section{padding:4px 0 26px}.rawd>section h2{font-size:19px}.rawd p{font-size:inherit;padding-bottom:0}.rawd .lim,.rawd .src{font-size:14px}.raw>.sub{margin-bottom:10px}
-@media(min-width:900px){
-.hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr auto;gap:0 36px;padding-top:28px}.hero>*{grid-column:1}.hero>h1{grid-row:1}.hero>h1+p{grid-row:2}.hero>.find{grid-row:3}.hero>.sug{grid-row:4}.hero>.mine{grid-row:5;justify-self:start;align-self:start}.hero>.eg{grid-column:2;grid-row:1/6;margin:0;max-width:none;align-self:start}.hero>.src{grid-column:2;grid-row:6}
-.tys ul{display:grid;grid-template-columns:repeat(3,1fr);max-width:none}.tys li+li{border-top:0;border-left:1px solid var(--line)}.tys a{height:100%;align-content:start}
-.labs{display:grid;grid-template-columns:1fr 1fr;max-width:none}.labs li+li{border-top:0}.labs li:nth-child(even){border-left:1px solid var(--line)}.labs li:nth-child(n+3){border-top:1px solid var(--line)}.labs a{height:100%}
-.aih .box{max-width:none}.eachai{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.eachai li:nth-child(2){border-top:0}.eachai .ds{margin:0 0 6px}
-.fd{display:block}.fd .lw{margin-top:14px}.fd .lab{max-width:none}.fd .lw .btn{align-self:flex-start;padding-inline:28px}.fd .src{margin-top:10px}
-#taste{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}#taste>*{grid-column:1/-1}#taste>.fdg+.box{grid-column:1;grid-row:3/5}#taste>.qt{grid-column:2;grid-row:3;margin-top:14px}#taste>.qt+.box{grid-column:2;grid-row:4}#taste .box,#survive .box,#illusion .box,#miss .box{max-width:none}
-#survive .box{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.sv1+.sv1{margin:0;padding:0 0 0 36px;border-top:0;border-left:1px solid var(--line)}
-.ill{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 32px}.ill li+li{margin-top:0}
-#miss .btn,.raw+*{max-width:none}
-}
-@media(min-width:720px){.fd{display:block}.fd .lw{margin-top:14px}.hero>.eg,.hero .find,.tys ul,.labs,.aih .box,.page>.box{max-width:none}}
-@media(min-width:900px){.eachai .ds+li:not(.ds)+li{border-top:0}}
+/* 넓은 화면: 칸을 나누지 않고 한 줄 그대로 폭만 늘립니다. */
+@media(min-width:720px){header,main,footer.site{max-width:900px}.fd{display:block}.fd .lw{margin-top:14px}.hero>p,.hero .find,.hero>.eg,.sug,.tys ul,.labs,.box,.aih .box{max-width:none}}
