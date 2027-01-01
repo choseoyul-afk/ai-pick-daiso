@@ -18,7 +18,7 @@ const describe = (t, k) => { const c = compare(t, k); return `AI 추천 ${t.rank
 // 모든 화면을 한 목록으로 만들어 배포용과 미리보기에 같이 씁니다.
 const V = verify(kinds), M = missed(kinds, F).length;
 const pages = [
-  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u, voices, now, F), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
+  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u, voices, now, F, DA), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
   { p: "all", title: `비교한 화장품 ${total}개 전체 | ${TITLE}`, desc: `AI가 추천한 화장품 ${total}개를 성분표와 AI 답변으로 다이소 제품과 비교했어요. 가격 차이순으로 볼 수 있어요.`, body: (u) => everything(kinds, ins, u), ld: [crumb([["처음", ""], ["전체", "all"]])] },
   { p: "ai", title: `같은 질문, AI 6곳은 얼마나 다르게 추천할까? | ${TITLE}`, desc: `ChatGPT, Gemini, Claude 등 AI 6곳의 화장품 추천 답변 ${ins.answers}개를 비교했어요. 다이소 제품을 얼마나 말하는지, 같은 제품을 추천하는지 원문과 함께 볼 수 있어요. 출처 GenRank.com.`, body: (u) => insights(kinds, ins, u, voices, F, DA), ld: [crumb([["처음", ""], ["AI 추천 분석", "ai"]])] },
   { p: "check", title: `AI가 말한 성분, 진짜 들어 있을까? | ${TITLE}`, desc: `AI가 화장품을 추천하며 말한 성분 ${V.all}개 중 ${V.ok}개는 성분표에 있고 ${V.no}개는 찾지 못했어요. 제품마다 확인해 보세요.`, body: (u) => checkPage(kinds, ins, u), ld: [crumb([["처음", ""], ["성분 확인", "check"]])] },
@@ -30,12 +30,14 @@ const pages = [
 const common = { week, latest: now.week, checked, css, js };
 
 fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
-for (const x of pages) write(`dist${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
+for (const x of pages) write(`dist${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), og: fs.existsSync(new URL(`src/og/${x.p}.png`, root)) ? `/og/${x.p}.png` : "/og.png", ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
 write("dist/404.html", page({ ...common, title: `페이지를 찾지 못했어요 | ${TITLE}`, desc: "주소를 다시 확인해 주세요.", body: '<section class="page"><h1>페이지를 찾지 못했어요</h1><p>주소가 바뀌었거나 없는 제품이에요.</p><a class="btn wide" href="/">처음으로 가기</a></section>', U, base, path: "/404.html" }));
 write("dist/search.json", JSON.stringify(searchIndex(kinds, U, now)));
 write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter((x) => x.p !== "saved").map((x) => `<url><loc>${base}${U(x.p)}</loc><lastmod>${checked}</lastmod></url>`).join("")}</urlset>\n`);
 fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
+// 공유 그림: 화면마다 제품 이름과 가격이 든 그림을 씁니다(src/og/주소.png).
+if (fs.existsSync(new URL("src/og/", root))) fs.cpSync(new URL("src/og/", root), new URL("dist/og/", root), { recursive: true });
 
 const H = (p) => `#${p || "home"}`;
 write("preview/index.html", page({ ...common, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),

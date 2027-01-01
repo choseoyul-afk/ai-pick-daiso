@@ -13,6 +13,11 @@ export function verify(kinds) {
 }
 // AI마다 다이소가 나온 답변 수. word: "다이소"라고 말한 답변, silent: 그 말 없이 다이소에서 파는 제품 이름만 말한 답변. 서로 겹치지 않습니다.
 export const daisoBy = (ins, F, slug) => ins.ais.map((ai) => { const word = slug ? ins.daiso.questions.find((q) => q.slug === slug)?.ais[ai] || 0 : ins.daiso.byAi[ai], silent = F.silent.filter((x) => x.ai === ai && (!slug || x.slug === slug)).length; return { ai, word, silent, n: word + silent }; }).sort((a, b) => b.n - a.n);
+// 제품 이름까지 나온 다이소 추천만 모아, 질문마다 어느 AI가 말했는지 봅니다. 브랜드만 말했거나 파는 곳으로만 말한 답변은 뺍니다.
+export function reach(ins, F, DA) {
+  const hit = [...DA.answers.filter((x) => x.scope === "제품"), ...F.silent], slugs = [...new Set(hit.map((x) => x.slug))], by = Object.fromEntries(slugs.map((s) => [s, new Set(hit.filter((x) => x.slug === s).map((x) => x.ai))]));
+  return { slugs, by, of: slugs.length, only: slugs.filter((s) => by[s].size === 1), ais: ins.ais.map((ai) => ({ ai, n: slugs.filter((s) => by[s].has(ai)).length })).sort((a, b) => b.n - a.n) };
+}
 // 성분은 확인됐는데 AI 답변에 한 번도 나오지 않은 다이소 제품. 짝이 여러 개면 성분이 가장 많이 맞는 것을 대표로 씁니다.
 export function missed(kinds, found) {
   const by = {};
