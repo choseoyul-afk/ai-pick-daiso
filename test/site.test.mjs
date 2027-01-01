@@ -114,3 +114,39 @@ test("분석실 숫자는 데이터에서 나온다", async () => {
   assert.deepEqual([I.of, I.rows.length, I.less.length, I.more.length, I.flip.map((x) => x.c.t.id).sort().join()], [40, 37, 28, 6, "illiyoon,innisfree-brow"]); assert.deepEqual([S.skin.ok, S.skin.n, S.make.ok, S.make.n], [15, 29, 17, 30]);
   assert.equal(f.gap.k.key, "eye"); assert.deepEqual([f.gap.tag.toFixed(1), f.gap.real.toFixed(1)], ["4.2", "1.3"]); assert.equal(f.ms, 7); for (const t of T) { assert.equal(t.answers, 132); assert.ok(t.only <= t.products && t.review <= 132 && t.price <= 132); }
 });
+
+// 아래는 실제로 만들고 실제로 고장 내 보는 검사입니다.
+const ROOT = new URL("../", import.meta.url), { execFileSync, spawnSync } = await import("node:child_process"), os = await import("node:os"), path = await import("node:path"), { fileURLToPath } = await import("node:url");
+test("화면마다 주소가 있고 제목, 설명, 대표 주소, 공유 그림이 내용과 맞는다", () => {
+  const B = "https://example.com", D = new URL("dist-check/", ROOT); execFileSync(process.execPath, ["scripts/build.mjs", "--check"], { cwd: fileURLToPath(ROOT), env: { ...process.env, SITE_URL: B } });
+  try {
+    const read = (f) => fs.readFileSync(new URL(f, D), "utf8"), un = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"), one = (s, re) => un(s.match(re)?.[1] || "");
+    const ids = every.map((c) => c.t.id), map = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].slice(B.length)), all = read("all/index.html"), seen = new Set(); assert.equal(ids.length, 59);
+    for (const { t } of every) {
+      const h = read(`${t.id}/index.html`), title = one(h, /<title>(.*?)<\/title>/); assert.ok(title.includes(t.name), title); assert.ok(one(h, /name="description" content="(.*?)"/).includes(t.name), t.id); assert.ok(one(h, /<h1[^>]*>(.*?)<\/h1>/).includes(t.name), t.id);
+      assert.equal(one(h, /rel="canonical" href="(.*?)"/), `${B}/${t.id}/`); assert.equal(one(h, /property="og:image" content="(.*?)"/), `${B}/og/${t.id}.png`); assert.ok(fs.existsSync(new URL(`og/${t.id}.png`, D)), t.id); assert.ok(all.includes(`href="/${t.id}/"`), t.id); seen.add(title);
+    }
+    assert.equal(seen.size, 59); const made = fs.readdirSync(D, { recursive: true }).map((f) => "/" + String(f).split(path.sep).join("/")).filter((f) => f.endsWith("/index.html")).map((f) => f.slice(0, -10));
+    assert.deepEqual(map.slice().sort(), made.filter((p) => p !== "/saved/").sort()); assert.equal(made.length, 71); assert.match(read("robots.txt"), /Allow: \/\nSitemap: https:\/\/example\.com\/sitemap\.xml/); assert.match(read("404.html"), /페이지를 찾지 못했어요/);
+  } finally { fs.rmSync(D, { recursive: true, force: true }); }
+});
+// 저장소를 임시 폴더에 복사하고, 가짜 GenRank 응답을 끼워 넣어 갱신 스크립트를 그대로 실행합니다.
+const MOCK = `import fs from "node:fs"; const later = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => later(f, 0, ...a);
+const J = (f) => JSON.parse(fs.readFileSync("data/" + f + ".json")), ins = J("insights"), M = process.env.MODE; let n = 0;
+globalThis.fetch = async (u) => { n++; if (M === "500" || (M === "late" && n > 4)) return new Response("x", { status: 500 }); if (M === "401") return new Response("x", { status: 401 }); if (M === "net" || (M === "once" && n === 2)) throw new TypeError("fetch failed " + process.env.GENRANK_API_KEY); if (M === "html") return new Response("<html>");
+const k = ["cream", "serum", "toner", "lip", "base", "eye"].find((x) => String(u).includes("/" + J(x).category + "/")), r = J(k).top.map((t) => ({ slug: ins.kinds[k].products[t.id].slug, rank: t.rank, previous_rank: t.rank })); while (r.length < 12) r.push({ slug: "x" + r.length, rank: 20, previous_rank: null });
+return new Response(JSON.stringify({ week_start: "2027-01-03", previous_week: "2026-12-27", rankings: M === "empty" ? [] : r })); };`;
+const refresh = (mode, latest) => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "refresh-")); try {
+    for (const x of ["data", "scripts"]) fs.cpSync(new URL(x, ROOT), path.join(d, x), { recursive: true }); fs.writeFileSync(path.join(d, "mock.mjs"), MOCK); const f = path.join(d, "data/latest.json"), old = JSON.stringify({ week: "2026-12-27", prev: "2026-12-20", fresh: 0, ranks: { aestura: { rank: 1, prev: 1 } } });
+    if (latest === null) fs.rmSync(f); else fs.writeFileSync(f, latest ?? old);
+    const r = spawnSync(process.execPath, ["--import", "./mock.mjs", "scripts/refresh.mjs"], { cwd: d, encoding: "utf8", env: { ...process.env, MODE: mode, GENRANK_API_KEY: "TEST-KEY-12345", GITHUB_STEP_SUMMARY: "" } }); return { code: r.status, out: r.stdout + r.stderr, same: fs.existsSync(f) && fs.readFileSync(f, "utf8") === (latest ?? old), now: fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null };
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+};
+test("순위를 받지 못하면 지난 자료를 그대로 두고, 기록에 키가 나오지 않는다", () => { for (const m of ["500", "401", "net", "html", "empty", "late"]) { const r = refresh(m); assert.equal(r.code, 1, m); assert.ok(r.same, m); assert.match(r.out, /지난 자료를 그대로 씁니다/); assert.ok(!r.out.includes("TEST-KEY"), m); } });
+test("연결이 한 번 끊기면 다시 시도하고, 지난 자료가 없거나 깨졌으면 새 자료로 채운다", () => {
+  for (const [m, latest] of [["once"], ["ok", null], ["ok", '{"week":']]) { const r = refresh(m, latest); assert.equal(r.code, 0, r.out); assert.equal(JSON.parse(r.now).week, "2027-01-03"); }
+  const r = refresh("500", null); assert.equal(r.code, 1); assert.match(r.out, /지난 자료도 없습니다/);
+});
+test("README에 적은 검사 수와 화면 수가 실제와 같다", () => { const r = fs.readFileSync(new URL("README.md", ROOT), "utf8"), me = fs.readFileSync(new URL(import.meta.url), "utf8"); assert.equal(Number(r.match(/판정 검사 (\d+)개/)?.[1]), (me.match(/^test\(/gm) || []).length); assert.match(r, /화면 71개 만들기/); });
+test("막대그래프에 쓰는 색 이름은 모두 꾸밈 파일에 있다", async () => { const { insights } = await import("../src/render.mjs"), css = fs.readFileSync(new URL("src/style.css", ROOT), "utf8"), h = insights(kinds, ins, (p) => `/${p}`, J("voices"), J("findings"), J("daiso-answers"), J("taste")), ill = h.slice(h.indexOf('id="illusion"'), h.indexOf('id="miss"')), used = new Set([...ill.matchAll(/<b class="(\w+)" style="width/g)].map((m) => m[1])); assert.ok(used.size >= 2); for (const c of used) assert.match(css, new RegExp(`\\.(ill )?${c}[,{]`), c); });

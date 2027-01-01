@@ -4,3 +4,4 @@ dist/
 .env.local
 preview/
 genrank-data/
+dist-check/

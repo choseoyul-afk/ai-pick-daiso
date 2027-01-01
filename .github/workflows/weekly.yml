@@ -25,9 +25,9 @@ jobs:
         run: npm test && npm run build
       - name: 바뀌었으면 저장 (저장하면 Netlify가 새로 배포)
         run: |
-          if git diff --quiet -- data/latest.json; then echo "바뀐 것이 없습니다."; exit 0; fi
+          git add data/latest.json
+          if git diff --cached --quiet; then echo "바뀐 것이 없습니다."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json
           git commit -m "GenRank 새 주 순위 반영"
           git push

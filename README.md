@@ -6,13 +6,23 @@ AI가 추천한 화장품을 결제하기 직전, 가격 때문에 망설이는 
 - **시연 영상 (36초):** https://www.youtube.com/shorts/4OqhVF_ji2U
 - **데이터 출처:** [GenRank.com](https://www.genrank.com/ko-kr) (개발·영상 공모전 2027 개발 부문 출품작)
 
+## 바로 확인할 주소
+
+| 화면 | 주소 |
+|---|---|
+| 첫 화면, 전체 제품 | [/](https://ai-pick-daiso.netlify.app/), [/all/](https://ai-pick-daiso.netlify.app/all/) |
+| 종류 6개 | [/cream/](https://ai-pick-daiso.netlify.app/cream/), [/serum/](https://ai-pick-daiso.netlify.app/serum/), [/toner/](https://ai-pick-daiso.netlify.app/toner/), [/lip/](https://ai-pick-daiso.netlify.app/lip/), [/base/](https://ai-pick-daiso.netlify.app/base/), [/eye/](https://ai-pick-daiso.netlify.app/eye/) |
+| 제품 59개 중 3개 | [/aestura/](https://ai-pick-daiso.netlify.app/aestura/) 에스트라 크림, [/goodal/](https://ai-pick-daiso.netlify.app/goodal/) 구달 세럼, [/curlfix/](https://ai-pick-daiso.netlify.app/curlfix/) 에뛰드 마스카라 |
+| AI 분석, AI가 놓친 제품 | [/ai/](https://ai-pick-daiso.netlify.app/ai/), [/missed/](https://ai-pick-daiso.netlify.app/missed/) |
+| 검색엔진용 | [sitemap.xml](https://ai-pick-daiso.netlify.app/sitemap.xml), [robots.txt](https://ai-pick-daiso.netlify.app/robots.txt) |
+
 ## 실행 방법
 
 Node.js 20 이상이면 됩니다. 외부 패키지와 API 키 없이 돌아갑니다.
 
 ```bash
 git clone https://github.com/choseoyul-afk/ai-pick-daiso && cd ai-pick-daiso
-npm test                                  # 데이터와 판정 검사 33개
+npm test                                  # 데이터와 판정 검사 38개
 npm run build                             # dist/ 에 화면 71개 만들기
 python3 -m http.server 3000 -d dist       # http://localhost:3000 에서 보기
 ```
@@ -31,14 +41,12 @@ GenRank 데이터를 새로 받을 때만 저장소 Secrets에 `GENRANK_API_KEY`
 
 ## 화면마다 따로 열리는 주소
 
-제품 59개, 종류 6개, 분석과 찜 등 모두 71개 화면에 각각 주소가 있습니다. [`scripts/build.mjs`](scripts/build.mjs)가 주소마다 HTML 파일을 만들고, 제목, 설명, 공유 그림, canonical을 그 내용에 맞게 넣습니다. 전체 목록은 [sitemap.xml](https://ai-pick-daiso.netlify.app/sitemap.xml)에 있습니다.
+제품 59개, 종류 6개, 분석과 찜 등 모두 71개 화면에 각각 주소가 있고, 직접 열어도 그대로 보입니다. [`scripts/build.mjs`](scripts/build.mjs)가 주소마다 HTML 파일을 만들고, 제목, 설명, 공유 그림, canonical을 그 내용에 맞게 넣습니다. `npm test`가 제품 59개의 주소와 이 네 가지를 모두 확인합니다.
 
 | 주소 | 제목 | 설명 | 공유 그림 |
 |---|---|---|---|
 | [/cream/](https://ai-pick-daiso.netlify.app/cream/) | AI가 추천한 크림과 다이소 제품 비교 | AI가 추천한 크림 10개 중 5개를 비교할 다이소 제품과 이어 봤어요. | [cream.png](https://ai-pick-daiso.netlify.app/og/cream.png) |
-| [/lip/](https://ai-pick-daiso.netlify.app/lip/) | AI가 추천한 립 제품과 다이소 제품 비교 | AI가 추천한 립 제품 10개 중 5개를 비교할 다이소 제품과 이어 봤어요. | [lip.png](https://ai-pick-daiso.netlify.app/og/lip.png) |
 | [/aestura/](https://ai-pick-daiso.netlify.app/aestura/) | 에스트라 아토베리어365 크림, 다이소에도 있을까? | AI 추천 1위 에스트라 아토베리어365 크림, 다이소 VT 피디알엔 광채 크림과 비교했어요. | [aestura.png](https://ai-pick-daiso.netlify.app/og/aestura.png) |
-| [/goodal/](https://ai-pick-daiso.netlify.app/goodal/) | 구달 청귤 비타C 잡티 케어 세럼, 다이소에도 있을까? | AI 추천 3위 구달 청귤 비타C 잡티 케어 세럼, 다이소 드롭비 잡티 말끔 앰플과 비교했어요. | [goodal.png](https://ai-pick-daiso.netlify.app/og/goodal.png) |
 | [/blackcushion/](https://ai-pick-daiso.netlify.app/blackcushion/) | 헤라 블랙 쿠션, 다이소에도 있을까? | AI 추천 4위 헤라 블랙 쿠션, 다이소 태그 벨벳 커버 쿠션과 비교했어요. | [blackcushion.png](https://ai-pick-daiso.netlify.app/og/blackcushion.png) |
 
 ## 디자인
@@ -50,7 +58,7 @@ GenRank 데이터를 새로 받을 때만 저장소 Secrets에 `GENRANK_API_KEY`
 ![매장 메모를 누르면 제품 이름, 가격, 다이소 품번이 적힌 메모지가 크게 뜬다](docs/press-3.png)
 
 - **순서:** 두 제품과 가격, 차이, 이어 준 근거, 살 곳 차례입니다.
-- **색:** 초록은 성분표에서 확인한 것, 빨강은 다이소 제품과 가격 차이입니다. 그라데이션과 장식 사진은 쓰지 않습니다.
+- **색:** 초록은 성분표에서 확인한 것, 빨강은 다이소 제품과 그 가격입니다. 그라데이션과 장식 사진은 쓰지 않습니다.
 - **글자와 버튼:** Pretendard 하나를 크기와 굵기로 나누고, 주요 버튼은 높이 44px 이상입니다.
 
 [바꿔 온 과정과 다른 화면](docs/DETAILS.md#5-디자인과-만듦새)
@@ -67,11 +75,12 @@ GenRank 데이터를 새로 받을 때만 저장소 Secrets에 `GENRANK_API_KEY`
 
 ## 오류와 빈 결과
 
-- **느린 응답:** "찾는 중"을 보여주고, 8초가 지나면 실패로 알립니다.
-- **오류, 인터넷 끊김:** 이유와 "다시 시도" 버튼을 보여줍니다.
-- **빈 결과:** 찾은 제품이 없다고 알리고 조건을 지우는 버튼을 보여줍니다.
-- **GenRank API 오류:** [`weekly.yml`](.github/workflows/weekly.yml)이 월·목요일에 새 순위를 받고, 실패하면 지난 자료를 그대로 씁니다. 2주 넘게 오래되면 화면에 알립니다.
-- **API 키:** GitHub Secrets에만 있고 코드와 화면에 나오지 않습니다.
+- **느린 응답, 오류, 인터넷 끊김:** "찾는 중"을 보여주고, 8초가 지나거나 실패하면 이유와 "다시 시도" 버튼을 보여줍니다.
+- **빈 결과, 없는 주소:** 맞는 제품이 없다고 알리고 "조건 지우기"를, 없는 주소에는 "처음으로 가기"를 보여줍니다.
+- **GenRank API 오류:** 화면은 미리 만든 파일이라 API가 멈춰도 열립니다. [`weekly.yml`](.github/workflows/weekly.yml)이 월·목요일에 새 순위를 받고, 세 번까지 시도해도 안 되거나 순위가 온전하지 않으면 지난 자료를 그대로 둡니다. 2주 넘게 오래되면 화면에 알립니다.
+- **API 키:** GitHub Secrets에서만 읽고, 오류 기록에서도 가립니다.
+
+갱신 실패 여섯 가지와 키 가리기는 `npm test`가 가짜 응답으로 확인합니다.
 
 ## 한계
 

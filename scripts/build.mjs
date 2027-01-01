@@ -7,6 +7,7 @@ import { missed, verify } from "../src/found.mjs";
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
 const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), ins = JSON.parse(read("data/insights.json")), voices = JSON.parse(read("data/voices.json")), now = JSON.parse(read("data/latest.json")), F = JSON.parse(read("data/findings.json")), DA = JSON.parse(read("data/daiso-answers.json")), T = JSON.parse(read("data/taste.json")), css = read("src/style.css"), js = read("src/client.js");
 const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, ""), week = kinds[0].week, checked = kinds.map((k) => k.checked).sort().at(-1);
+const only = process.argv.includes("--check"), DIST = only ? "dist-check" : "dist"; // --check: 검사용으로 따로 만듭니다.
 const write = (f, s) => { const u = new URL(f, root); fs.mkdirSync(new URL(".", u), { recursive: true }); fs.writeFileSync(u, s); };
 const won = (n) => n.toLocaleString("ko-KR") + "원", ldj = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 useRanks(now);
@@ -29,18 +30,18 @@ const pages = [
 ];
 const common = { week, latest: now.week, checked, css, js };
 
-fs.rmSync(new URL("dist/", root), { recursive: true, force: true });
-for (const x of pages) write(`dist${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), og: fs.existsSync(new URL(`src/og/${x.p}.png`, root)) ? `/og/${x.p}.png` : "/og.png", ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
-write("dist/404.html", page({ ...common, title: `페이지를 찾지 못했어요 | ${TITLE}`, desc: "주소를 다시 확인해 주세요.", body: '<section class="page"><h1>페이지를 찾지 못했어요</h1><p>주소가 바뀌었거나 없는 제품이에요.</p><a class="btn wide" href="/">처음으로 가기</a></section>', U, base, path: "/404.html" }));
-write("dist/search.json", JSON.stringify(searchIndex(kinds, U, now)));
-write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
-write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter((x) => x.p !== "saved").map((x) => `<url><loc>${base}${U(x.p)}</loc><lastmod>${checked}</lastmod></url>`).join("")}</urlset>\n`);
-fs.copyFileSync(new URL("src/og.png", root), new URL("dist/og.png", root));
+fs.rmSync(new URL(`${DIST}/`, root), { recursive: true, force: true });
+for (const x of pages) write(`${DIST}${U(x.p)}index.html`, page({ ...common, title: x.title, desc: x.desc, body: x.body(U), now: x.p, U, base, path: U(x.p), og: fs.existsSync(new URL(`src/og/${x.p}.png`, root)) ? `/og/${x.p}.png` : "/og.png", ld: ldj({ "@context": "https://schema.org", "@graph": x.ld }) }));
+write(`${DIST}/404.html`, page({ ...common, title: `페이지를 찾지 못했어요 | ${TITLE}`, desc: "주소를 다시 확인해 주세요.", body: '<section class="page"><h1>페이지를 찾지 못했어요</h1><p>주소가 바뀌었거나 없는 제품이에요.</p><a class="btn wide" href="/">처음으로 가기</a></section>', U, base, path: "/404.html" }));
+write(`${DIST}/search.json`, JSON.stringify(searchIndex(kinds, U, now)));
+write(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+write(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter((x) => x.p !== "saved").map((x) => `<url><loc>${base}${U(x.p)}</loc><lastmod>${checked}</lastmod></url>`).join("")}</urlset>\n`);
+fs.copyFileSync(new URL("src/og.png", root), new URL(`${DIST}/og.png`, root));
 // 공유 그림: 화면마다 제품 이름과 가격이 든 그림을 씁니다(src/og/주소.png).
-if (fs.existsSync(new URL("src/og/", root))) fs.cpSync(new URL("src/og/", root), new URL("dist/og/", root), { recursive: true });
+if (fs.existsSync(new URL("src/og/", root))) fs.cpSync(new URL("src/og/", root), new URL(`${DIST}/og/`, root), { recursive: true });
 
 const H = (p) => `#${p || "home"}`;
-write("preview/index.html", page({ ...common, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),
+if (!only) write("preview/index.html", page({ ...common, title: TITLE, desc: LEAD, U: H, body: pages.map((x, i) => `<div data-v="${x.p || "home"}"${i ? " hidden" : ""}>${x.body(H)}</div>`).join(""),
   js: `window.__idx=${JSON.stringify(searchIndex(kinds, H, now)).replace(/</g, "\\u003c")};{const v=[...document.querySelectorAll("[data-v]")];const show=()=>{const k=location.hash.slice(1),t=v.find(e=>e.dataset.v===k)||v[0];v.forEach(e=>e.hidden=e!==t);scrollTo(0,0)};window.__go=k=>{location.hash=k;show()};document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.className!=="skip"){e.preventDefault();__go(a.getAttribute("href").slice(1))}});addEventListener("hashchange",show);show()}` + js }));
 const n = tally(kinds.flatMap((k) => k.top.map((t) => compare(t, k))));
 console.log(`${base}: ${pages.length}개 화면, ${JSON.stringify(n)}`);
