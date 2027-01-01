@@ -12,8 +12,8 @@
         const ok = (f === "all" || c.dataset.type === f) && words.every((w) => c.dataset.q.includes(norm(w)));
         c.hidden = !ok; if (c.dataset.type === "none") m += ok; else n += ok; c.parentNode.append(c);
       });
-      $$("[data-mean]", root).forEach((m) => { m.hidden = m.dataset.mean !== f; }); const kw = root.querySelector(".kw"); if (kw) kw.hidden = f !== "all"; root.dataset.sort = sel.value; cnt.textContent = n + "개" + (sel.value === "price" ? " (가격 미확인은 맨 뒤)" : sel.value === "gap" ? " (차이를 계산할 수 없는 제품은 맨 뒤)" : "");
-      if (fold) { fold.hidden = !m; fold.querySelector("summary span").textContent = m; if (words.length && m && !n) fold.open = true; } empty.hidden = n + m > 0; cnt.hidden = !n && m > 0; chips.forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
+      $$("[data-mean]", root).forEach((m) => { m.hidden = m.dataset.mean !== f; }); const kw = root.querySelector(".kw"); if (kw) kw.hidden = f !== "all"; root.dataset.sort = sel.value; cnt.textContent = ({ ingredient: "성분을 확인한 제품 ", ask: "AI 답변에서 발견한 제품 ", ref: "참고만 할 제품 " }[f] || "다이소와 비교한 제품 ") + n + "개" + (sel.value === "price" ? " (가격 미확인은 맨 뒤)" : sel.value === "gap" ? " (차이를 계산할 수 없는 제품은 맨 뒤)" : "");
+      if (fold) { fold.hidden = !m; fold.querySelector("summary span").textContent = m; if (words.length && m && !n) fold.open = true; } empty.hidden = n + m > 0; cnt.hidden = !n; chips.forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
     };
     chips.forEach((b) => b.addEventListener("click", () => { f = b.dataset.f; apply(); }));
     sel.addEventListener("change", apply); if (input) input.addEventListener("input", apply);
@@ -54,10 +54,10 @@
   const sv = document.querySelector("[data-sv]"), svMsg = document.querySelector("[data-sv-msg]"); let all = window.__idx || null;
   const list = async () => {
     if (!sv) return; sv.textContent = ""; const ids = Object.keys(kept);
-    if (!ids.length) { svMsg.textContent = "아직 찜한 제품이 없어요. 제품 카드의 하트를 눌러 보세요."; return; }
+    document.querySelector("[data-sv-none]").hidden = ids.length > 0; document.querySelector("[data-sv-more]").hidden = svMsg.hidden = !ids.length; if (!ids.length) return;
     if (!all) { svMsg.textContent = "찜한 제품을 불러오는 중이에요…"; try { const r = await fetch("/search.json", { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; all = await r.json(); } catch { svMsg.textContent = "찜한 제품을 불러오지 못했어요. 찜은 그대로 있어요. "; const b = el("button", "retry", "다시 시도"); b.type = "button"; b.addEventListener("click", list); svMsg.append(b); return; } }
     const have = ids.map((id) => all.find((x) => x.id === id)).filter(Boolean), gone = ids.length - have.length;
-    svMsg.textContent = have.length + "개" + (gone ? ". 찜한 제품 " + gone + "개는 이번 순위에 없어요." : ""); sv.textContent = "";
+    svMsg.textContent = "찜한 제품 " + have.length + "개" + (gone ? ". 다른 " + gone + "개는 이번 순위에 없어요." : ""); sv.textContent = "";
     have.reverse().forEach((x) => {
       const li = el("li"), a = el("a", "ttl", x.n), was = kept[x.id], act = el("div", "act"), off = el("button", "hrt", "빼기"); a.href = x.u;
       li.append(a, el("p", "", x.d ? "다이소: " + x.d + " " + won(x.dp) + (x.g > 0 ? " (" + won(x.g) + " 차이)" : "") : "맞는 다이소 제품을 아직 못 찾았어요"));

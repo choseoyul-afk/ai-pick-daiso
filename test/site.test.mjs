@@ -64,8 +64,8 @@ test("짝을 찾은 다이소 제품은 모두 다이소몰로 이어진다", as
 test("짝을 찾은 다이소 제품은 모두 품번이 있고, 자료의 다이소몰 주소와 번호가 같다", async () => { const { code } = await import("../src/buy.mjs"), seen = new Map(); for (const c of every) if (c.d) { const x = code(c.d); assert.match(String(x?.no), /^1\d{6}$/, c.d.name); const m = c.d.url.match(/pdNo=(\d+)/); if (m) assert.equal(String(x.no), m[1], c.d.name); assert.equal(seen.get(x.no) ?? c.d.name, c.d.name); seen.set(x.no, c.d.name); } });
 test("화면마다 GenRank 순위와 질문으로 가는 링크가 있다", async () => {
   const { home, category, detail, insights } = await import("../src/render.mjs"), U = (p) => `/${p}`, F = J("findings"), DA = J("daiso-answers"), h = home(kinds, ins, U, J("voices"), J("latest"), F, J("daiso-answers"), J("taste")), ai = insights(kinds, ins, U, J("voices"), F, DA, J("taste"));
-  for (const k of kinds) { assert.ok(h.includes(`/c/${k.category}"`), k.key); assert.ok(category(k, kinds, ins, U).includes(`/c/${k.category}"`), k.key); for (const t of k.top) assert.ok(detail(t, k, ins, U).includes(`/c/${k.category}"`), t.id); }
-  assert.ok((h.match(/genrank\.com\/ko-kr\/q\//g) || []).length >= 2); assert.ok(ins.questions.every((q) => ai.includes(`/q/${q.slug}"`)));
+  for (const k of kinds) { assert.ok(category(k, kinds, ins, U).includes(`/c/${k.category}"`), k.key); for (const t of k.top) assert.ok(detail(t, k, ins, U).includes(`/c/${k.category}"`), t.id); }
+  assert.match(h, /genrank\.com\/ko-kr\/q\//); assert.match(h, /genrank\.com\/ko-kr\/c\//); assert.ok((h.match(/<h2/g) || []).length <= 2, "첫 화면은 짧게"); assert.ok(ins.questions.every((q) => ai.includes(`/q/${q.slug}"`)));
 });
 test("AI 분석의 질문 비교는 집계와 맞고, 다이소를 말한 AI에만 인용이 있다", () => {
   const v = J("voices"), D = ins.daiso, add = (a) => D.questions.reduce((n, q) => n + (q.ais[a] || 0), 0);
