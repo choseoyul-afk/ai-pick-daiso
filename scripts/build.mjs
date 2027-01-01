@@ -5,7 +5,7 @@ import { compare } from "../src/compare.mjs";
 import { missed, verify } from "../src/found.mjs";
 
 const root = new URL("../", import.meta.url), read = (f) => fs.readFileSync(new URL(f, root), "utf8");
-const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), ins = JSON.parse(read("data/insights.json")), voices = JSON.parse(read("data/voices.json")), now = JSON.parse(read("data/latest.json")), F = JSON.parse(read("data/findings.json")), DA = JSON.parse(read("data/daiso-answers.json")), css = read("src/style.css"), js = read("src/client.js");
+const kinds = ["cream", "serum", "toner", "lip", "base", "eye"].map((k) => JSON.parse(read(`data/${k}.json`))), ins = JSON.parse(read("data/insights.json")), voices = JSON.parse(read("data/voices.json")), now = JSON.parse(read("data/latest.json")), F = JSON.parse(read("data/findings.json")), DA = JSON.parse(read("data/daiso-answers.json")), T = JSON.parse(read("data/taste.json")), css = read("src/style.css"), js = read("src/client.js");
 const base = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, ""), week = kinds[0].week, checked = kinds.map((k) => k.checked).sort().at(-1);
 const write = (f, s) => { const u = new URL(f, root); fs.mkdirSync(new URL(".", u), { recursive: true }); fs.writeFileSync(u, s); };
 const won = (n) => n.toLocaleString("ko-KR") + "원", ldj = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
@@ -18,9 +18,9 @@ const describe = (t, k) => { const c = compare(t, k); return `AI 추천 ${t.rank
 // 모든 화면을 한 목록으로 만들어 배포용과 미리보기에 같이 씁니다.
 const V = verify(kinds), M = missed(kinds, F).length;
 const pages = [
-  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u, voices, now, F, DA), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
+  { p: "", title: TITLE, desc: LEAD, body: (u) => home(kinds, ins, u, voices, now, F, DA, T), ld: [{ "@type": "WebSite", name: TITLE, url: base + "/", potentialAction: { "@type": "SearchAction", target: `${base}/all/?q={q}`, "query-input": "required name=q" } }] },
   { p: "all", title: `비교한 화장품 ${total}개 전체 | ${TITLE}`, desc: `AI가 추천한 화장품 ${total}개를 성분표와 AI 답변으로 다이소 제품과 비교했어요. 가격 차이순으로 볼 수 있어요.`, body: (u) => everything(kinds, ins, u), ld: [crumb([["처음", ""], ["전체", "all"]])] },
-  { p: "ai", title: `같은 질문, AI 6곳은 얼마나 다르게 추천할까? | ${TITLE}`, desc: `ChatGPT, Gemini, Claude 등 AI 6곳의 화장품 추천 답변 ${ins.answers}개를 비교했어요. 다이소 제품을 얼마나 말하는지, 같은 제품을 추천하는지 원문과 함께 볼 수 있어요. 출처 GenRank.com.`, body: (u) => insights(kinds, ins, u, voices, F, DA), ld: [crumb([["처음", ""], ["AI 추천 분석", "ai"]])] },
+  { p: "ai", title: `AI 추천 분석실: 같은 질문, AI 6곳은 얼마나 다를까? | ${TITLE}`, desc: `ChatGPT, Gemini, Claude 등 AI 6곳의 화장품 추천 답변 ${ins.answers}개로 본 추천 취향 지도, 다이소 생존율, 가격 착시, AI가 놓친 다이소 제품이에요. 출처 GenRank.com.`, body: (u) => insights(kinds, ins, u, voices, F, DA, T), ld: [crumb([["처음", ""], ["AI 추천 분석실", "ai"]])] },
   { p: "check", title: `AI가 말한 성분, 진짜 들어 있을까? | ${TITLE}`, desc: `AI가 화장품을 추천하며 말한 성분 ${V.all}개 중 ${V.ok}개는 성분표에 있고 ${V.no}개는 찾지 못했어요. 제품마다 확인해 보세요.`, body: (u) => checkPage(kinds, ins, u), ld: [crumb([["처음", ""], ["성분 확인", "check"]])] },
   { p: "missed", title: `AI가 말하지 않은 다이소 제품 ${M}개 | ${TITLE}`, desc: `AI 추천템과 성분은 맞는데 AI 답변 ${ins.answers}개에 한 번도 나오지 않은 다이소 제품 ${M}개예요. 가격 차이와 성분을 비교해 보세요.`, body: (u) => missedPage(kinds, ins, u, F), ld: [crumb([["처음", ""], ["AI가 말하지 않은 제품", "missed"]])] },
   { p: "saved", title: `찜한 제품 | ${TITLE}`, desc: "찜한 화장품과 다이소 비교 결과, 찜했을 때와 지금 순위를 모아 봐요.", body: (u) => saved(u), ld: [crumb([["처음", ""], ["찜", "saved"]])] },

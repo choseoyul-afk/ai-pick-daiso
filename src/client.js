@@ -28,7 +28,9 @@
   $$("[data-k]").forEach((b) => b.addEventListener("click", () => main.set(b.dataset.k)));
 
   // 첫 화면: 질문을 고르면 그 질문에 AI마다 뭐라고 답했는지 바꿔 보여줍니다.
-  $$("[data-qt]").forEach((b) => b.addEventListener("click", () => { $$("[data-qt]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("[data-pn]").forEach((p) => { p.hidden = p.dataset.pn !== b.dataset.qt; }); }));
+  $$("[data-qt]").forEach((b) => b.addEventListener("click", () => { const box = b.closest("section"); $$("[data-qt]", box).forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("[data-pn]", box).forEach((p) => { p.hidden = p.dataset.pn !== b.dataset.qt; }); }));
+  // 분석실의 네 부분으로 바로 가기
+  $$("[data-at]").forEach((a) => { const go = () => document.getElementById(a.dataset.at)?.scrollIntoView(); if (window.__go) a.addEventListener("click", () => setTimeout(go, 80)); else a.href += "#" + a.dataset.at; });
 
   // 찜: 로그인 없이 이 브라우저에만 저장합니다. 저장이 막혀 있으면 지금 화면에서만 기억합니다.
   const KEY = "daiso-saved"; let kept = {}, canKeep = true;
