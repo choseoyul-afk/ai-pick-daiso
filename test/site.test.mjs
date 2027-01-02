@@ -155,5 +155,5 @@ test("같은 뜻의 다른 말로 찾아도 같은 제품이 나온다", async (
   const js = fs.readFileSync(new URL("src/client.js", ROOT), "utf8"), a = js.indexOf("const SAME ="), b = js.indexOf("\n", js.indexOf("const hitWord =")), hit = new Function(js.slice(a, b) + "; return hitWord;")();
   const list = kinds.flatMap((k) => [...category(k, kinds, ins, U).matchAll(/data-q="(.*?)"/g)].map((m) => m[1])), find = (w) => list.filter((q) => hit(q, w)).length;
   for (const [x, y] of [["비타민씨", "비타민c"], ["hera", "헤라"], ["cushion", "쿠션"], ["파데", "파운데이션"], ["아이섀도우", "팔레트"], ["히알루론", "히알루론산"]]) { assert.ok(find(y) > 0, y); assert.equal(find(x), find(y), x); }
-  for (const w of ["립스틱", "맥립스틱", "헤라쿠션", "속눈썹", "눈썹"]) assert.ok(find(w) > 0, w); for (const w of ["선크림", "블러셔", "아이크림", "달바", "메디큐브"]) assert.equal(find(w), 0, w);
+  for (const w of ["립스틱", "맥립스틱", "헤라쿠션", "속눈썹", "눈썹"]) assert.ok(find(w) > 0, w); for (const w of ["맥", "mac"]) assert.ok(find(w) === 1 && list.find((q) => hit(q, w)).startsWith("맥("), w); assert.equal(find("셀리맥스"), 1); for (const w of ["선크림", "블러셔", "아이크림", "달바", "메디큐브"]) assert.equal(find(w), 0, w);
 });
