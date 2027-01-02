@@ -41,7 +41,7 @@ GenRank 데이터를 새로 받을 때만 저장소 Secrets에 `GENRANK_API_KEY`
 
 ## 화면마다 따로 열리는 주소
 
-제품 59개, 종류 6개, 분석과 찜 등 모두 71개 화면에 각각 주소가 있고, 직접 열어도 그대로 보입니다. [`scripts/build.mjs`](scripts/build.mjs)가 주소마다 HTML 파일을 만들고, 제목, 설명, 공유 그림, canonical을 그 내용에 맞게 넣습니다. `npm test`가 제품 59개의 주소와 이 네 가지를 모두 확인합니다.
+제품 59개, 종류 6개, 분석과 찜 등 모두 71개 화면에 각각 주소가 있고, 직접 열어도 그대로 보입니다. 검색 결과도 [/all/?q=레티놀](https://ai-pick-daiso.netlify.app/all/?q=%EB%A0%88%ED%8B%B0%EB%86%80)처럼 주소로 바로 열립니다. [`scripts/build.mjs`](scripts/build.mjs)가 주소마다 HTML 파일을 만들고, 제목, 설명, 공유 그림, canonical을 그 내용에 맞게 넣습니다. `npm test`가 제품 59개의 주소와 이 네 가지를 모두 확인합니다.
 
 | 주소 | 제목 | 설명 | 공유 그림 |
 |---|---|---|---|
