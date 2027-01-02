@@ -166,7 +166,7 @@ export function labFacts(kinds, ins, F, T) {
 const labLink = (kinds, ins, U, F, DA, T) => {
   const R = reach(ins, F, DA), top = R.ais[0].ai, solo = R.only.filter((x) => R.by[x].has(top)).length, v = verify(kinds), f = labFacts(kinds, ins, F, T), x = (id) => f.rows.find((y) => y[0] === id)[2];
   const n = tally(all(kinds)), rows = [["all", "", `제품 ${n.total}개를 비교해 ${GROUP.ingredient} ${n.ingredient}개, ${GROUP.ask} ${n.ask}개를 찾았어요`], ["check", "", `AI가 말한 성분 ${v.all}개 중 ${v.ok}개는 진짜 들어 있었어요`], ["ai", "illusion", x("illusion")], ["ai", "miss", x("miss")], ["ai", "only", `다이소 제품이 나온 질문 ${R.of}개 중 ${solo}개는 ${top}만 말했어요`]];
-  return `<section><h2>답변 ${F.answers}개에서 찾은 사실</h2><ul class="labs">${rows.map(([p, id, t]) => `<li><a href="${U(p)}"${id ? ` data-at="${id}"` : ""}><span><b>${esc(t)}</b></span>${GO}</a></li>`).join("")}</ul><p class="src">GenRank ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} 답변 <span>(${md(ins.weeks[0])}~${md(ins.weeks.at(-1))} 주)</span></p></section>`;
+  return `<section><h2>답변 ${F.answers}개에서 찾은 사실</h2><ul class="labs">${rows.map(([p, id, t]) => `<li><a href="${U(p)}"${id ? ` data-at="${id}"` : ""}><span><b>${esc(t)}</b></span>${GO}</a></li>`).join("")}</ul><p class="src">GenRank ${kinds.map((k) => grCat(k, esc(k.tab))).join(", ")} 답변 <span>(${md(ins.weeks[0])}~${md(ins.weeks.at(-1))} 주)</span>, ${grQ("beauty-lip-transactional-general", "AI마다 답이 달랐던 질문의 원문")}</p></section>`;
 };
 function aiHome(kinds, ins, U, F, DA) {
   const R = reach(ins, F, DA), top = R.ais[0], gpt = R.ais.find((x) => x.ai === "ChatGPT"), solo = R.only.filter((x) => R.by[x].has(top.ai)).length;
