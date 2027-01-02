@@ -1,5 +1,10 @@
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)], norm = (s) => s.toLowerCase().replace(/\s+/g, ""), won = (n) => n.toLocaleString("ko-KR") + "원";
+  // 같은 뜻의 다른 말도 찾습니다: "비타민씨"는 비타민C, "섀도우"는 팔레트, "hera"는 헤라. "헤라쿠션"처럼 붙여 쓰면 브랜드와 종류로 나눠 봅니다.
+  const SAME = { 비타민씨: "비타민c", 립스틱: "립", 아이섀도우: "팔레트", 아이섀도: "팔레트", 아이쉐도우: "팔레트", 섀도우: "팔레트", 섀도: "팔레트", 쉐도우: "팔레트", 파데: "파운데이션", 눈썹: "브로우", 속눈썹: "마스카라", 쿠션팩트: "쿠션", 히알루론: "히알루론산" };
+  const ABC = { hera: "헤라", clio: "클리오", etude: "에뛰드", innisfree: "이니스프리", torriden: "토리든", iope: "아이오페", laneige: "라네즈", sulwhasoo: "설화수", mac: "맥", peripera: "페리페라", tonymoly: "토니모리", benefit: "베네피트", numbuzin: "넘버즈인", skinfood: "스킨푸드", cosrx: "코스알엑스", goodal: "구달", anua: "아누아", abib: "아비브", mediheal: "메디힐", illiyoon: "일리윤", cushion: "쿠션", tint: "틴트", lip: "립", cream: "크림", serum: "세럼", toner: "토너", mascara: "마스카라", eyeliner: "라이너", concealer: "컨실러", foundation: "파운데이션", retinol: "레티놀", ceramide: "세라마이드" };
+  const KIND = /^(.{2,})(쿠션|틴트|크림|세럼|토너|립|팔레트|픽서|마스카라|파운데이션|패드|컨실러|펜슬|라이너)$/, LONG = Object.keys(SAME).sort((a, b) => b.length - a.length);
+  const hitWord = (text, w) => { const one = ABC[w] || w, k = LONG.find((x) => one.includes(x)); return [one, k && !(SAME[k].startsWith(k) && one.includes(SAME[k])) ? one.replace(k, SAME[k]) : one].some((x) => { if (text.includes(x)) return true; const m = x.match(KIND); return !!m && m[1] !== "아이" && text.includes(m[1]) && text.includes(m[2]); }); };
   const lists = $$("[data-list]").map((root) => {
     const cards = $$(".card", root), fold = root.querySelector(".nofind"), sel = root.querySelector("select"), input = root.querySelector("input[type=search]"), chips = $$("[data-f]", root), cnt = root.querySelector(".cnt"), empty = root.querySelector(".empty");
     let f = "all";
@@ -9,7 +14,7 @@
       const words = input ? input.value.toLowerCase().split(/\s+/).filter(Boolean) : [];
       let n = 0, m = 0;
       cards.slice().sort((a, b) => by[sel.value](a, b) || cards.indexOf(a) - cards.indexOf(b)).forEach((c) => {
-        const ok = (f === "all" || c.dataset.type === f) && words.every((w) => c.dataset.q.includes(norm(w)));
+        const ok = (f === "all" || c.dataset.type === f) && words.every((w) => hitWord(c.dataset.q, norm(w)));
         c.hidden = !ok; if (c.dataset.type === "none") m += ok; else n += ok; c.parentNode.append(c);
       });
       $$("[data-mean]", root).forEach((m) => { m.hidden = m.dataset.mean !== f; }); const kw = root.querySelector(".kw"); if (kw) kw.hidden = f !== "all"; root.dataset.sort = sel.value; cnt.textContent = ({ ingredient: "성분을 확인한 제품 ", ask: "AI 답변에서 발견한 제품 ", ref: "참고만 할 제품 " }[f] || "다이소와 비교한 제품 ") + n + "개" + (sel.value === "price" ? " (가격 미확인은 맨 뒤)" : sel.value === "gap" ? " (차이를 계산할 수 없는 제품은 맨 뒤)" : "");
@@ -89,7 +94,7 @@
       if (state === "load") return say("제품을 찾는 중이에요…");
       if (state === "fail") return say(navigator.onLine === false ? "인터넷이 끊겨 제품 목록을 불러오지 못했어요." : "제품 목록을 불러오지 못했어요. 찾기를 누르면 전체 목록에서 찾을 수 있어요.", true);
       if (state === "idle") return load();
-      const hit = idx.filter((x) => w.every((y) => norm(x.n + x.d).includes(y))).slice(0, 5);
+      const hit = idx.filter((x) => w.every((y) => hitWord(norm(x.n + x.d + x.k), y))).slice(0, 5);
       if (!hit.length) return say("이름이 맞는 제품이 없어요. 찾기를 누르면 성분과 종류까지 찾아요.");
       hit.forEach((x) => { const a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("small"); a.href = x.u; b.textContent = x.n; s.textContent = x.t + (x.g ? ", " + won(x.g) + " 차이" : ""); a.append(b, s); box.append(a); });
     };

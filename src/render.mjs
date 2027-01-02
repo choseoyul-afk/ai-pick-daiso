@@ -229,7 +229,7 @@ function listing(list, U, withCat, ins, tools = "") {
   return `<div data-list>${tools}<div class="tools">${gs.length > 1 ? `<div class="chips" role="group" aria-label="이어 준 근거로 거르기">${chip("all", "전체", yes.length)}${gs.map((g) => chip(g, GROUP[g], n[g])).join("")}</div>${meaning(gs)}` : ""}${SORT}</div>
 <p class="cnt" aria-live="polite">다이소와 비교한 제품 ${yes.length}개</p><ul class="cards">${yes.map((c) => card(c, U, withCat, ins)).join("")}</ul>
 ${miss.length ? `<details class="nofind"><summary>짝을 못 찾은 제품 <span>${miss.length}</span>개</summary><ul class="cards">${miss.map((c) => card(c, U, withCat, ins)).join("")}</ul></details>` : ""}
-<div class="empty" hidden><b>맞는 제품이 없어요</b><p>지금은 GenRank 순위에 오른 제품만 비교하고 있어요. 다른 이름으로 찾거나 조건을 풀어 보세요.</p><button type="button" class="btn" data-reset>조건 지우기</button></div></div>`;
+<div class="empty" hidden><b>맞는 제품이 없어요</b><p>지금은 크림, 세럼, 토너, 립, 베이스, 아이 메이크업 중 AI 추천 순위에 오른 제품만 비교하고 있어요.</p><button type="button" class="btn" data-reset>조건 지우기</button></div></div>`;
 }
 
 export function everything(kinds, ins, U) {

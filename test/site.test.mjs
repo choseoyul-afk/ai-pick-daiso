@@ -150,3 +150,10 @@ test("연결이 한 번 끊기면 다시 시도하고, 지난 자료가 없거�
 });
 test("README에 적은 검사 수와 화면 수가 실제와 같다", () => { const r = fs.readFileSync(new URL("README.md", ROOT), "utf8"), me = fs.readFileSync(new URL(import.meta.url), "utf8"); assert.equal(Number(r.match(/판정 검사 (\d+)개/)?.[1]), (me.match(/^test\(/gm) || []).length); assert.match(r, /화면 71개 만들기/); });
 test("막대그래프에 쓰는 색 이름은 모두 꾸밈 파일에 있다", async () => { const { insights } = await import("../src/render.mjs"), css = fs.readFileSync(new URL("src/style.css", ROOT), "utf8"), h = insights(kinds, ins, (p) => `/${p}`, J("voices"), J("findings"), J("daiso-answers"), J("taste")), ill = h.slice(h.indexOf('id="illusion"'), h.indexOf('id="miss"')), used = new Set([...ill.matchAll(/<b class="(\w+)" style="width/g)].map((m) => m[1])); assert.ok(used.size >= 2); for (const c of used) assert.match(css, new RegExp(`\\.(ill )?${c}[,{]`), c); });
+test("같은 뜻의 다른 말로 찾아도 같은 제품이 나온다", async () => {
+  const { category } = await import("../src/render.mjs"), U = (p) => `/${p}/`;
+  const js = fs.readFileSync(new URL("src/client.js", ROOT), "utf8"), a = js.indexOf("const SAME ="), b = js.indexOf("\n", js.indexOf("const hitWord =")), hit = new Function(js.slice(a, b) + "; return hitWord;")();
+  const list = kinds.flatMap((k) => [...category(k, kinds, ins, U).matchAll(/data-q="(.*?)"/g)].map((m) => m[1])), find = (w) => list.filter((q) => hit(q, w)).length;
+  for (const [x, y] of [["비타민씨", "비타민c"], ["hera", "헤라"], ["cushion", "쿠션"], ["파데", "파운데이션"], ["아이섀도우", "팔레트"], ["히알루론", "히알루론산"]]) { assert.ok(find(y) > 0, y); assert.equal(find(x), find(y), x); }
+  for (const w of ["립스틱", "맥립스틱", "헤라쿠션", "속눈썹", "눈썹"]) assert.ok(find(w) > 0, w); for (const w of ["선크림", "블러셔", "아이크림", "달바", "메디큐브"]) assert.equal(find(w), 0, w);
+});

@@ -22,7 +22,7 @@ Node.js 20 이상이면 됩니다. 외부 패키지와 API 키 없이 돌아갑�
 
 ```bash
 git clone https://github.com/choseoyul-afk/ai-pick-daiso && cd ai-pick-daiso
-npm test                                  # 데이터와 판정 검사 38개
+npm test                                  # 데이터와 판정 검사 39개
 npm run build                             # dist/ 에 화면 71개 만들기
 python3 -m http.server 3000 -d dist       # http://localhost:3000 에서 보기
 ```
