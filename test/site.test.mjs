@@ -148,7 +148,9 @@ test("연결이 한 번 끊기면 다시 시도하고, 지난 자료가 없거�
   for (const [m, latest] of [["once"], ["ok", null], ["ok", '{"week":']]) { const r = refresh(m, latest); assert.equal(r.code, 0, r.out); assert.equal(JSON.parse(r.now).week, "2027-01-03"); }
   const r = refresh("500", null); assert.equal(r.code, 1); assert.match(r.out, /지난 자료도 없습니다/);
 });
-test("README에 적은 검사 수와 화면 수가 실제와 같다", () => { const r = fs.readFileSync(new URL("README.md", ROOT), "utf8"), me = fs.readFileSync(new URL(import.meta.url), "utf8"); assert.equal(Number(r.match(/판정 검사 (\d+)개/)?.[1]), (me.match(/^test\(/gm) || []).length); assert.match(r, /화면 71개 만들기/); });
+test("README에 적은 검사 수와 화면 수, 꾸밈 코드가 실제와 같다", () => { const r = fs.readFileSync(new URL("README.md", ROOT), "utf8"), me = fs.readFileSync(new URL(import.meta.url), "utf8"); assert.equal(Number(r.match(/판정 검사 (\d+)개/)?.[1]), (me.match(/^test\(/gm) || []).length); assert.match(r, /화면 71개 만들기/);
+  const css = fs.readFileSync(new URL("src/style.css", ROOT), "utf8"), tidy = (x) => x.replace(/\s+/g, ""), rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)], shown = [...r.match(/```css\n([\s\S]*?)```/)[1].matchAll(/^(.+?) \{ (.+?) \}/gm)]; assert.equal(shown.length, 5);
+  for (const [, sel, body] of shown) for (const d of body.split("; ")) assert.ok(rules.some(([, a, b]) => tidy(a.split("*/").at(-1)).split(",").includes(tidy(sel)) && b.split(";").map(tidy).includes(tidy(d))), sel + " " + d); });
 test("막대그래프에 쓰는 색 이름은 모두 꾸밈 파일에 있다", async () => { const { insights } = await import("../src/render.mjs"), css = fs.readFileSync(new URL("src/style.css", ROOT), "utf8"), h = insights(kinds, ins, (p) => `/${p}`, J("voices"), J("findings"), J("daiso-answers"), J("taste")), ill = h.slice(h.indexOf('id="illusion"'), h.indexOf('id="miss"')), used = new Set([...ill.matchAll(/<b class="(\w+)" style="width/g)].map((m) => m[1])); assert.ok(used.size >= 2); for (const c of used) assert.match(css, new RegExp(`\\.(ill )?${c}[,{]`), c); });
 test("같은 뜻의 다른 말로 찾아도 같은 제품이 나온다", async () => {
   const { category } = await import("../src/render.mjs"), U = (p) => `/${p}/`;

@@ -47,11 +47,10 @@ GenRank 데이터를 새로 받을 때만 저장소 Secrets에 `GENRANK_API_KEY`
 |---|---|---|---|
 | [/cream/](https://ai-pick-daiso.netlify.app/cream/) | AI가 추천한 크림과 다이소 제품 비교 | AI가 추천한 크림 10개 중 5개를 비교할 다이소 제품과 이어 봤어요. | [cream.png](https://ai-pick-daiso.netlify.app/og/cream.png) |
 | [/aestura/](https://ai-pick-daiso.netlify.app/aestura/) | 에스트라 아토베리어365 크림, 다이소에도 있을까? | AI 추천 1위 에스트라 아토베리어365 크림, 다이소 VT 피디알엔 광채 크림과 비교했어요. | [aestura.png](https://ai-pick-daiso.netlify.app/og/aestura.png) |
-| [/blackcushion/](https://ai-pick-daiso.netlify.app/blackcushion/) | 헤라 블랙 쿠션, 다이소에도 있을까? | AI 추천 4위 헤라 블랙 쿠션, 다이소 태그 벨벳 커버 쿠션과 비교했어요. | [blackcushion.png](https://ai-pick-daiso.netlify.app/og/blackcushion.png) |
 
 ## 디자인
 
-매장이나 쇼핑 앱에서 휴대폰으로 잠깐 보는 상황에 맞췄습니다. 아래는 실제 휴대폰 화면(폭 390px)이고, 꾸밈 코드는 [`src/style.css`](src/style.css)에 있습니다.
+매장이나 쇼핑 앱에서 휴대폰으로 잠깐 보는 상황에 맞췄습니다. 아래는 실제 휴대폰 화면(폭 390px)입니다.
 
 **첫 화면과 검색:** 제품이나 성분 이름을 넣으면 비교 결과만 모아 봅니다.
 
@@ -69,9 +68,18 @@ GenRank 데이터를 새로 받을 때만 저장소 Secrets에 `GENRANK_API_KEY`
 
 ![매장 메모를 누르면 제품 이름, 가격, 다이소 품번이 적힌 메모지가 크게 뜬다](docs/press-3.png)
 
-- **순서:** 두 제품과 가격, 차이, 이어 준 근거, 살 곳 차례입니다.
-- **색:** 초록은 성분표에서 확인한 것, 빨강은 다이소 제품과 그 가격입니다. 그라데이션과 장식 사진은 쓰지 않습니다.
-- **글자와 버튼:** Pretendard 하나를 크기와 굵기로 나누고, 주요 버튼은 높이 44px 이상입니다.
+휴대폰 배치를 정하는 꾸밈 코드입니다([`src/style.css`](src/style.css)에서 일부).
+
+```css
+h1 { font-size: clamp(32px,8.8vw,48px) }               /* 화면 폭에 맞춰 커지는 제목 */
+.find input { height: 54px; font-size: 16px }          /* 누를 때 화면이 확대되지 않는 글자 크기 */
+.cats { display: flex; overflow-x: auto }              /* 종류 6개는 한 줄로 두고 옆으로 밀기 */
+.ev { display: grid; grid-template-columns: 1fr 1fr }  /* 두 제품은 좁은 화면에서도 나란히 */
+.act a { min-height: 48px }                            /* 한 손으로 누르기 쉬운 버튼 */
+```
+
+- **색:** 초록은 성분표에서 확인한 것, 빨강은 다이소 제품과 그 가격에만 씁니다. 그라데이션과 장식 사진은 쓰지 않습니다.
+- **넓은 화면:** 칸을 나누지 않고 한 줄 그대로 폭만 넓힙니다.
 
 [바꿔 온 과정과 다른 화면](docs/DETAILS.md#5-디자인과-만듦새)
 
